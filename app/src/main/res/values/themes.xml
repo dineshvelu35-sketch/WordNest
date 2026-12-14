@@ -7,7 +7,7 @@
       and it must NEVER follow Force Dark (section 21 of the spec is explicit about
       this), so we fix an explicit light background rather than inheriting DayNight.
     -->
-    <style name="Theme.WordNest" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.WordNest" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/brand_light_background</item>
         <item name="android:statusBarColor">@color/brand_light_background</item>
         <item name="android:windowLightStatusBar">true</item>
