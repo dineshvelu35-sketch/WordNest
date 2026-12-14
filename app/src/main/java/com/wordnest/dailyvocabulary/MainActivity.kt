@@ -8,7 +8,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import java.util.Locale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -54,10 +60,24 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            // In-app language switching without a restart: stringResource() reads
+            // from LocalContext, so provide a context configured for the chosen
+            // locale. Untranslated keys fall back to English via Android resources.
+            val baseContext = LocalContext.current
+            val localizedContext = remember(settings.languageCode, baseContext) {
+                val config = Configuration(baseContext.resources.configuration)
+                config.setLocale(Locale(settings.languageCode))
+                baseContext.createConfigurationContext(config)
+            }
+            CompositionLocalProvider(
+                LocalContext provides localizedContext,
+                LocalConfiguration provides localizedContext.resources.configuration
+            ) {
             WordNestTheme(themeMode = settings.themeMode, reducedAnimations = settings.reducedAnimations) {
                 startDestinationState.value?.let { start ->
                     WordNestAppRoot(viewModelFactory = viewModelFactory, startDestination = start)
                 }
+            }
             }
         }
     }

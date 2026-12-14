@@ -24,5 +24,7 @@ fun shareTextFile(context: Context, content: String, fileName: String, mimeType:
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    context.startActivity(Intent.createChooser(intent, null))
+    // The Compose LocalContext may be a locale-configured wrapper rather than
+    // the Activity itself, so the chooser needs NEW_TASK to launch from it.
+    context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
