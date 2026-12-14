@@ -191,6 +191,76 @@ for i, game in enumerate(("Word Scramble", "Word Match", "Guess the Word", "Miss
     else:
         step(f"game {game} found in hub", False)
 
+APK = os.environ.get("APK", "apk/app-debug.apk")
+
+
+def launch():
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(7)
+
+
+def on_home_without_onboarding():
+    seen = texts()
+    return "Explore" in seen and "Practice" in seen and "Skip" not in seen and "Next" not in seen
+
+
+def datastore_text():
+    raw = subprocess.run(["adb", "exec-out", "run-as", PKG, "cat", "files/datastore/wordnest_settings.preferences_pb"],
+                         capture_output=True).stdout
+    return raw.decode("latin-1")
+
+
+def persistence_regression():
+    """Regression: onboarding shows once; learned words, XP and settings survive every kind of restart."""
+    tap("Home", scroll=0, exact=True)
+    step("mark word of the day as learned", tap("Mark as learned", scroll=0))
+    time.sleep(1)
+    before = texts()
+    step("learned count shows 1", any(t.startswith("1 of") for t in before), f"visible={before[:20]}")
+    stored = datastore_text()
+    step("DataStore has onboarding_complete", "onboarding_complete" in stored, repr(stored[:200]))
+    restarts = {
+        "force-stop": lambda: adb("shell", "am", "force-stop", PKG),
+        "process death": lambda: (adb("shell", "input", "keyevent", "3"), time.sleep(1), adb("shell", "am", "kill", PKG)),
+        "APK update (install -r)": lambda: adb("install", "-r", APK),
+    }
+    for name, action in restarts.items():
+        action()
+        time.sleep(2)
+        launch()
+        shot(f"30_after_{name.split()[0]}")
+        step(f"after {name}: Home opens directly (no onboarding)", on_home_without_onboarding(), f"visible={texts()[:15]}")
+        step(f"after {name}: learned progress kept", any(t.startswith("1 of") for t in texts()), f"visible={texts()[:30]}")
+    # Device restart.
+    adb("reboot")
+    time.sleep(20)
+    subprocess.run(["adb", "wait-for-device"], capture_output=True, timeout=300)
+    for _ in range(90):
+        if adb("shell", "getprop", "sys.boot_completed").strip() == "1":
+            break
+        time.sleep(3)
+    time.sleep(15)
+    adb("shell", "input", "keyevent", "82")
+    launch()
+    shot("31_after_device_restart")
+    step("after device restart: Home opens directly", on_home_without_onboarding(), f"visible={texts()[:15]}")
+    step("after device restart: learned progress kept", any(t.startswith("1 of") for t in texts()))
+    # Settings persistence: change language, restart, check the stored value and that onboarding stays away.
+    tap("App language", scroll=0)
+    tap("App language", scroll=0)
+    step("choose Tamil to test persistence", tap("தமிழ்", scroll=0))
+    time.sleep(2)
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(2)
+    launch()
+    shot("32_tamil_after_restart")
+    seen = texts()
+    step("Tamil language persisted and no onboarding", "Skip" not in seen and "Next" not in seen and re.search(r"language_code[^a-z]{0,6}ta(?![a-z])", datastore_text()) is not None,
+         f"visible={seen[:15]}")
+
+
+persistence_regression()
+
 log = adb("logcat", "-d", "-b", "crash") + "".join(
     l + "\n" for l in adb("logcat", "-d", "*:E").splitlines() if PKG in l and "FATAL" in l)
 step("no app crash in logcat", PKG not in log, log[:600])

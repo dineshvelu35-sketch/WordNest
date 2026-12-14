@@ -8,12 +8,15 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalDensity
 import android.content.Intent
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import android.content.res.Configuration
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -71,11 +74,13 @@ class MainActivity : ComponentActivity() {
             val settings by container.preferencesRepository.settings
                 .collectAsStateWithLifecycle(initialValue = UserSettings())
 
-            LaunchedEffect(settings.onboardingComplete) {
-                if (startDestinationState.value == null) {
-                    startDestinationState.value =
-                        if (settings.onboardingComplete) Destinations.HOME else Destinations.ONBOARDING
-                }
+            // Decide the start screen from the value actually stored on disk. `settings` above starts
+            // from UserSettings() (onboardingComplete = false) until DataStore answers, so keying this on
+            // it picked ONBOARDING on every launch before the saved value arrived.
+            LaunchedEffect(Unit) {
+                val stored = container.preferencesRepository.settings.first()
+                startDestinationState.value =
+                    if (stored.onboardingComplete) Destinations.HOME else Destinations.ONBOARDING
             }
 
             // In-app language switching without a restart: stringResource() reads
@@ -94,6 +99,10 @@ class MainActivity : ComponentActivity() {
             }
             CompositionLocalProvider(
                 LocalContext provides localizedContext,
+                // createConfigurationContext() returns a plain context, so Compose can no longer find the
+                // Activity through LocalContext (rememberLauncherForActivityResult / BackHandler crash).
+                LocalActivityResultRegistryOwner provides this@MainActivity,
+                LocalOnBackPressedDispatcherOwner provides this@MainActivity,
                 LocalConfiguration provides localizedContext.resources.configuration,
                 LocalDensity provides scaledDensity
             ) {
