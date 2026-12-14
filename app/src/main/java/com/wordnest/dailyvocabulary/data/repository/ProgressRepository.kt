@@ -47,6 +47,20 @@ class ProgressRepository(
         activityDao.recordWordReviewed(todayIso(nowMillis))
     }
 
+    /** Flashcard "Hard" response — see [SpacedRepetitionEngine.onHardAnswer]. */
+    suspend fun answerHard(wordId: Int, nowMillis: Long = System.currentTimeMillis()) {
+        val current = progressDao.getForWord(wordId) ?: UserWordProgressEntity(wordId = wordId)
+        progressDao.upsert(SpacedRepetitionEngine.onHardAnswer(current, nowMillis))
+        activityDao.recordWordReviewed(todayIso(nowMillis))
+    }
+
+    /** Flashcard "Easy" response — see [SpacedRepetitionEngine.onEasyAnswer]. */
+    suspend fun answerEasy(wordId: Int, nowMillis: Long = System.currentTimeMillis()) {
+        val current = progressDao.getForWord(wordId) ?: UserWordProgressEntity(wordId = wordId)
+        progressDao.upsert(SpacedRepetitionEngine.onEasyAnswer(current, nowMillis))
+        activityDao.recordWordReviewed(todayIso(nowMillis))
+    }
+
     /** @return true the *first* time this word is marked learned — callers use
      *  this to decide whether the one-time "new word" XP should be awarded. */
     suspend fun markLearned(wordId: Int, nowMillis: Long = System.currentTimeMillis()): Boolean {

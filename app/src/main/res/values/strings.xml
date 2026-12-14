@@ -127,6 +127,9 @@
     <string name="flashcard_good">Good</string>
     <string name="flashcard_easy">Easy</string>
     <string name="flashcard_session_complete">Session complete</string>
+    <string name="flashcards_title">Flashcards</string>
+    <string name="flashcards_progress">Card %1$d of %2$d</string>
+    <string name="flashcards_session_summary">You reviewed %1$d card(s). Nicely done!</string>
     <string name="flashcard_create_collection">Create collection</string>
 
     <!-- Quiz -->

@@ -42,6 +42,47 @@ object SpacedRepetitionEngine {
         )
     }
 
+    /**
+     * Flashcard "Hard" response (section 10): counted as a correct recall —
+     * the word was not forgotten — but, unlike [onCorrectAnswer], the review
+     * interval does not advance: the same spacing is repeated rather than
+     * stretched further, since recall took visible effort.
+     */
+    fun onHardAnswer(progress: UserWordProgressEntity, nowMillis: Long): UserWordProgressEntity {
+        val consecutiveCorrect = progress.consecutiveCorrect + 1
+        return progress.copy(
+            status = if (progress.intervalIndex >= 3) MasteryStatus.FAMILIAR else MasteryStatus.LEARNING,
+            correctCount = progress.correctCount + 1,
+            consecutiveCorrect = consecutiveCorrect,
+            lastReviewedAt = nowMillis,
+            nextReviewAt = nowMillis + daysToMillis(REVISION_INTERVALS_DAYS[progress.intervalIndex])
+        )
+    }
+
+    /**
+     * Flashcard "Easy" response (section 10): recall was immediate, so the
+     * interval advances two steps instead of one (capped at the longest
+     * interval, same as [onCorrectAnswer]) rather than double-counting
+     * [UserWordProgressEntity.correctCount] by calling [onCorrectAnswer] twice.
+     */
+    fun onEasyAnswer(progress: UserWordProgressEntity, nowMillis: Long): UserWordProgressEntity {
+        val nextIntervalIndex = (progress.intervalIndex + 2).coerceAtMost(LAST_INTERVAL_INDEX)
+        val consecutiveCorrect = progress.consecutiveCorrect + 1
+        val status = when {
+            nextIntervalIndex == LAST_INTERVAL_INDEX -> MasteryStatus.MASTERED
+            nextIntervalIndex >= 3 -> MasteryStatus.FAMILIAR
+            else -> MasteryStatus.LEARNING
+        }
+        return progress.copy(
+            status = status,
+            correctCount = progress.correctCount + 1,
+            consecutiveCorrect = consecutiveCorrect,
+            intervalIndex = nextIntervalIndex,
+            lastReviewedAt = nowMillis,
+            nextReviewAt = nowMillis + daysToMillis(REVISION_INTERVALS_DAYS[nextIntervalIndex])
+        )
+    }
+
     /** An incorrect answer: reset to the shortest interval so it resurfaces soon (section 11). */
     fun onIncorrectAnswer(progress: UserWordProgressEntity, nowMillis: Long): UserWordProgressEntity {
         return progress.copy(

@@ -44,6 +44,26 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                 )
             }
 
+            com.wordnest.dailyvocabulary.ui.screens.quiz.QuizViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.quiz.QuizViewModel(
+                    quizRepository = container.quizRepository,
+                    progressRepository = container.progressRepository,
+                    gamificationRepository = container.gamificationRepository,
+                    preferencesRepository = container.preferencesRepository
+                )
+
+            com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel::class.java -> {
+                val collectionId = extras.createSavedStateHandle().get<Long>("collectionId")
+                com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel(
+                    collectionId = collectionId,
+                    vocabularyRepository = container.vocabularyRepository,
+                    progressRepository = container.progressRepository,
+                    gamificationRepository = container.gamificationRepository,
+                    preferencesRepository = container.preferencesRepository,
+                    flashcardCollectionDao = container.flashcardCollectionDao
+                )
+            }
+
             com.wordnest.dailyvocabulary.ui.screens.worddetail.WordDetailViewModel::class.java -> {
                 val wordId = requireIntArg(extras, "wordId")
                 com.wordnest.dailyvocabulary.ui.screens.worddetail.WordDetailViewModel(
