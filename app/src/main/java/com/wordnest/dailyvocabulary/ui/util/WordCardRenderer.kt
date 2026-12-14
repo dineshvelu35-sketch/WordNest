@@ -72,10 +72,10 @@ object WordCardRenderer {
 
         block(word.word, paint(88f, 0xFF3B36B8.toInt(), latinBold), 10f)
         block(word.ipa, paint(40f, 0xFF6B7280.toInt(), latin), 40f)
-        block(word.meaningEn, paint(44f, 0xFF111827.toInt(), latin), 30f)
+        block(word.meaningEnglish, paint(44f, 0xFF111827.toInt(), latin), 30f)
         if (languageCode != "en") {
             val regional = word.meaningFor(languageCode)
-            if (regional.isNotBlank() && regional != word.meaningEn) block(regional, paint(44f, 0xFF0F766E.toInt(), localBold), 30f)
+            if (regional.isNotBlank() && regional != word.meaningEnglish) block(regional, paint(44f, 0xFF0F766E.toInt(), localBold), 30f)
         }
         block("“${word.exampleSimple}”", paint(38f, 0xFF374151.toInt(), Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)), 0f)
 
@@ -94,7 +94,7 @@ object WordCardRenderer {
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_TEXT, "${word.word} — ${word.meaningEn}")
+            putExtra(Intent.EXTRA_TEXT, "${word.word} — ${word.meaningEnglish}")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

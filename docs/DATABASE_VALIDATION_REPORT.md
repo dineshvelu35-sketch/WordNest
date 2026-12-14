@@ -1,10 +1,10 @@
 # Database Validation Report
 
-Generated 2026-12-14 16:50 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
+Generated 2026-12-14 16:51 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
 
 ## Actual entry count
 
-**2292 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
+**2508 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
 
 This is a genuine starter dataset, not the 10,000-entry target — see "Known limitations" below and the README for how to extend it. No placeholder, dummy or auto-generated-filler rows are included: every entry listed here was individually authored and passed the checks below.
 
@@ -12,29 +12,29 @@ This is a genuine starter dataset, not the 10,000-entry target — see "Known li
 
 | Difficulty | Count |
 |---|---|
-| Beginner | 601 |
-| Intermediate | 1045 |
-| Advanced | 646 |
+| Beginner | 622 |
+| Intermediate | 1136 |
+| Advanced | 750 |
 
 ## Breakdown by category
 
 | Category | Count |
 |---|---|
-| academic_english | 101 |
+| academic_english | 134 |
 | advanced_english_vocabulary | 131 |
-| business_english | 107 |
-| competitive_examinations | 100 |
-| confusing_english_words | 99 |
+| business_english | 139 |
+| competitive_examinations | 147 |
+| confusing_english_words | 131 |
 | emotions_and_feelings | 131 |
-| everyday_english | 133 |
+| everyday_english | 165 |
 | food_and_nature | 159 |
 | frequently_misspelled_words | 129 |
 | health_and_lifestyle | 133 |
 | idioms_and_phrases | 105 |
-| interview_vocabulary | 96 |
+| interview_vocabulary | 123 |
 | personality_and_behaviour | 96 |
 | phrasal_verbs | 140 |
-| placement_preparation | 91 |
+| placement_preparation | 104 |
 | professional_communication | 103 |
 | science | 99 |
 | spoken_english | 99 |

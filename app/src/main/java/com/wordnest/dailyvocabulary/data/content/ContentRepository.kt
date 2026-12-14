@@ -57,7 +57,7 @@ class ContentRepository(private val context: Context) {
                 meaningTa = o.getString("meaningTa"),
                 meaningTe = o.getString("meaningTe"),
                 meaningHi = o.getString("meaningHi"),
-                excludes = ex?.let { a -> Set(a.length()) { a.getString(it) } } ?: emptySet()
+                excludes = ex?.let { a -> List(a.length()) { a.getString(it) }.toSet() } ?: emptySet()
             )
         }
     }.also { roots = it }
