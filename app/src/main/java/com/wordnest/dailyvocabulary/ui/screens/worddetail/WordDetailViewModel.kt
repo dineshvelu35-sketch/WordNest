@@ -76,7 +76,7 @@ class WordDetailViewModel(
             if (_uiState.value.isBookmarked) {
                 bookmarkDao.deleteByWordId(wordId)
             } else {
-                bookmarkDao.upsert(BookmarkEntity(wordId = wordId))
+                bookmarkDao.upsert(BookmarkEntity(wordId = wordId, addedAt = System.currentTimeMillis()))
             }
         }
     }

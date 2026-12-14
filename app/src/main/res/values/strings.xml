@@ -180,6 +180,9 @@
     <string name="my_words_export_csv">Export as CSV</string>
     <string name="my_words_filter_mastery">Filter by mastery</string>
     <string name="my_words_empty">Nothing saved here yet.</string>
+    <string name="my_words_custom_word_hint">Word</string>
+    <string name="my_words_custom_meaning_hint">Meaning</string>
+    <string name="my_words_custom_note_hint">Note (optional)</string>
 
     <!-- Progress dashboard -->
     <string name="progress_total_learned">Words learned</string>
