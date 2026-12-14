@@ -1,5 +1,6 @@
 package com.wordnest.dailyvocabulary.ui.screens.settings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wordnest.dailyvocabulary.data.local.dao.BookmarkDao
@@ -12,6 +13,7 @@ import com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
 import com.wordnest.dailyvocabulary.data.prefs.UserSettings
 import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
 import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
+import com.wordnest.dailyvocabulary.notifications.ReminderScheduler
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -21,6 +23,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 class SettingsViewModel(
+    private val appContext: Context,
     private val preferencesRepository: UserPreferencesRepository,
     private val progressRepository: ProgressRepository,
     private val gamificationRepository: GamificationRepository,
@@ -38,14 +41,29 @@ class SettingsViewModel(
     fun setReducedAnimations(reduced: Boolean) = runInScope { preferencesRepository.setReducedAnimations(reduced) }
     fun setFontScale(scale: Float) = runInScope { preferencesRepository.setFontScale(scale) }
 
-    fun setMorningReminder(enabled: Boolean, hour: Int = 7, minute: Int = 0) =
-        runInScope { preferencesRepository.setMorningReminder(enabled, hour, minute) }
+    fun setMorningReminder(enabled: Boolean, hour: Int = 7, minute: Int = 0) = runInScope {
+        preferencesRepository.setMorningReminder(enabled, hour, minute)
+        resyncReminders()
+    }
 
-    fun setEveningReminder(enabled: Boolean, hour: Int = 20, minute: Int = 0) =
-        runInScope { preferencesRepository.setEveningReminder(enabled, hour, minute) }
+    fun setEveningReminder(enabled: Boolean, hour: Int = 20, minute: Int = 0) = runInScope {
+        preferencesRepository.setEveningReminder(enabled, hour, minute)
+        resyncReminders()
+    }
 
-    fun setQuizReminderEnabled(enabled: Boolean) = runInScope { preferencesRepository.setQuizReminderEnabled(enabled) }
-    fun setStreakReminderEnabled(enabled: Boolean) = runInScope { preferencesRepository.setStreakReminderEnabled(enabled) }
+    fun setQuizReminderEnabled(enabled: Boolean) = runInScope {
+        preferencesRepository.setQuizReminderEnabled(enabled)
+        resyncReminders()
+    }
+
+    fun setStreakReminderEnabled(enabled: Boolean) = runInScope {
+        preferencesRepository.setStreakReminderEnabled(enabled)
+        resyncReminders()
+    }
+
+    private suspend fun resyncReminders() {
+        ReminderScheduler.syncAll(appContext, preferencesRepository.settings.first().notifications)
+    }
 
     /** Clears mastery/XP/streak/quiz state. Deliberately does not touch
      *  bookmarks, custom words or the mistake book — see both repositories'

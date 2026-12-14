@@ -27,6 +27,8 @@ object Destinations {
 
     const val QUIZ = "quiz"
 
+    const val GAMES_HUB = "games_hub"
+
     const val GAME = "game/{gameId}"
     fun game(gameId: String) = "game/$gameId"
 

@@ -18,7 +18,7 @@ import com.wordnest.dailyvocabulary.tts.PronunciationPlayer
  * process lifetime.
  */
 class AppContainer(context: Context) {
-    private val appContext = context.applicationContext
+    val appContext: Context = context.applicationContext
     private val database = WordNestDatabase.getInstance(appContext)
 
     val preferencesRepository = UserPreferencesRepository(appContext)

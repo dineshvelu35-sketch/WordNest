@@ -6,9 +6,11 @@ import android.app.NotificationManager
 import android.os.Build
 import com.wordnest.dailyvocabulary.di.AppContainer
 import com.wordnest.dailyvocabulary.notifications.NotificationChannels
+import com.wordnest.dailyvocabulary.notifications.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class WordNestApp : Application() {
@@ -27,6 +29,8 @@ class WordNestApp : Application() {
 
         applicationScope.launch {
             container.vocabularyRepository.ensureSeeded(this@WordNestApp)
+            val settings = container.preferencesRepository.settings.first()
+            ReminderScheduler.syncAll(this@WordNestApp, settings.notifications)
         }
     }
 

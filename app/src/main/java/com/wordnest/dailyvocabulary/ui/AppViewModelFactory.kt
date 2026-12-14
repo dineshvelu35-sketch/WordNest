@@ -46,6 +46,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
 
             com.wordnest.dailyvocabulary.ui.screens.settings.SettingsViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.settings.SettingsViewModel(
+                    appContext = container.appContext,
                     preferencesRepository = container.preferencesRepository,
                     progressRepository = container.progressRepository,
                     gamificationRepository = container.gamificationRepository,
@@ -89,7 +90,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                 )
 
             com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel::class.java -> {
-                val collectionId = extras.createSavedStateHandle().get<Long>("collectionId")
+                val collectionId = extras.createSavedStateHandle().get<Long>("collectionId")?.takeIf { it >= 0 }
                 com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel(
                     collectionId = collectionId,
                     vocabularyRepository = container.vocabularyRepository,

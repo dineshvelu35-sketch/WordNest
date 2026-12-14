@@ -1,5 +1,6 @@
 package com.wordnest.dailyvocabulary.ui.screens.progress
 
+import com.wordnest.dailyvocabulary.ui.theme.success
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
