@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">WordNest</string>
+    <string name="app_name" translatable="false">WordNest</string>
     <string name="app_tagline">Learn Daily. Speak Confidently.</string>
 
     <!-- Onboarding -->

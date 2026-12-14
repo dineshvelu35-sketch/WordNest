@@ -51,6 +51,12 @@ android {
         compose = true
     }
 
+    lint {
+        // Tamil/Telugu/Hindi translations are intentionally partial: untranslated keys fall
+        // back to English (see README). Report them as warnings, not build-breaking errors.
+        warning += "MissingTranslation"
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

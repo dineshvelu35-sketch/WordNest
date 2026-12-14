@@ -49,6 +49,12 @@ jobs:
         run: ./gradlew --no-daemon lintDebug
         continue-on-error: true
 
+      - name: Lint summary
+        if: always()
+        run: |
+          f=app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          [ -f "$f" ] && grep -E "Error:|errors?, [0-9]+ warnings" "$f" | head -40 || true
+
       - uses: actions/upload-artifact@v4
         with:
           name: WordNest-debug-apk
@@ -74,6 +80,10 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          prerelease: true
+          body: |
+            Installable APK (signed with the Android debug key, not a Play Store build) and an
+            UNSIGNED release AAB. Sign the AAB with your own upload key before uploading to Google Play.
           files: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/bundle/release/*.aab
