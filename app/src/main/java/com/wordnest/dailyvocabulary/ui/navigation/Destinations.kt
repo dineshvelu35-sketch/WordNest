@@ -1,0 +1,35 @@
+package com.wordnest.dailyvocabulary.ui.navigation
+
+/** Route strings for the whole app. Kept as one flat object rather than a
+ *  sealed class hierarchy — with this many destinations and almost no shared
+ *  behaviour between them, a sealed class would just add ceremony. */
+object Destinations {
+    const val ONBOARDING = "onboarding"
+
+    // Bottom nav tabs (section 20).
+    const val HOME = "home"
+    const val EXPLORE = "explore"
+    const val PRACTICE = "practice"
+    const val MY_WORDS = "my_words"
+    const val PROGRESS = "progress"
+
+    const val SETTINGS = "settings"
+
+    const val WORD_DETAIL = "word_detail/{wordId}"
+    fun wordDetail(wordId: Int) = "word_detail/$wordId"
+
+    const val CATEGORY_WORDS = "category_words/{category}"
+    fun categoryWords(category: String) = "category_words/$category"
+
+    const val FLASHCARDS = "flashcards?collectionId={collectionId}"
+    fun flashcards(collectionId: Long? = null) =
+        if (collectionId == null) "flashcards" else "flashcards?collectionId=$collectionId"
+
+    const val QUIZ = "quiz"
+
+    const val GAME = "game/{gameId}"
+    fun game(gameId: String) = "game/$gameId"
+
+    const val IDIOM_OF_DAY = "idiom_of_day"
+    const val PHRASAL_VERB_OF_DAY = "phrasal_verb_of_day"
+}
