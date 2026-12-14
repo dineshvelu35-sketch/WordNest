@@ -210,6 +210,16 @@ def launch():
     time.sleep(7)
 
 
+def wait_for(pred, seconds=25):
+    """Polls the UI: a cold start after an APK update can take longer than the fixed 7 s launch wait."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if pred():
+            return True
+        time.sleep(2)
+    return pred()
+
+
 def on_home_without_onboarding():
     seen = texts()
     return "Explore" in seen and "Practice" in seen and "Skip" not in seen and "Next" not in seen
@@ -241,7 +251,7 @@ def persistence_regression():
         launch()
         shot(f"30_after_{name.split()[0]}")
         step(f"after {name}: Home opens directly (no onboarding)", on_home_without_onboarding(), f"visible={texts()[:15]}")
-        step(f"after {name}: learned progress kept", any(t.startswith("1 of") for t in texts()), f"visible={texts()[:30]}")
+        step(f"after {name}: learned progress kept", wait_for(lambda: any(t.startswith("1 of") for t in texts())), f"visible={texts()[:30]}")
     # Device restart.
     adb("reboot")
     time.sleep(20)
