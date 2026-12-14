@@ -3,6 +3,8 @@ package com.wordnest.dailyvocabulary.ui.screens.settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -294,10 +296,12 @@ private fun <T> SingleChoiceDialog(
             Column {
                 options.forEach { (value, label) ->
                     Row(
-                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        Modifier.fillMaxWidth()
+                            .selectable(selected = value == selected, role = Role.RadioButton, onClick = { onSelect(value) })
+                            .padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = value == selected, onClick = { onSelect(value) })
+                        RadioButton(selected = value == selected, onClick = null)
                         Text(label, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
