@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.wordnest.dailyvocabulary.R
 import java.time.LocalDate
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressScreen(viewModel: ProgressViewModel) {
     val state by viewModel.uiState.collectAsState()
@@ -120,7 +121,7 @@ private fun SectionCard(title: String, content: @Composable () -> Unit) {
 private fun MasteryBar(state: ProgressUiState) {
     val total = state.totalWordsTracked.coerceAtLeast(1)
     val segments = listOf(
-        state.masteredCount to MaterialTheme.colorScheme.success,
+        state.masteredCount to MaterialTheme.success,
         state.familiarCount to MaterialTheme.colorScheme.primary,
         state.learningCount to MaterialTheme.colorScheme.secondary,
         state.needsRevisionCount to MaterialTheme.colorScheme.error,

@@ -145,7 +145,7 @@ fun FlashcardsScreen(
                     )
                     RatingButton(
                         label = stringResource(R.string.flashcard_easy),
-                        color = MaterialTheme.colorScheme.success,
+                        color = MaterialTheme.success,
                         onClick = { viewModel.rate(FlashcardRating.EASY) },
                         modifier = Modifier.weight(1f)
                     )

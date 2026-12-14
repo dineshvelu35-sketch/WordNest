@@ -86,7 +86,7 @@ fun WordPuzzleScreen(viewModel: WordPuzzleViewModel, onBack: () -> Unit) {
                                             .background(
                                                 when {
                                                     isStart -> MaterialTheme.colorScheme.primaryContainer
-                                                    isFound -> MaterialTheme.colorScheme.success.copy(alpha = 0.35f)
+                                                    isFound -> MaterialTheme.success.copy(alpha = 0.35f)
                                                     else -> MaterialTheme.colorScheme.surface
                                                 }
                                             )
@@ -115,7 +115,7 @@ fun WordPuzzleScreen(viewModel: WordPuzzleViewModel, onBack: () -> Unit) {
                         Text(
                             if (isFound || state.isComplete) "${clue.word}: ${clue.clue}"
                             else "${"•".repeat(clue.word.length)} (${clue.word.length}): ${clue.clue}",
-                            color = if (isFound) MaterialTheme.colorScheme.success else MaterialTheme.colorScheme.onSurface,
+                            color = if (isFound) MaterialTheme.success else MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)
                         )
                     }

@@ -139,7 +139,7 @@ private fun RoundContent(state: RoundGameUiState, vm: RoundGameViewModel) {
         round.options.forEachIndexed { i, option ->
             val answered = state.feedback != AnswerFeedback.NONE
             val container = when {
-                answered && i == round.correctIndex -> MaterialTheme.colorScheme.success
+                answered && i == round.correctIndex -> MaterialTheme.success
                 answered && i == state.selectedIndex -> MaterialTheme.colorScheme.error
                 else -> MaterialTheme.colorScheme.primary
             }
@@ -177,7 +177,7 @@ private fun RoundContent(state: RoundGameUiState, vm: RoundGameViewModel) {
 
     Spacer(Modifier.height(16.dp))
     when (state.feedback) {
-        AnswerFeedback.CORRECT -> Text(stringResource(R.string.quiz_correct), color = MaterialTheme.colorScheme.success)
+        AnswerFeedback.CORRECT -> Text(stringResource(R.string.quiz_correct), color = MaterialTheme.success)
         AnswerFeedback.INCORRECT -> Text(stringResource(R.string.quiz_incorrect), color = MaterialTheme.colorScheme.error)
         AnswerFeedback.REVEALED -> Text(stringResource(R.string.game_answer_was, round.answer), color = MaterialTheme.colorScheme.error)
         AnswerFeedback.NONE -> Spacer(Modifier.height(20.dp))

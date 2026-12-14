@@ -23,9 +23,9 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                 val app = context.applicationContext as WordNestApp
                 val settings = app.container.preferencesRepository.settings.first()
 
-                if (ReminderType.isEnabled(type, settings)) {
+                if (ReminderType.isEnabled(type, settings.notifications)) {
                     NotificationHelper.show(context, type)
-                    val (hour, minute) = ReminderType.hourAndMinute(type, settings)
+                    val (hour, minute) = ReminderType.hourAndMinute(type, settings.notifications)
                     ReminderScheduler.schedule(context, type, hour, minute)
                 }
             } finally {

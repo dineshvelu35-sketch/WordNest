@@ -116,7 +116,7 @@ private fun MatchTile(
     onClick: () -> Unit
 ) {
     val containerColor = when {
-        isMatched -> MaterialTheme.colorScheme.success.copy(alpha = 0.3f)
+        isMatched -> MaterialTheme.success.copy(alpha = 0.3f)
         isMismatch -> MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
         isSelected -> MaterialTheme.colorScheme.primaryContainer
         else -> MaterialTheme.colorScheme.surfaceVariant

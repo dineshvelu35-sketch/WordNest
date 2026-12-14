@@ -129,7 +129,7 @@ fun WordScrambleScreen(
             when (state.feedback) {
                 RoundFeedback.CORRECT -> Text(
                     stringResource(R.string.quiz_correct),
-                    color = MaterialTheme.colorScheme.success
+                    color = MaterialTheme.success
                 )
                 RoundFeedback.INCORRECT -> Text(
                     stringResource(R.string.quiz_incorrect),

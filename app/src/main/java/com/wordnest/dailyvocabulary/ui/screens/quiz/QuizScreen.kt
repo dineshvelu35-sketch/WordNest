@@ -94,7 +94,7 @@ fun QuizScreen(
                     },
                     style = MaterialTheme.typography.titleMedium,
                     color = if (state.selectedOptionId == question.correctOptionId) {
-                        MaterialTheme.colorScheme.success
+                        MaterialTheme.success
                     } else {
                         MaterialTheme.colorScheme.error
                     }
@@ -121,7 +121,7 @@ private fun QuizOptionRow(
     val isWrongSelected = isRevealed && option.id == state.selectedOptionId && !isCorrectOption
 
     val containerColor = when {
-        isCorrectOption -> MaterialTheme.colorScheme.success.copy(alpha = 0.25f)
+        isCorrectOption -> MaterialTheme.success.copy(alpha = 0.25f)
         isWrongSelected -> MaterialTheme.colorScheme.error.copy(alpha = 0.25f)
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
