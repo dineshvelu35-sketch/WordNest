@@ -10,4 +10,16 @@ object DailyPick {
         if (itemsInStableOrder.isEmpty()) return null
         return itemsInStableOrder[Math.floorMod(epochDay, itemsInStableOrder.size.toLong()).toInt()]
     }
+
+    /**
+     * [n] consecutive items starting at a position that advances by [n] each day, so every
+     * item appears before any repeats (Daily 5 Words). Returns fewer than [n] only when the list is shorter.
+     */
+    fun <T> pickN(itemsInStableOrder: List<T>, epochDay: Long, n: Int): List<T> {
+        if (itemsInStableOrder.isEmpty()) return emptyList()
+        val size = itemsInStableOrder.size
+        val count = minOf(n, size)
+        val start = Math.floorMod(epochDay * n, size.toLong()).toInt()
+        return List(count) { itemsInStableOrder[(start + it) % size] }
+    }
 }

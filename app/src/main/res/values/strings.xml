@@ -288,4 +288,31 @@
     <string name="notif_streak_title">Keep your %1$d-day streak alive</string>
     <string name="notif_streak_body">Learn just one word before the day ends.</string>
     <string name="notif_exact_unavailable">Exact-time delivery isn\'t available on this device, so reminders may arrive a few minutes after the selected time.</string>
+
+    <!-- Learning features -->
+    <string name="home_daily5">Daily 5 Words</string>
+    <string name="home_roots">Word Roots</string>
+    <string name="home_story">Mini Story</string>
+    <string name="home_visual">Picture Words</string>
+    <string name="daily5_title">Daily 5 Words</string>
+    <string name="daily5_progress">%1$d of %2$d learned today</string>
+    <string name="daily5_mark_all">Mark all as learned</string>
+    <string name="roots_title">Word Root Explorer</string>
+    <string name="roots_intro">Learn one root and unlock many words. Tap a word to open it.</string>
+    <string name="story_title">Daily Mini Story</string>
+    <string name="story_words">Words in this story</string>
+    <string name="visual_title">Visual Vocabulary</string>
+    <string name="visual_browse">Browse</string>
+    <string name="visual_quiz">Picture quiz</string>
+    <string name="visual_play_again">Play again</string>
+    <string name="share_card_tagline">Learn Daily. Speak Confidently.</string>
+    <string name="widget_goal_done">Goal reached. Great work!</string>
+    <string name="widget_goal_keep_going">Keep going</string>
+    <string name="widget_goal_description">Shows words learned today against your daily goal.</string>
+    <string name="widget_streak_longest">Longest: %1$d days</string>
+    <string name="widget_streak_description">Shows your current learning streak in days.</string>
+    <plurals name="widget_streak_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
 </resources>

@@ -97,7 +97,7 @@ class MainActivity : ComponentActivity() {
                 LocalConfiguration provides localizedContext.resources.configuration,
                 LocalDensity provides scaledDensity
             ) {
-            WordNestTheme(themeMode = settings.themeMode, reducedAnimations = settings.reducedAnimations) {
+            WordNestTheme(themeMode = settings.themeMode, reducedAnimations = settings.reducedAnimations, languageCode = settings.languageCode) {
                 startDestinationState.value?.let { start ->
                     WordNestAppRoot(
                         viewModelFactory = viewModelFactory,

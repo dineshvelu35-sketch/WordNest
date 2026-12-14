@@ -19,4 +19,20 @@ class DailyPickTest {
         assertNull(DailyPick.pick(emptyList<String>(), 5))
         assertEquals("c", DailyPick.pick(items, -1))
     }
+
+    @Test fun pickNCoversEveryItemBeforeRepeating() {
+        val items = (1..365).toList()
+        val seen = HashSet<Int>()
+        for (day in 0L until 73L) {
+            val picks = DailyPick.pickN(items, 20000L + day, 5)
+            assertEquals(5, picks.size)
+            seen.addAll(picks)
+        }
+        assertEquals(365, seen.size)
+    }
+
+    @Test fun pickNHandlesShortAndEmptyLists() {
+        assertEquals(emptyList<Int>(), DailyPick.pickN(emptyList<Int>(), 5L, 5))
+        assertEquals(3, DailyPick.pickN(listOf(1, 2, 3), 5L, 5).size)
+    }
 }

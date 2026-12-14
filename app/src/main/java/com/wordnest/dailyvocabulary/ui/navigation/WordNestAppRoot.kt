@@ -147,7 +147,11 @@ fun WordNestAppRoot(
                     onOpenGames = { navController.navigate(Destinations.GAMES_HUB) },
                     onOpenExplore = { navController.navigate(Destinations.EXPLORE) },
                     onOpenSettings = { navController.navigate(Destinations.SETTINGS) },
-                    onOpenLanguagePicker = { navController.navigate(Destinations.SETTINGS) }
+                    onOpenLanguagePicker = { navController.navigate(Destinations.SETTINGS) },
+                    onOpenDaily5 = { navController.navigate(Destinations.DAILY5) },
+                    onOpenRoots = { navController.navigate(Destinations.ROOTS) },
+                    onOpenStory = { navController.navigate(Destinations.STORY) },
+                    onOpenVisual = { navController.navigate(Destinations.VISUAL) }
                 )
             }
 
@@ -187,6 +191,38 @@ fun WordNestAppRoot(
                     onOpenQuiz = { navController.navigate(Destinations.QUIZ) },
                     onOpenFlashcards = { navController.navigate(Destinations.flashcards()) },
                     onOpenGames = { navController.navigate(Destinations.GAMES_HUB) }
+                )
+            }
+
+            composable(Destinations.DAILY5) {
+                val vm: com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel = viewModel(factory = viewModelFactory)
+                com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5Screen(
+                    vm, onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
+                )
+            }
+
+            composable(Destinations.ROOTS) {
+                val vm: com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel = viewModel(factory = viewModelFactory)
+                com.wordnest.dailyvocabulary.ui.screens.roots.RootsScreen(
+                    vm, onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
+                )
+            }
+
+            composable(Destinations.STORY) {
+                val vm: com.wordnest.dailyvocabulary.ui.screens.story.StoryViewModel = viewModel(factory = viewModelFactory)
+                com.wordnest.dailyvocabulary.ui.screens.story.StoryScreen(
+                    vm, onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
+                )
+            }
+
+            composable(Destinations.VISUAL) {
+                val vm: com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel = viewModel(factory = viewModelFactory)
+                com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabScreen(
+                    vm, onBack = { navController.popBackStack() },
+                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
                 )
             }
 

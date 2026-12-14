@@ -28,6 +28,8 @@ class AppContainer(context: Context) {
         wordOfDayDao = database.wordOfDayDao()
     )
 
+    val contentRepository = com.wordnest.dailyvocabulary.data.content.ContentRepository(appContext)
+
     val progressRepository = ProgressRepository(
         progressDao = database.progressDao(),
         mistakeDao = database.mistakeDao(),
@@ -53,6 +55,7 @@ class AppContainer(context: Context) {
     // Exposed directly for screens whose needs are simple CRUD against one
     // table (bookmarks, custom words, flashcard collections, game scores) —
     // a repository wrapper would add a file and no behaviour.
+    val activityDao = database.activityDao()
     val bookmarkDao = database.bookmarkDao()
     val customWordDao = database.customWordDao()
     val mistakeDao = database.mistakeDao()

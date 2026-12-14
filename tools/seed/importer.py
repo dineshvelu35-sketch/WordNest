@@ -65,7 +65,12 @@ def _normalise_dict(d: dict) -> dict:
     return d
 
 
-def load_batches(batch_dir: Path, start_id: int) -> list:
+SKIPPED_DUPLICATES: list = []
+
+
+def load_batches(batch_dir: Path, start_id: int, known=()) -> list:
+    """Loads every batch file in name order. A headword already present in the core set or in an
+    earlier batch is skipped (first occurrence wins) and recorded in SKIPPED_DUPLICATES."""
     words = []
     for path in sorted(batch_dir.glob("*")):
         if path.suffix not in (".py", ".json", ".csv"):
@@ -80,6 +85,16 @@ def load_batches(batch_dir: Path, start_id: int) -> list:
         elif path.suffix == ".csv":
             with path.open(encoding="utf-8", newline="") as fh:
                 words.extend(_normalise_dict(r) for r in csv.DictReader(fh))
-    for i, w in enumerate(words):
+    seen = {k.strip().lower() for k in known}
+    unique = []
+    SKIPPED_DUPLICATES.clear()
+    for w in words:
+        key = w["word"].strip().lower()
+        if key in seen:
+            SKIPPED_DUPLICATES.append(w["word"])
+            continue
+        seen.add(key)
+        unique.append(w)
+    for i, w in enumerate(unique):
         w["id"] = start_id + i
-    return words
+    return unique

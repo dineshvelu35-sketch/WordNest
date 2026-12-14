@@ -23,7 +23,9 @@ from words_data import WORDS as CORE_WORDS  # noqa: E402
 from importer import load_batches  # noqa: E402
 
 BATCH_DIR = Path(__file__).resolve().parent / "batches"
-WORDS = CORE_WORDS + load_batches(BATCH_DIR, start_id=max(w["id"] for w in CORE_WORDS) + 1)
+WORDS = CORE_WORDS + load_batches(
+    BATCH_DIR, start_id=max(w["id"] for w in CORE_WORDS) + 1, known=[w["word"] for w in CORE_WORDS]
+)
 
 OUT_JSON = ROOT / "app" / "src" / "main" / "assets" / "seed" / "seed_words.json"
 OUT_REPORT = ROOT / "docs" / "DATABASE_VALIDATION_REPORT.md"
@@ -89,11 +91,12 @@ def validate(words: list[dict]) -> list[str]:
     #    phrasal verbs) are checked on their first word, which may inflect
     #    irregularly (e.g. "run" -> "ran") — a small lookup covers the
     #    irregular verbs actually used in this dataset.
-    irregular_forms = {"run": "ran", "give": "gave", "come": "came", "take": "took", "find": "found"}
+    irregular_forms = {"run": "ran", "give": "gave", "come": "came", "take": "took", "find": "found",
+                        "go": "went", "get": "got", "bite": "bit"}
     for w in words:
         first_word = re.sub(r"[^a-zA-Z]", "", w["word"].split()[0]).lower()
         headword = first_word[:5]
-        example_flat = w["example_simple"].lower().replace(" ", "")
+        example_flat = re.sub(r"[^a-z]", "", w["example_simple"].lower())
         matches = headword and headword in example_flat
         if not matches and first_word in irregular_forms:
             matches = irregular_forms[first_word] in example_flat
@@ -191,6 +194,37 @@ def spelling_warnings(words: list[dict]) -> list[str]:
         if unknown:
             out.append(f"id={w['id']} ({w['word']}): not in en_US stems: {', '.join(unknown)}")
     return out
+
+
+def validate_content(words: list[dict]) -> list[str]:
+    """Cross-checks the hand-written content files in app/src/main/assets/content against the dataset."""
+    problems: list[str] = []
+    content = ROOT / "app" / "src" / "main" / "assets" / "content"
+    heads = {w["word"].strip().lower() for w in words}
+    stories = json.loads((content / "stories.json").read_text(encoding="utf-8"))
+    for st in stories:
+        if not st.get("title") or len(st.get("text", "")) < 60 or not st.get("words"):
+            problems.append(f"story '{st.get('title')}': missing title, text or words")
+        for hw in st.get("words", []):
+            if hw.lower() not in heads:
+                problems.append(f"story '{st['title']}': highlight word '{hw}' is not in the dictionary")
+    roots = json.loads((content / "roots.json").read_text(encoding="utf-8"))
+    for r in roots:
+        for k in ("root", "origin", "meaningEn", "meaningTa", "meaningTe", "meaningHi"):
+            if not str(r.get(k, "")).strip():
+                problems.append(f"root '{r.get('root')}': missing {k}")
+    vp = content / "visual_words.json"
+    if vp.exists():
+        seen = set()
+        for v in json.loads(vp.read_text(encoding="utf-8")):
+            if v["word"].lower() not in heads:
+                problems.append(f"visual word '{v['word']}' is not in the dictionary")
+            if v["word"].lower() in seen:
+                problems.append(f"visual word '{v['word']}' listed twice")
+            seen.add(v["word"].lower())
+            if not v.get("emoji", "").strip():
+                problems.append(f"visual word '{v['word']}' has no emoji")
+    return problems
 
 
 def to_entity(w: dict) -> dict:
@@ -375,7 +409,7 @@ def check_batch(batch_file: str) -> int:
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--check":
         return check_batch(sys.argv[2])
-    problems = validate(WORDS)
+    problems = validate(WORDS) + validate_content(WORDS)
     spell_notes = spelling_warnings(WORDS)
     if spell_notes:
         print(f"Spelling advisories ({len(spell_notes)} entries, manual review):")

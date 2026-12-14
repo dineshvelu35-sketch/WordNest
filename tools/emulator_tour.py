@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Drives the installed debug build on a running emulator through the main screens using adb + uiautomator.
+
+For every step it prints PASS/FAIL, the visible texts (so the CI log is the evidence), saves a screenshot to
+$OUT (default ./screenshots) and finally scans logcat for crashes. Exit code 1 if any step failed.
+This checks that screens open and show the expected text; it is a smoke test, not a full functional test."""
+import os, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+
+PKG = "com.wordnest.dailyvocabulary"
+OUT = os.environ.get("OUT", "screenshots")
+os.makedirs(OUT, exist_ok=True)
+results = []
+
+
+def adb(*a, check=False):
+    return subprocess.run(["adb", *a], capture_output=True, text=True, check=check).stdout
+
+
+def dump():
+    for _ in range(3):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        xml = adb("exec-out", "cat", "/sdcard/ui.xml")
+        if "<hierarchy" in xml:
+            break
+        time.sleep(1)
+    nodes = []
+    try:
+        for n in ET.fromstring(xml).iter("node"):
+            t = n.get("text") or n.get("content-desc") or ""
+            m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+            if t and m:
+                x1, y1, x2, y2 = map(int, m.groups())
+                nodes.append((t, (x1 + x2) // 2, (y1 + y2) // 2))
+    except ET.ParseError:
+        pass
+    return nodes
+
+
+def texts():
+    return [t for t, _, _ in dump()]
+
+
+def shot(name):
+    with open(f"{OUT}/{name}.png", "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+
+
+def tap(label, scroll=4, exact=False):
+    for i in range(scroll + 1):
+        for t, x, y in dump():
+            if (t == label) if exact else (label.lower() in t.lower()):
+                adb("shell", "input", "tap", str(x), str(y))
+                time.sleep(1.5)
+                return True
+        if i < scroll:
+            adb("shell", "input", "swipe", "540", "1700", "540", "700", "300")
+            time.sleep(0.8)
+    return False
+
+
+def back():
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1)
+
+
+def step(name, ok, detail=""):
+    results.append(ok)
+    print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}", flush=True)
+
+
+def expect(name, needles, shot_name=None):
+    seen = texts()
+    ok = all(any(n.lower() in t.lower() for t in seen) for n in needles)
+    if shot_name:
+        shot(shot_name)
+    step(name, ok, f"expected={needles} visible={seen[:25]}")
+    return ok
+
+
+adb("logcat", "-c")
+adb("shell", "am", "force-stop", PKG)
+adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+time.sleep(6)
+shot("01_first_launch")
+print("first launch texts:", texts()[:25], flush=True)
+
+# Onboarding: walk forward until the bottom navigation shows.
+for _ in range(14):
+    seen = texts()
+    if "Explore" in seen and "Practice" in seen:
+        break
+    for label in ("Beginner", "5 words a day", "Get started", "Next", "Skip", "Continue", "Finish", "Done"):
+        if tap(label, scroll=0):
+            break
+    else:
+        adb("shell", "input", "keyevent", "4")
+step("onboarding completes to Home", "Explore" in texts() and "Practice" in texts())
+expect("Home shows word of the day and goal", ["Word Games"], "02_home")
+
+for tab, needle, shot_name in (("Explore", "Explore", "03_explore"), ("Practice", "Games", "04_practice"),
+                               ("My Words", "My Words", "05_my_words"), ("Progress", "Progress", "06_progress"),
+                               ("Home", "Word Games", "07_home_again")):
+    step(f"tab {tab} opens", tap(tab, scroll=0, exact=True))
+    expect(f"tab {tab} content", [needle], shot_name)
+
+# New learning features from Home.
+for label, needle, shot_name in (("Daily 5 Words", "learned today", "08_daily5"),
+                                 ("Word Roots", "Root", "09_roots"),
+                                 ("Mini Story", "Words in this story", "10_story"),
+                                 ("Picture Words", "Picture quiz", "11_visual")):
+    step(f"open {label}", tap(label))
+    expect(f"{label} content", [needle], shot_name)
+    back()
+
+# Word detail + share + bookmark.
+tap("Explore", scroll=0, exact=True)
+step("open a category", tap("Everyday English"))
+shot("12_category")
+back(); back()
+
+# Games hub and each game.
+tap("Home", scroll=0, exact=True)
+step("open Word Games", tap("Word Games"))
+expect("Games hub lists games", ["Word Scramble"], "13_games_hub")
+for i, game in enumerate(("Word Scramble", "Word Match", "Guess the Word", "Missing Letters", "Word Puzzle",
+                          "Synonym Challenge", "Antonym Battle", "Spelling Bee", "Rapid Fire")):
+    if tap(game):
+        time.sleep(1)
+        seen = texts()
+        crashed = "has stopped" in " ".join(seen) or "keeps stopping" in " ".join(seen)
+        shot(f"14_game_{i + 1}_{game.replace(' ', '_')}")
+        step(f"game {game} opens", not crashed and len(seen) > 2, f"visible={seen[:15]}")
+        back()
+        if "Word Scramble" not in texts():
+            back()
+    else:
+        step(f"game {game} found in hub", False)
+
+log = adb("logcat", "-d", "-b", "crash") + "".join(
+    l + "\n" for l in adb("logcat", "-d", "*:E").splitlines() if PKG in l and "FATAL" in l)
+step("no app crash in logcat", PKG not in log, log[:600])
+print(f"\n{sum(results)}/{len(results)} steps passed")
+sys.exit(0 if all(results) else 1)

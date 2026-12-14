@@ -47,6 +47,30 @@
             android:name=".notifications.ReminderAlarmReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".widget.GoalWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_goal_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/goal_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.StreakWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_streak_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_widget_info" />
+        </receiver>
+
         <!-- Word of the Day home-screen widget -->
         <receiver
             android:name=".widget.WordOfDayWidgetReceiver"

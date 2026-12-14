@@ -1,0 +1,353 @@
+[
+ {
+  "root": "spect",
+  "origin": "Latin",
+  "meaningEn": "to look, to see",
+  "meaningTa": "பார்",
+  "meaningTe": "చూడు",
+  "meaningHi": "देखना",
+  "excludes": []
+ },
+ {
+  "root": "dict",
+  "origin": "Latin",
+  "meaningEn": "to say, to speak",
+  "meaningTa": "சொல்",
+  "meaningTe": "చెప్పు",
+  "meaningHi": "कहना",
+  "excludes": []
+ },
+ {
+  "root": "scrib|script",
+  "origin": "Latin",
+  "meaningEn": "to write",
+  "meaningTa": "எழுது",
+  "meaningTe": "రాయు",
+  "meaningHi": "लिखना",
+  "excludes": []
+ },
+ {
+  "root": "port",
+  "origin": "Latin",
+  "meaningEn": "to carry",
+  "meaningTa": "சுமந்து செல்",
+  "meaningTe": "మోసుకెళ్లు",
+  "meaningHi": "ले जाना, ढोना",
+  "excludes": []
+ },
+ {
+  "root": "struct",
+  "origin": "Latin",
+  "meaningEn": "to build",
+  "meaningTa": "கட்டு",
+  "meaningTe": "నిర్మించు",
+  "meaningHi": "बनाना, निर्माण करना",
+  "excludes": []
+ },
+ {
+  "root": "rupt",
+  "origin": "Latin",
+  "meaningEn": "to break",
+  "meaningTa": "உடை",
+  "meaningTe": "విరగడం",
+  "meaningHi": "तोड़ना",
+  "excludes": []
+ },
+ {
+  "root": "vert|vers",
+  "origin": "Latin",
+  "meaningEn": "to turn",
+  "meaningTa": "திரும்பு",
+  "meaningTe": "తిరగడం",
+  "meaningHi": "मोड़ना, घूमना",
+  "excludes": []
+ },
+ {
+  "root": "ject",
+  "origin": "Latin",
+  "meaningEn": "to throw",
+  "meaningTa": "எறி",
+  "meaningTe": "విసరడం",
+  "meaningHi": "फेंकना",
+  "excludes": []
+ },
+ {
+  "root": "tele",
+  "origin": "Greek",
+  "meaningEn": "far, distant",
+  "meaningTa": "தொலைவு",
+  "meaningTe": "దూరం",
+  "meaningHi": "दूर",
+  "excludes": []
+ },
+ {
+  "root": "bio",
+  "origin": "Greek",
+  "meaningEn": "life",
+  "meaningTa": "உயிர்",
+  "meaningTe": "జీవం",
+  "meaningHi": "जीवन",
+  "excludes": []
+ },
+ {
+  "root": "geo",
+  "origin": "Greek",
+  "meaningEn": "earth",
+  "meaningTa": "பூமி",
+  "meaningTe": "భూమి",
+  "meaningHi": "पृथ्वी",
+  "excludes": []
+ },
+ {
+  "root": "graph",
+  "origin": "Greek",
+  "meaningEn": "to write, to draw",
+  "meaningTa": "எழுது, வரை",
+  "meaningTe": "రాయు, గీయు",
+  "meaningHi": "लिखना, चित्र बनाना",
+  "excludes": []
+ },
+ {
+  "root": "chron",
+  "origin": "Greek",
+  "meaningEn": "time",
+  "meaningTa": "காலம்",
+  "meaningTe": "కాలం",
+  "meaningHi": "समय",
+  "excludes": []
+ },
+ {
+  "root": "phon",
+  "origin": "Greek",
+  "meaningEn": "sound",
+  "meaningTa": "ஒலி",
+  "meaningTe": "ధ్వని",
+  "meaningHi": "ध्वनि",
+  "excludes": []
+ },
+ {
+  "root": "aud",
+  "origin": "Latin",
+  "meaningEn": "to hear",
+  "meaningTa": "கேள்",
+  "meaningTe": "వినడం",
+  "meaningHi": "सुनना",
+  "excludes": []
+ },
+ {
+  "root": "miss",
+  "origin": "Latin",
+  "meaningEn": "to send",
+  "meaningTa": "அனுப்பு",
+  "meaningTe": "పంపడం",
+  "meaningHi": "भेजना",
+  "excludes": []
+ },
+ {
+  "root": "duc|duct",
+  "origin": "Latin",
+  "meaningEn": "to lead",
+  "meaningTa": "வழிநடத்து",
+  "meaningTe": "నడిపించు",
+  "meaningHi": "ले जाना, नेतृत्व करना",
+  "excludes": []
+ },
+ {
+  "root": "cred",
+  "origin": "Latin",
+  "meaningEn": "to believe",
+  "meaningTa": "நம்பு",
+  "meaningTe": "నమ్ము",
+  "meaningHi": "विश्वास करना",
+  "excludes": []
+ },
+ {
+  "root": "bene",
+  "origin": "Latin",
+  "meaningEn": "good, well",
+  "meaningTa": "நல்ல",
+  "meaningTe": "మంచి",
+  "meaningHi": "अच्छा",
+  "excludes": []
+ },
+ {
+  "root": "^mal",
+  "origin": "Latin",
+  "meaningEn": "bad, badly",
+  "meaningTa": "தீய",
+  "meaningTe": "చెడు",
+  "meaningHi": "बुरा",
+  "excludes": []
+ },
+ {
+  "root": "^auto",
+  "origin": "Greek",
+  "meaningEn": "self",
+  "meaningTa": "தானாக",
+  "meaningTe": "స్వయంగా",
+  "meaningHi": "स्वयं",
+  "excludes": []
+ },
+ {
+  "root": "anthrop",
+  "origin": "Greek",
+  "meaningEn": "human",
+  "meaningTa": "மனிதன்",
+  "meaningTe": "మానవుడు",
+  "meaningHi": "मनुष्य",
+  "excludes": []
+ },
+ {
+  "root": "cept|ceive|ceiv",
+  "origin": "Latin",
+  "meaningEn": "to take, to seize",
+  "meaningTa": "எடு",
+  "meaningTe": "తీసుకోవడం",
+  "meaningHi": "लेना, पकड़ना",
+  "excludes": []
+ },
+ {
+  "root": "form",
+  "origin": "Latin",
+  "meaningEn": "shape",
+  "meaningTa": "வடிவம்",
+  "meaningTe": "ఆకారం",
+  "meaningHi": "आकार",
+  "excludes": []
+ },
+ {
+  "root": "logy$",
+  "origin": "Greek",
+  "meaningEn": "study of",
+  "meaningTa": "ஆய்வு",
+  "meaningTe": "అధ్యయనం",
+  "meaningHi": "अध्ययन",
+  "excludes": []
+ },
+ {
+  "root": "mort",
+  "origin": "Latin",
+  "meaningEn": "death",
+  "meaningTa": "மரணம்",
+  "meaningTe": "మరణం",
+  "meaningHi": "मृत्यु",
+  "excludes": []
+ },
+ {
+  "root": "nov",
+  "origin": "Latin",
+  "meaningEn": "new",
+  "meaningTa": "புதிய",
+  "meaningTe": "కొత్త",
+  "meaningHi": "नया",
+  "excludes": []
+ },
+ {
+  "root": "pop",
+  "origin": "Latin",
+  "meaningEn": "people",
+  "meaningTa": "மக்கள்",
+  "meaningTe": "ప్రజలు",
+  "meaningHi": "लोग",
+  "excludes": []
+ },
+ {
+  "root": "scien|conscien",
+  "origin": "Latin",
+  "meaningEn": "to know",
+  "meaningTa": "அறி",
+  "meaningTe": "తెలుసుకోవడం",
+  "meaningHi": "जानना",
+  "excludes": []
+ },
+ {
+  "root": "tract",
+  "origin": "Latin",
+  "meaningEn": "to pull, to drag",
+  "meaningTa": "இழு",
+  "meaningTe": "లాగడం",
+  "meaningHi": "खींचना",
+  "excludes": []
+ },
+ {
+  "root": "voc|vok",
+  "origin": "Latin",
+  "meaningEn": "to call, voice",
+  "meaningTa": "அழை",
+  "meaningTe": "పిలవడం",
+  "meaningHi": "बुलाना, आवाज़",
+  "excludes": []
+ },
+ {
+  "root": "fract|frag",
+  "origin": "Latin",
+  "meaningEn": "to break",
+  "meaningTa": "உடை",
+  "meaningTe": "విరగడం",
+  "meaningHi": "टूटना",
+  "excludes": []
+ },
+ {
+  "root": "spir",
+  "origin": "Latin",
+  "meaningEn": "to breathe",
+  "meaningTa": "சுவாசி",
+  "meaningTe": "ఊపిరి పీల్చడం",
+  "meaningHi": "साँस लेना",
+  "excludes": []
+ },
+ {
+  "root": "therm",
+  "origin": "Greek",
+  "meaningEn": "heat",
+  "meaningTa": "வெப்பம்",
+  "meaningTe": "వేడి",
+  "meaningHi": "ऊष्मा, गर्मी",
+  "excludes": []
+ },
+ {
+  "root": "aqua|hydr",
+  "origin": "Latin/Greek",
+  "meaningEn": "water",
+  "meaningTa": "நீர்",
+  "meaningTe": "నీరు",
+  "meaningHi": "जल, पानी",
+  "excludes": []
+ },
+ {
+  "root": "photo",
+  "origin": "Greek",
+  "meaningEn": "light",
+  "meaningTa": "ஒளி",
+  "meaningTe": "కాంతి",
+  "meaningHi": "प्रकाश",
+  "excludes": []
+ },
+ {
+  "root": "psych",
+  "origin": "Greek",
+  "meaningEn": "mind",
+  "meaningTa": "மனம்",
+  "meaningTe": "మనస్సు",
+  "meaningHi": "मन",
+  "excludes": []
+ },
+ {
+  "root": "path",
+  "origin": "Greek",
+  "meaningEn": "feeling, suffering",
+  "meaningTa": "உணர்வு, துன்பம்",
+  "meaningTe": "భావన, బాధ",
+  "meaningHi": "भावना, पीड़ा",
+  "excludes": []
+ },
+ {
+  "root": "phil",
+  "origin": "Greek",
+  "meaningEn": "love",
+  "meaningTa": "அன்பு",
+  "meaningTe": "ప్రేమ",
+  "meaningHi": "प्रेम",
+  "excludes": []
+ }
+]

@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.VolumeUp
@@ -58,6 +59,13 @@ fun WordDetailScreen(
                     }
                 },
                 actions = {
+                    val shareContext = androidx.compose.ui.platform.LocalContext.current
+                    IconButton(
+                        enabled = word != null,
+                        onClick = { word?.let { com.wordnest.dailyvocabulary.ui.util.WordCardRenderer.share(shareContext, it, state.languageCode) } }
+                    ) {
+                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.word_share))
+                    }
                     IconButton(onClick = viewModel::toggleBookmark) {
                         Icon(
                             if (state.isBookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,

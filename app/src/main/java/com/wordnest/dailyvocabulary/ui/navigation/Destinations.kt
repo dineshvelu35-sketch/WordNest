@@ -27,6 +27,11 @@ object Destinations {
 
     const val QUIZ = "quiz"
 
+    const val DAILY5 = "daily5"
+    const val ROOTS = "roots"
+    const val STORY = "story"
+    const val VISUAL = "visual"
+
     const val GAMES_HUB = "games_hub"
 
     const val GAME = "game/{gameId}"

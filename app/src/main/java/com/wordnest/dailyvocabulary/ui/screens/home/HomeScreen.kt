@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Today
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -47,7 +51,11 @@ fun HomeScreen(
     onOpenGames: () -> Unit,
     onOpenExplore: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenLanguagePicker: () -> Unit
+    onOpenLanguagePicker: () -> Unit,
+    onOpenDaily5: () -> Unit,
+    onOpenRoots: () -> Unit,
+    onOpenStory: () -> Unit,
+    onOpenVisual: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
 
@@ -150,6 +158,40 @@ fun HomeScreen(
                         icon = Icons.AutoMirrored.Filled.MenuBook,
                         label = stringResource(R.string.home_explore_categories),
                         onClick = onOpenExplore,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    ActionCard(
+                        icon = Icons.Filled.Today,
+                        label = stringResource(R.string.home_daily5),
+                        onClick = onOpenDaily5,
+                        modifier = Modifier.weight(1f)
+                    )
+                    ActionCard(
+                        icon = Icons.Filled.AccountTree,
+                        label = stringResource(R.string.home_roots),
+                        onClick = onOpenRoots,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    ActionCard(
+                        icon = Icons.Filled.AutoStories,
+                        label = stringResource(R.string.home_story),
+                        onClick = onOpenStory,
+                        modifier = Modifier.weight(1f)
+                    )
+                    ActionCard(
+                        icon = Icons.Filled.Image,
+                        label = stringResource(R.string.home_visual),
+                        onClick = onOpenVisual,
                         modifier = Modifier.weight(1f)
                     )
                 }

@@ -1,10 +1,10 @@
 # Database Validation Report
 
-Generated 2026-12-14 12:24 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
+Generated 2026-12-14 16:50 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
 
 ## Actual entry count
 
-**177 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
+**2292 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
 
 This is a genuine starter dataset, not the 10,000-entry target — see "Known limitations" below and the README for how to extend it. No placeholder, dummy or auto-generated-filler rows are included: every entry listed here was individually authored and passed the checks below.
 
@@ -12,36 +12,36 @@ This is a genuine starter dataset, not the 10,000-entry target — see "Known li
 
 | Difficulty | Count |
 |---|---|
-| Beginner | 75 |
-| Intermediate | 78 |
-| Advanced | 24 |
+| Beginner | 601 |
+| Intermediate | 1045 |
+| Advanced | 646 |
 
 ## Breakdown by category
 
 | Category | Count |
 |---|---|
-| academic_english | 7 |
-| advanced_english_vocabulary | 12 |
-| business_english | 12 |
-| competitive_examinations | 6 |
-| confusing_english_words | 12 |
-| emotions_and_feelings | 9 |
-| everyday_english | 7 |
-| food_and_nature | 7 |
-| frequently_misspelled_words | 10 |
-| health_and_lifestyle | 8 |
-| idioms_and_phrases | 11 |
-| interview_vocabulary | 6 |
-| personality_and_behaviour | 11 |
-| phrasal_verbs | 13 |
-| placement_preparation | 3 |
-| professional_communication | 8 |
-| science | 10 |
-| spoken_english | 5 |
-| technology | 11 |
-| travel | 9 |
+| academic_english | 101 |
+| advanced_english_vocabulary | 131 |
+| business_english | 107 |
+| competitive_examinations | 100 |
+| confusing_english_words | 99 |
+| emotions_and_feelings | 131 |
+| everyday_english | 133 |
+| food_and_nature | 159 |
+| frequently_misspelled_words | 129 |
+| health_and_lifestyle | 133 |
+| idioms_and_phrases | 105 |
+| interview_vocabulary | 96 |
+| personality_and_behaviour | 96 |
+| phrasal_verbs | 140 |
+| placement_preparation | 91 |
+| professional_communication | 103 |
+| science | 99 |
+| spoken_english | 99 |
+| technology | 137 |
+| travel | 103 |
 
-Idioms included: 11. Phrasal verbs included: 13.
+Idioms included: 105. Phrasal verbs included: 140.
 
 ## Validation checks run
 

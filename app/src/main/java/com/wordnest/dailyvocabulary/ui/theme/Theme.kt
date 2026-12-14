@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -60,6 +61,7 @@ val LocalReducedAnimations = compositionLocalOf { false }
 fun WordNestTheme(
     themeMode: ThemeMode = ThemeMode.LIGHT,
     reducedAnimations: Boolean = false,
+    languageCode: String = "en",
     content: @Composable () -> Unit
 ) {
     // Deliberately NOT using dynamicLightColorScheme/dynamicDarkColorScheme —
@@ -77,7 +79,7 @@ fun WordNestTheme(
     CompositionLocalProvider(LocalReducedAnimations provides reducedAnimations) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = WordNestTypography,
+            typography = remember(languageCode) { wordNestTypography(languageCode) },
             content = content
         )
     }

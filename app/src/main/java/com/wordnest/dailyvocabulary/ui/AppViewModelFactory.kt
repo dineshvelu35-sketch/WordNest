@@ -65,6 +65,27 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                     container.bookmarkDao, container.customWordDao, container.mistakeDao
                 )
 
+            com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel(
+                    container.vocabularyRepository, container.progressRepository,
+                    container.gamificationRepository, container.preferencesRepository
+                )
+
+            com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel(
+                    container.contentRepository, container.vocabularyRepository, container.preferencesRepository
+                )
+
+            com.wordnest.dailyvocabulary.ui.screens.story.StoryViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.story.StoryViewModel(
+                    container.contentRepository, container.vocabularyRepository
+                )
+
+            com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel(
+                    container.contentRepository, container.vocabularyRepository
+                )
+
             com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel(container.gameHighScoreDao)
 

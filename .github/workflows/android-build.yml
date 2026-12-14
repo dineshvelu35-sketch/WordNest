@@ -101,3 +101,42 @@ jobs:
           files: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/bundle/release/*.aab
+
+  emulator-smoke-test:
+    # Installs the freshly built debug APK on an API 34 emulator and walks through the main screens,
+    # printing every step with the texts it saw (the log is the evidence) and saving screenshots.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: WordNest-debug-apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run smoke test on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install -r apk/app-debug.apk
+            adb shell pm list packages | grep wordnest
+            OUT=screenshots python3 tools/emulator_tour.py | tee emulator_tour.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-screenshots
+          path: |
+            screenshots
+            emulator_tour.log
+          if-no-files-found: warn
+
