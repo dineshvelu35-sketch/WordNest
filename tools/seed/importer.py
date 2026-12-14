@@ -5,7 +5,7 @@ Drop batch files into tools/seed/batches/ and re-run build_seed_dataset.py.
 Supported batch formats (processed in sorted filename order; ids are assigned
 automatically after the core set, so batches never need to know ids):
 
-  *.py    defines ROWS = [ (word, ipa, pos, meaning_en, meaning_ta, meaning_te, meaning_hi,
+  *.py    defines ROWS (17 fields, or 14 "compact" fields without the three translated examples) = [ (word, ipa, pos, meaning_en, meaning_ta, meaning_te, meaning_hi,
                             example, example_ta, example_te, example_hi, professional_example,
                             "syn1|syn2", "ant1|ant2", difficulty, category, "TAG1|TAG2"), ... ]
   *.json  a list of dicts using the authoring schema from words_data.py (without "id")
@@ -33,10 +33,19 @@ def _split(value):
     return [p.strip() for p in str(value).split("|") if p.strip()] if value else []
 
 
+# Compact rows omit the three translated example sentences (14 fields instead of 17).
+COMPACT_FIELDS = [f for f in ROW_FIELDS if f not in ("example_simple_ta", "example_simple_te", "example_simple_hi")]
+
+
 def _from_row(row: tuple) -> dict:
-    if len(row) != len(ROW_FIELDS):
-        raise ValueError(f"row for {row[0] if row else '?'} has {len(row)} fields, expected {len(ROW_FIELDS)}")
-    d = dict(zip(ROW_FIELDS, row))
+    if len(row) == len(ROW_FIELDS):
+        d = dict(zip(ROW_FIELDS, row))
+    elif len(row) == len(COMPACT_FIELDS):
+        d = dict(zip(COMPACT_FIELDS, row))
+    else:
+        raise ValueError(
+            f"row for {row[0] if row else '?'} has {len(row)} fields, expected {len(ROW_FIELDS)} or {len(COMPACT_FIELDS)}"
+        )
     for f in LIST_FIELDS:
         if f in d:
             d[f] = _split(d[f])
@@ -59,6 +68,8 @@ def _normalise_dict(d: dict) -> dict:
 def load_batches(batch_dir: Path, start_id: int) -> list:
     words = []
     for path in sorted(batch_dir.glob("*")):
+        if path.suffix not in (".py", ".json", ".csv"):
+            continue
         if path.suffix == ".py":
             spec = importlib.util.spec_from_file_location(path.stem, path)
             mod = importlib.util.module_from_spec(spec)

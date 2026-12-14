@@ -1,6 +1,6 @@
 # Database Validation Report
 
-Generated 2026-12-14 12:03 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
+Generated 2026-12-14 12:24 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
 
 ## Actual entry count
 

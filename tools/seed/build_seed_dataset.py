@@ -129,7 +129,9 @@ def validate(words: list[dict]) -> list[str]:
             for field in (f"meaning_{lang}", f"example_simple_{lang}"):
                 text = w.get(field) or ""
                 if not text.strip():
-                    problems.append(f"id={w['id']} ({w['word']}): missing '{field}'")
+                    # Translated example sentences are optional (compact rows); meanings never are.
+                    if field.startswith("meaning_"):
+                        problems.append(f"id={w['id']} ({w['word']}): missing '{field}'")
                     continue
                 letters = [c for c in re.sub(r"'[^']*'", "", text) if c.isalpha()]  # ignore quoted English words like 'principle'
                 in_block = [c for c in letters if lo <= ord(c) <= hi]
@@ -340,7 +342,39 @@ def write_report(words: list[dict], problems: list[str]) -> None:
     OUT_REPORT.write_text("\n".join(lines), encoding="utf-8")
 
 
+def check_batch(batch_file: str) -> int:
+    """Validate ONE batch file against the core set and every other batch, without writing anything.
+    For authors: python3 tools/seed/build_seed_dataset.py --check tools/seed/batches/batch_x.py"""
+    import importlib.util
+    import shutil
+    import tempfile
+    import importer
+
+    target = Path(batch_file).resolve()
+    spec = importlib.util.spec_from_file_location("chk", target)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    my_heads = {r[0].strip().lower() for r in mod.ROWS}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        for p in sorted(BATCH_DIR.glob("*")):
+            if p.suffix in (".py", ".json", ".csv") and p.resolve() != target:
+                shutil.copy(p, Path(tmp) / p.name)
+        shutil.copy(target, Path(tmp) / target.name)
+        words = CORE_WORDS + importer.load_batches(Path(tmp), start_id=max(w["id"] for w in CORE_WORDS) + 1)
+
+    mine = [w for w in words if w["word"].strip().lower() in my_heads]
+    problems = [p for p in validate(words) if any(f"({w['word']})" in p for w in mine)]
+    dups = [p for p in validate(words) if "Duplicate headwords" in p and any(h in p.lower() for h in my_heads)]
+    for p in problems + dups:
+        print("  -", p)
+    print(f"{target.name}: {len(mod.ROWS)} rows, {len(problems) + len(dups)} problem(s)")
+    return 1 if (problems or dups) else 0
+
+
 def main() -> int:
+    if len(sys.argv) == 3 and sys.argv[1] == "--check":
+        return check_batch(sys.argv[2])
     problems = validate(WORDS)
     spell_notes = spelling_warnings(WORDS)
     if spell_notes:
