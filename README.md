@@ -9,12 +9,12 @@ Fully offline English-vocabulary app for Android (Kotlin, Jetpack Compose, Mater
 | Item | Status |
 |---|---|
 | Builds in CI (GitHub Actions, Gradle 8.9, AGP 8.7.3, JDK 17) | Yes: debug APK and release AAB build successfully |
-| Unit tests | 31 JVM tests pass in CI (SRS, quiz, streaks/XP/badges, all game logic, word search, daily pick) |
-| Lint | 0 errors; warnings only (partial translations are warnings by design) |
-| Instrumented / UI tests, on-device run | **Not run.** No emulator or device was available; no `androidTest` tests exist. Screens were never launched by the author |
-| Vocabulary | **177 validated entries**, not 10,000 (see `docs/DATABASE_VALIDATION_REPORT.md`) |
+| Unit tests | 41 JVM tests pass in CI (SRS, quiz, streaks/XP/badges, all game logic, word search, daily pick incl. Daily 5 rotation, root matching, picture quiz) |
+| Lint | 0 errors; warnings only |
+| Runtime smoke test | **Passed on an API 34 emulator in CI (33 of 33 steps):** first launch, onboarding, all five tabs, Daily 5, Root Explorer, Mini Story, Visual Vocabulary, all nine games opening with real content, no crash in logcat. Evidence: the `emulator-smoke-test` job log and the `emulator-screenshots` artifact. It is a smoke test (screens open and show the expected text), **not** a full functional test: language/theme switching, notifications, TTS audio, widgets, backup/restore, CSV export and day rollover have not been exercised on a device |
+| Vocabulary | **2,540 structurally validated entries**, not 10,000 (see `docs/DATABASE_VALIDATION_REPORT.md`) |
 | Games | All 9 implemented |
-| Translations | Tamil/Telugu/Hindi are AI-drafted, need native-speaker review. UI strings are about 130 keys per language, the rest fall back to English |
+| Translations | Tamil/Telugu/Hindi word meanings and all UI strings are AI-drafted and need native-speaker review. Automated checks only verify structure and script, **not** linguistic correctness |
 | Release signing | The AAB is **unsigned**. Sign it with your own upload key before Google Play |
 
 ## Getting the APK and AAB
@@ -22,7 +22,11 @@ Fully offline English-vocabulary app for Android (Kotlin, Jetpack Compose, Mater
 Every push to `main` runs the workflow in `.github/workflows/android-build.yml` and uploads two build artifacts (`WordNest-debug-apk`, `WordNest-release-aab`) to the run page under the repo's Actions tab (GitHub requires you to be signed in to download workflow artifacts).
 Pushing a tag such as `v1.0.0` also attaches the same files to a public GitHub Release (marked pre-release).
 
-The APK is signed with the standard Android **debug** key. It targets Android 10+ (minSdk 29) and uses the real application id. It has not been installed on a device by the author, so treat it as a test build, not a Play Store upload.
+The APK is signed with the standard Android **debug** key. It targets Android 10+ (minSdk 29) and uses the real application id. It installs and launches on an API 34 emulator (see the smoke test above) but has not been tried on a physical phone, so treat it as a test build, not a Play Store upload.
+
+### Publishing a GitHub Release (you do this once)
+
+The authoring session was not allowed to create tags or releases. From a clone with write access run `git tag v1.0.0 && git push origin v1.0.0`; the workflow then attaches the APK and AAB to a public pre-release at `https://github.com/dineshvelu35-sketch/WordNest/releases`. Until then, download the artifacts from the latest run under the Actions tab.
 
 ## Build locally
 
@@ -34,7 +38,7 @@ The pure-Kotlin logic tests can also run without the Android SDK: `tools/run_uni
 
 ## Features
 
-Onboarding; Home with a stable Word of the Day, Idiom of the Day and Phrasal Verb of the Day; Explore/search and 20 categories; word detail with offline text-to-speech; flashcards (Again/Hard/Good/Easy, 1/3/7/14/30/60-day spaced repetition); 10-question daily quiz (10 question types); **nine games**: Word Scramble, Word Match, Guess the Word, Missing Letters, Word Puzzle (word search), Synonym Challenge, Antonym Battle, Spelling Bee (spoken word), Rapid Fire (60 seconds); My Words (bookmarks, custom words, mistake book, CSV export); Progress dashboard; XP, streaks and badges; Settings (language, theme, font size, goals, reminders, backup/restore, reset); local notifications (tapping the morning one opens that word); Word of the Day home-screen widget.
+Onboarding; Home with a stable Word of the Day, Idiom of the Day and Phrasal Verb of the Day; Explore/search and 20 categories; word detail with offline text-to-speech; flashcards (Again/Hard/Good/Easy, 1/3/7/14/30/60-day spaced repetition); 10-question daily quiz (10 question types); **nine games**: Word Scramble, Word Match, Guess the Word, Missing Letters, Word Puzzle (word search), Synonym Challenge, Antonym Battle, Spelling Bee (spoken word), Rapid Fire (60 seconds); My Words (bookmarks, custom words, mistake book, CSV export); Progress dashboard; XP, streaks and badges; Settings (language, theme, font size, goals, reminders, backup/restore, reset); local notifications (tapping the morning one opens that word); Word of the Day, Daily Goal and Learning Streak home-screen widgets; **Daily 5 Words**, **Word Root Explorer** (roots matched live against the dictionary), **Daily Mini Story** (about 30 hand-written stories, one per day), **Visual Vocabulary** (emoji picture cards plus a picture quiz) and shareable **word-card images** (Share icon on the word page, rendered on the device).
 
 Theme: Light is the default. Light, Dark and Follow System are separate explicit colour schemes; the app never uses dynamic colour and opts out of Android Force Dark.
 
@@ -42,10 +46,12 @@ Offline: the only data source is the bundled database. Notifications use `AlarmM
 
 ## Known limitations
 
-- Not built: Daily 5, Root Word, Mini Story and Visual Vocabulary modules, goal and streak widgets, word-card image sharing, slow/UK-US pronunciation, custom flashcard collection UI, skill assessment, timed quiz mode, bundled Poppins/Noto fonts (system fonts are used), Play Store screenshots.
+- Not built: slow/UK-US pronunciation, custom flashcard collection UI, skill assessment, timed quiz mode, Poppins for Latin text (the system font is used for English; Noto Sans Tamil/Telugu/Devanagari are bundled and used per language), Play Store listing graphics (the emulator screenshots are raw captures, not designed store assets).
+- The widgets refresh at most every 30 minutes and when Android asks.
+- Visual Vocabulary uses emoji, which look different per device; it covers about 70 concrete nouns.
 - The Spelling Master badge needs a Spelling Bee score of 35 or more (7 of 8 correct).
 - Backup/restore covers settings, custom words and bookmarks, not mastery state.
-- Games need enough suitable words; with the current 177 entries Antonym Battle draws from 124 words that have antonyms.
+- Games need enough suitable words; Antonym Battle only draws from words that have antonyms.
 
 ## Growing the vocabulary (content importer)
 

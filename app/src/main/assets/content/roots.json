@@ -33,7 +33,9 @@
   "meaningTa": "சுமந்து செல்",
   "meaningTe": "మోసుకెళ్లు",
   "meaningHi": "ले जाना, ढोना",
-  "excludes": []
+  "excludes": [
+   "Proportion"
+  ]
  },
  {
   "root": "struct",
@@ -60,7 +62,11 @@
   "meaningTa": "திரும்பு",
   "meaningTe": "తిరగడం",
   "meaningHi": "मोड़ना, घूमना",
-  "excludes": []
+  "excludes": [
+   "Leftovers",
+   "Overtake",
+   "Overtime"
+  ]
  },
  {
   "root": "ject",
@@ -87,7 +93,9 @@
   "meaningTa": "உயிர்",
   "meaningTe": "జీవం",
   "meaningHi": "जीवन",
-  "excludes": []
+  "excludes": [
+   "Dubious"
+  ]
  },
  {
   "root": "geo",
@@ -96,7 +104,11 @@
   "meaningTa": "பூமி",
   "meaningTe": "భూమి",
   "meaningHi": "पृथ्वी",
-  "excludes": []
+  "excludes": [
+   "Courageous",
+   "Gorgeous",
+   "Pigeon"
+  ]
  },
  {
   "root": "graph",
@@ -132,7 +144,10 @@
   "meaningTa": "கேள்",
   "meaningTe": "వినడం",
   "meaningHi": "सुनना",
-  "excludes": []
+  "excludes": [
+   "Audacious",
+   "Laud"
+  ]
  },
  {
   "root": "miss",
@@ -141,7 +156,9 @@
   "meaningTa": "அனுப்பு",
   "meaningTe": "పంపడం",
   "meaningHi": "भेजना",
-  "excludes": []
+  "excludes": [
+   "Misspell"
+  ]
  },
  {
   "root": "duc|duct",
@@ -177,7 +194,9 @@
   "meaningTa": "தீய",
   "meaningTe": "చెడు",
   "meaningHi": "बुरा",
-  "excludes": []
+  "excludes": [
+   "Malleable"
+  ]
  },
  {
   "root": "^auto",
@@ -240,7 +259,9 @@
   "meaningTa": "புதிய",
   "meaningTe": "కొత్త",
   "meaningHi": "नया",
-  "excludes": []
+  "excludes": [
+   "Turnover"
+  ]
  },
  {
   "root": "pop",
