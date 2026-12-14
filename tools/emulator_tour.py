@@ -117,6 +117,16 @@ for tab, needle, shot_name in (("Explore", "Explore", "03_explore"), ("Practice"
     step(f"tab {tab} opens", tap(tab, scroll=0, exact=True))
     expect(f"tab {tab} content", [needle], shot_name)
 
+def go_home():
+    """Press Back until the bottom navigation is visible (never leaving the app), then open Home."""
+    for _ in range(8):
+        seen = texts()
+        if "Explore" in seen and "Practice" in seen:
+            break
+        back()
+    tap("Home", scroll=0, exact=True)
+
+
 def crash_log():
     return adb("logcat", "-d", "-b", "crash")[-3000:]
 
@@ -141,7 +151,7 @@ def settings_regression():
         step("choose English again", tap("English", scroll=0))
         time.sleep(1)
         step("no crash after switching back to English", "FATAL" not in crash_log(), crash_log())
-    back()
+    go_home()
     expect("back to Home", ["Word Games"])
     # Notification bell icon.
     step("Home: tap Notification bell", tap("Notifications", scroll=0))
@@ -153,7 +163,7 @@ def settings_regression():
     step("no crash after toggling reminder", "FATAL" not in crash_log(), crash_log())
     step("toggle morning reminder back", tap("Morning vocabulary reminder", scroll=0))
     step("no crash after toggling back", "FATAL" not in crash_log(), crash_log())
-    back()
+    go_home()
 
 
 settings_regression()
@@ -212,7 +222,7 @@ def datastore_text():
 
 def persistence_regression():
     """Regression: onboarding shows once; learned words, XP and settings survive every kind of restart."""
-    tap("Home", scroll=0, exact=True)
+    go_home()
     step("mark word of the day as learned", tap("Mark as learned", scroll=0))
     time.sleep(1)
     before = texts()
@@ -246,6 +256,7 @@ def persistence_regression():
     step("after device restart: Home opens directly", on_home_without_onboarding(), f"visible={texts()[:15]}")
     step("after device restart: learned progress kept", any(t.startswith("1 of") for t in texts()))
     # Settings persistence: change language, restart, check the stored value and that onboarding stays away.
+    go_home()
     tap("App language", scroll=0)
     tap("App language", scroll=0)
     step("choose Tamil to test persistence", tap("தமிழ்", scroll=0))
