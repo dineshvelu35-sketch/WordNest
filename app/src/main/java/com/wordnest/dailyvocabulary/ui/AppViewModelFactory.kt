@@ -44,6 +44,12 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                 )
             }
 
+            com.wordnest.dailyvocabulary.ui.screens.progress.ProgressViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.progress.ProgressViewModel(
+                    container.vocabularyRepository, container.progressRepository,
+                    container.gamificationRepository, container.quizRepository
+                )
+
             com.wordnest.dailyvocabulary.ui.screens.mywords.MyWordsViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.mywords.MyWordsViewModel(
                     container.bookmarkDao, container.customWordDao, container.mistakeDao
