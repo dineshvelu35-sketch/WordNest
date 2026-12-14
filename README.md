@@ -22,7 +22,7 @@ Fully offline English-vocabulary app for Android (Kotlin, Jetpack Compose, Mater
 Every push to `main` runs the workflow in `.github/workflows/android-build.yml` and uploads two build artifacts (`WordNest-debug-apk`, `WordNest-release-aab`) to the run page under the repo's Actions tab (GitHub requires you to be signed in to download workflow artifacts).
 Pushing a tag such as `v1.0.0` also attaches the same files to a public GitHub Release (marked pre-release).
 
-The APK is signed with the standard Android **debug** key. It installs and runs on Android 10+ (minSdk 29) and uses the real application id, so it is suitable for testing and sideloading, not for Play Store upload.
+The APK is signed with the standard Android **debug** key. It targets Android 10+ (minSdk 29) and uses the real application id. It has not been installed on a device by the author, so treat it as a test build, not a Play Store upload.
 
 ## Build locally
 
