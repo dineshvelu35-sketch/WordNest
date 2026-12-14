@@ -79,6 +79,7 @@ def expect(name, needles, shot_name=None):
 
 
 adb("logcat", "-c")
+adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 adb("shell", "am", "force-stop", PKG)
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 time.sleep(6)
