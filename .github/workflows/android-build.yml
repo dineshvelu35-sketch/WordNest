@@ -39,6 +39,20 @@ jobs:
       - name: Unit tests
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest
 
+      - name: Unit test summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          total = fail = err = skip = 0
+          for f in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+              r = ET.parse(f).getroot()
+              t, fl, e, sk = (int(r.get(k, 0)) for k in ("tests", "failures", "errors", "skipped"))
+              total += t; fail += fl; err += e; skip += sk
+              print(f"{r.get('name')}: {t} tests, {fl} failures, {e} errors, {sk} skipped")
+          print(f"TOTAL: {total} tests, {fail} failures, {err} errors, {skip} skipped")
+          PY
+
       - name: Build debug APK (installable, shares the real application id)
         run: ./gradlew --no-daemon assembleDebug
 
