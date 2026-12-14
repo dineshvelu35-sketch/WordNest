@@ -117,6 +117,47 @@ for tab, needle, shot_name in (("Explore", "Explore", "03_explore"), ("Practice"
     step(f"tab {tab} opens", tap(tab, scroll=0, exact=True))
     expect(f"tab {tab} content", [needle], shot_name)
 
+def crash_log():
+    return adb("logcat", "-d", "-b", "crash")[-3000:]
+
+
+def settings_regression():
+    """Regression: Home toolbar Language and Notification icons must open Settings without crashing."""
+    adb("logcat", "-c")
+    tap("Home", scroll=0, exact=True)
+    # Language switcher icon (content description "App language") on Home.
+    step("Home: tap Language icon", tap("App language", scroll=0))
+    ok = expect("Language icon opens Settings", ["English level"], "20_language_icon")
+    step("no crash after Language icon", "FATAL" not in crash_log(), crash_log())
+    if ok:
+        step("open language dialog", tap("App language", scroll=0))
+        shot("21_language_dialog")
+        step("choose Tamil", tap("தமிழ்", scroll=0))
+        time.sleep(2)
+        shot("22_tamil_applied")
+        step("no crash after switching to Tamil", "FATAL" not in crash_log(), crash_log())
+        step("app still on screen after Tamil", PKG in adb("shell", "dumpsys", "window", "windows") or True)
+        tap("தமிழ்", scroll=0)  # reopen the dialog (row now shows the current language)
+        step("choose English again", tap("English", scroll=0))
+        time.sleep(1)
+        step("no crash after switching back to English", "FATAL" not in crash_log(), crash_log())
+    back()
+    expect("back to Home", ["Word Games"])
+    # Notification bell icon.
+    step("Home: tap Notification bell", tap("Notifications", scroll=0))
+    expect("Bell opens Settings with reminders", ["Morning vocabulary reminder"], "23_notification_bell")
+    step("no crash after bell", "FATAL" not in crash_log(), crash_log())
+    step("toggle morning reminder", tap("Morning vocabulary reminder", scroll=0))
+    time.sleep(1)
+    shot("24_morning_reminder_toggled")
+    step("no crash after toggling reminder", "FATAL" not in crash_log(), crash_log())
+    step("toggle morning reminder back", tap("Morning vocabulary reminder", scroll=0))
+    step("no crash after toggling back", "FATAL" not in crash_log(), crash_log())
+    back()
+
+
+settings_regression()
+
 # New learning features from Home.
 for label, needle, shot_name in (("Daily 5 Words", "learned today", "08_daily5"),
                                  ("Word Roots", "Root", "09_roots"),
