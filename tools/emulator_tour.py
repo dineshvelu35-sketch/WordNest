@@ -85,16 +85,29 @@ time.sleep(6)
 shot("01_first_launch")
 print("first launch texts:", texts()[:25], flush=True)
 
-# Onboarding: walk forward until the bottom navigation shows.
-for _ in range(14):
+# Onboarding: dismiss the permission dialog, then press the forward button on every page; when a page does
+# not change (a choice is required first), pick an option and try again. Never press Back here (it would exit).
+prev = None
+for _ in range(30):
     seen = texts()
     if "Explore" in seen and "Practice" in seen:
         break
-    for label in ("Beginner", "5 words a day", "Get started", "Next", "Skip", "Continue", "Finish", "Done"):
+    if "WordNest" in seen and "Gmail" in seen:  # fell back to the launcher: reopen the app
+        adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+        time.sleep(4)
+        continue
+    if tap("Allow", scroll=0, exact=True):
+        continue
+    stalled = seen == prev
+    prev = seen
+    labels = ("Get started", "Next", "Continue", "Finish", "Done")
+    if stalled:
+        labels = ("Beginner", "5 words a day", "English") + labels
+    for label in labels:
         if tap(label, scroll=0):
             break
     else:
-        adb("shell", "input", "keyevent", "4")
+        tap("Skip", scroll=0)
 step("onboarding completes to Home", "Explore" in texts() and "Practice" in texts())
 expect("Home shows word of the day and goal", ["Word Games"], "02_home")
 

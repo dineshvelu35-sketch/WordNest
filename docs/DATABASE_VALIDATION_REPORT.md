@@ -1,10 +1,10 @@
 # Database Validation Report
 
-Generated 2026-12-14 16:51 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
+Generated 2026-12-14 17:06 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
 
 ## Actual entry count
 
-**2508 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
+**2540 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
 
 This is a genuine starter dataset, not the 10,000-entry target — see "Known limitations" below and the README for how to extend it. No placeholder, dummy or auto-generated-filler rows are included: every entry listed here was individually authored and passed the checks below.
 
@@ -12,9 +12,9 @@ This is a genuine starter dataset, not the 10,000-entry target — see "Known li
 
 | Difficulty | Count |
 |---|---|
-| Beginner | 622 |
-| Intermediate | 1136 |
-| Advanced | 750 |
+| Beginner | 627 |
+| Intermediate | 1153 |
+| Advanced | 760 |
 
 ## Breakdown by category
 
@@ -31,11 +31,11 @@ This is a genuine starter dataset, not the 10,000-entry target — see "Known li
 | frequently_misspelled_words | 129 |
 | health_and_lifestyle | 133 |
 | idioms_and_phrases | 105 |
-| interview_vocabulary | 123 |
+| interview_vocabulary | 153 |
 | personality_and_behaviour | 96 |
 | phrasal_verbs | 140 |
 | placement_preparation | 104 |
-| professional_communication | 103 |
+| professional_communication | 105 |
 | science | 99 |
 | spoken_english | 99 |
 | technology | 137 |
