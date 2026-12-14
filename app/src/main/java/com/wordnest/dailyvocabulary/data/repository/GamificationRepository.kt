@@ -126,6 +126,18 @@ class GamificationRepository(
         )
     }
 
+    /** "Reset progress" (section 20 settings): clears streak/XP history,
+     *  quiz history, weekly-challenge state and badges/high-scores — the
+     *  gamification half of the reset; see [ProgressRepository.clearAllProgress]
+     *  for the mastery-state half. */
+    suspend fun resetAllGamificationData() {
+        activityDao.clearAll()
+        quizDao.clearAll()
+        achievementDao.clearAll()
+        weeklyChallengeDao.clearAll()
+        gameHighScoreDao.clearAll()
+    }
+
     private fun todayIso(nowMillis: Long): String =
         Instant.ofEpochMilli(nowMillis).atZone(ZoneId.systemDefault()).toLocalDate().toString()
 }

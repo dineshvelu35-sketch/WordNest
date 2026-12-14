@@ -215,6 +215,8 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_language">App language</string>
+    <string name="settings_english_level">English level</string>
+    <string name="settings_daily_goal">Daily word goal</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
@@ -229,10 +231,14 @@
     <string name="settings_backup_restore">Backup and restore</string>
     <string name="settings_backup">Back up now</string>
     <string name="settings_restore">Restore from backup</string>
+    <string name="settings_restore_success">Backup restored successfully.</string>
+    <string name="settings_restore_failure">That file couldn\'t be read as a WordNest backup.</string>
     <string name="settings_reset_progress">Reset progress</string>
     <string name="settings_reset_progress_confirm_title">Reset all progress?</string>
     <string name="settings_reset_progress_confirm_body">This clears your streak, XP, mastery levels and quiz history. Your vocabulary database stays installed. This can\'t be undone.</string>
     <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_privacy_policy_body">WordNest works entirely on your device. It has no account/login, no analytics or tracking SDKs, no ads, and makes no network requests — your vocabulary, progress, notebook entries and settings are stored only in this app\'s local database and never leave your phone unless you explicitly export or share them yourself (My Words → Export as CSV, or Settings → Back up now).</string>
+    <string name="settings_about_body">WordNest – Daily Vocabulary helps you build English vocabulary a little every day, entirely offline. See the project\'s README for the current word count, supported languages and build details.</string>
     <string name="settings_open_source_licenses">Open-source licenses</string>
     <string name="settings_about">About WordNest</string>
     <string name="settings_version">Version %1$s</string>

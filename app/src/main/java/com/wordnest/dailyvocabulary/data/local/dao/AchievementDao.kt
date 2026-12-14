@@ -17,4 +17,7 @@ interface AchievementDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM achievements WHERE badgeId = :badgeId)")
     suspend fun isUnlocked(badgeId: String): Boolean
+
+    @Query("DELETE FROM achievements")
+    suspend fun clearAll()
 }

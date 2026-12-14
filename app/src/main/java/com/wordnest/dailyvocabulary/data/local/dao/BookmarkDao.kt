@@ -22,6 +22,9 @@ interface BookmarkDao {
     @Query("SELECT * FROM bookmarks WHERE wordId = :wordId")
     suspend fun get(wordId: Int): BookmarkEntity?
 
+    @Query("SELECT * FROM bookmarks")
+    suspend fun getAllOnce(): List<BookmarkEntity>
+
     @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE wordId = :wordId)")
     fun observeIsBookmarked(wordId: Int): Flow<Boolean>
 

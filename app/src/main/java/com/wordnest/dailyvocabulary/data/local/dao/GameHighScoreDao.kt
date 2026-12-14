@@ -18,6 +18,9 @@ interface GameHighScoreDao {
     @Query("SELECT * FROM game_high_scores WHERE gameId = :gameId")
     fun observe(gameId: String): Flow<GameHighScoreEntity?>
 
+    @Query("DELETE FROM game_high_scores")
+    suspend fun clearAll()
+
     @Transaction
     suspend fun submitScore(gameId: String, score: Int, nowMillis: Long) {
         val existing = get(gameId)

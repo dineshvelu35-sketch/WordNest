@@ -73,6 +73,11 @@ class ProgressRepository(
         return !wasAlreadyLearned
     }
 
+    /** "Reset progress" (section 20 settings): clears mastery state only —
+     *  bookmarks, custom words and the mistake book are a separate personal
+     *  notebook (section 16) and are deliberately left untouched. */
+    suspend fun clearAllProgress() = progressDao.clearAll()
+
     private fun todayIso(nowMillis: Long): String =
         java.time.Instant.ofEpochMilli(nowMillis)
             .atZone(java.time.ZoneId.systemDefault())

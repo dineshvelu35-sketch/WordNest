@@ -32,6 +32,9 @@ interface ActivityDao {
     @Query("SELECT COALESCE(SUM(xpEarned), 0) FROM daily_activity")
     fun observeTotalXp(): Flow<Int>
 
+    @Query("DELETE FROM daily_activity")
+    suspend fun clearAll()
+
     @androidx.room.Transaction
     suspend fun addXp(dateIso: String, xp: Int) {
         val existing = get(dateIso)

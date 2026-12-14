@@ -25,4 +25,7 @@ interface QuizDao {
 
     @Query("SELECT SUM(correctCount) FROM quiz_attempts")
     suspend fun totalCorrectAnswers(): Int?
+
+    @Query("DELETE FROM quiz_attempts")
+    suspend fun clearAll()
 }

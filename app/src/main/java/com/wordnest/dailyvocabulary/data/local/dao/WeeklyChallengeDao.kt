@@ -12,4 +12,7 @@ interface WeeklyChallengeDao {
 
     @Query("SELECT * FROM weekly_challenge WHERE weekStartIso = :weekStartIso")
     suspend fun get(weekStartIso: String): WeeklyChallengeEntity?
+
+    @Query("DELETE FROM weekly_challenge")
+    suspend fun clearAll()
 }
