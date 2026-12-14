@@ -19,11 +19,19 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE id = :id")
     suspend fun getById(id: Int): WordEntity?
 
+    @Query("SELECT * FROM words WHERE id IN (:ids)")
+    suspend fun getByIds(ids: List<Int>): List<WordEntity>
+
     @Query("SELECT * FROM words WHERE id = :id")
     fun observeById(id: Int): Flow<WordEntity?>
 
     @Query("SELECT * FROM words ORDER BY word ASC")
     fun observeAll(): Flow<List<WordEntity>>
+
+    /** One-shot snapshot (no Flow subscription) — used where callers just need
+     *  the current full pool once, e.g. as the distractor pool for quiz generation. */
+    @Query("SELECT * FROM words")
+    suspend fun getAllOnce(): List<WordEntity>
 
     @Query(
         """

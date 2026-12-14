@@ -27,6 +27,9 @@ interface ProgressDao {
     @Query("SELECT COUNT(*) FROM word_progress WHERE isLearned = 1")
     fun observeLearnedCount(): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM word_progress WHERE isLearned = 1")
+    suspend fun countLearnedOnce(): Int
+
     @Query(
         "SELECT * FROM word_progress WHERE nextReviewAt IS NOT NULL AND nextReviewAt <= :nowMillis " +
             "ORDER BY nextReviewAt ASC LIMIT :limit"

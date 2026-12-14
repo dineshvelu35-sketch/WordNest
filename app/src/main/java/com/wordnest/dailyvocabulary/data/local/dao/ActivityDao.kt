@@ -20,6 +20,12 @@ interface ActivityDao {
     @Query("SELECT * FROM daily_activity WHERE dateIso BETWEEN :startIso AND :endIso ORDER BY dateIso ASC")
     fun observeRange(startIso: String, endIso: String): Flow<List<DailyActivityEntity>>
 
+    @Query("SELECT * FROM daily_activity WHERE dateIso BETWEEN :startIso AND :endIso ORDER BY dateIso ASC")
+    suspend fun getRangeOnce(startIso: String, endIso: String): List<DailyActivityEntity>
+
+    @Query("SELECT dateIso FROM daily_activity")
+    suspend fun getAllActiveDatesOnce(): List<String>
+
     @Query("SELECT * FROM daily_activity ORDER BY dateIso DESC LIMIT :days")
     suspend fun recent(days: Int): List<DailyActivityEntity>
 

@@ -14,5 +14,8 @@ data class DailyActivityEntity(
     val wordsLearned: Int = 0,
     val wordsReviewed: Int = 0,
     val quizzesCompleted: Int = 0,
-    val xpEarned: Int = 0
+    val xpEarned: Int = 0,
+    /** Guards the one-time +50 XP "daily goal complete" bonus (section 14) so
+     *  it can't be re-awarded by, say, unmarking and re-marking a word learned. */
+    val dailyGoalBonusAwarded: Boolean = false
 )

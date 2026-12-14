@@ -13,6 +13,7 @@ import com.wordnest.dailyvocabulary.data.local.dao.GameHighScoreDao
 import com.wordnest.dailyvocabulary.data.local.dao.MistakeDao
 import com.wordnest.dailyvocabulary.data.local.dao.ProgressDao
 import com.wordnest.dailyvocabulary.data.local.dao.QuizDao
+import com.wordnest.dailyvocabulary.data.local.dao.WeeklyChallengeDao
 import com.wordnest.dailyvocabulary.data.local.dao.WordDao
 import com.wordnest.dailyvocabulary.data.local.dao.WordOfDayDao
 import com.wordnest.dailyvocabulary.data.local.entity.AchievementEntity
@@ -25,6 +26,7 @@ import com.wordnest.dailyvocabulary.data.local.entity.GameHighScoreEntity
 import com.wordnest.dailyvocabulary.data.local.entity.MistakeEntity
 import com.wordnest.dailyvocabulary.data.local.entity.QuizAttemptEntity
 import com.wordnest.dailyvocabulary.data.local.entity.UserWordProgressEntity
+import com.wordnest.dailyvocabulary.data.local.entity.WeeklyChallengeEntity
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
 import com.wordnest.dailyvocabulary.data.local.entity.WordOfDayHistoryEntity
 
@@ -52,7 +54,8 @@ import com.wordnest.dailyvocabulary.data.local.entity.WordOfDayHistoryEntity
         WordOfDayHistoryEntity::class,
         FlashcardCollectionEntity::class,
         FlashcardCollectionWordEntity::class,
-        GameHighScoreEntity::class
+        GameHighScoreEntity::class,
+        WeeklyChallengeEntity::class
     ],
     version = 1,
     exportSchema = true
@@ -69,6 +72,7 @@ abstract class WordNestDatabase : RoomDatabase() {
     abstract fun wordOfDayDao(): WordOfDayDao
     abstract fun flashcardCollectionDao(): FlashcardCollectionDao
     abstract fun gameHighScoreDao(): GameHighScoreDao
+    abstract fun weeklyChallengeDao(): WeeklyChallengeDao
 
     companion object {
         private const val DATABASE_NAME = "wordnest.db"

@@ -1,0 +1,60 @@
+package com.wordnest.dailyvocabulary.di
+
+import android.content.Context
+import com.wordnest.dailyvocabulary.data.local.WordNestDatabase
+import com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
+import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
+import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
+import com.wordnest.dailyvocabulary.data.repository.QuizRepository
+import com.wordnest.dailyvocabulary.data.repository.VocabularyRepository
+
+/**
+ * Hand-rolled dependency container (no Hilt/Dagger) — deliberate, given this
+ * project can't be compiled in the environment it was authored in: fewer
+ * annotation-processing moving parts means fewer ways for something to be
+ * subtly wrong that only an actual build would catch. One instance is
+ * created in [com.wordnest.dailyvocabulary.WordNestApp] and lives for the
+ * process lifetime.
+ */
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+    private val database = WordNestDatabase.getInstance(appContext)
+
+    val preferencesRepository = UserPreferencesRepository(appContext)
+
+    val vocabularyRepository = VocabularyRepository(
+        wordDao = database.wordDao(),
+        wordOfDayDao = database.wordOfDayDao()
+    )
+
+    val progressRepository = ProgressRepository(
+        progressDao = database.progressDao(),
+        mistakeDao = database.mistakeDao(),
+        activityDao = database.activityDao()
+    )
+
+    val gamificationRepository = GamificationRepository(
+        activityDao = database.activityDao(),
+        achievementDao = database.achievementDao(),
+        quizDao = database.quizDao(),
+        progressDao = database.progressDao(),
+        weeklyChallengeDao = database.weeklyChallengeDao(),
+        gameHighScoreDao = database.gameHighScoreDao()
+    )
+
+    val quizRepository = QuizRepository(
+        vocabularyRepository = vocabularyRepository,
+        progressRepository = progressRepository,
+        quizDao = database.quizDao(),
+        wordDao = database.wordDao()
+    )
+
+    // Exposed directly for screens whose needs are simple CRUD against one
+    // table (bookmarks, custom words, flashcard collections, game scores) —
+    // a repository wrapper would add a file and no behaviour.
+    val bookmarkDao = database.bookmarkDao()
+    val customWordDao = database.customWordDao()
+    val mistakeDao = database.mistakeDao()
+    val flashcardCollectionDao = database.flashcardCollectionDao()
+    val gameHighScoreDao = database.gameHighScoreDao()
+}

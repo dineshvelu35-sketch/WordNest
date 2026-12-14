@@ -17,6 +17,9 @@ interface QuizDao {
     @Query("SELECT COUNT(*) FROM quiz_attempts")
     fun observeCompletedCount(): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM quiz_attempts")
+    suspend fun countCompletedOnce(): Int
+
     @Query("SELECT SUM(totalQuestions) FROM quiz_attempts")
     suspend fun totalQuestionsAnswered(): Int?
 
