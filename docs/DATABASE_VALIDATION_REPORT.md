@@ -1,10 +1,10 @@
 # Database Validation Report
 
-Generated 2026-12-14 08:47 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
+Generated 2026-12-14 11:36 UTC by `tools/seed/build_seed_dataset.py`. Re-run that script and copy its fresh output here whenever `tools/seed/words_data.py` changes — do not hand-edit the numbers below.
 
 ## Actual entry count
 
-**60 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
+**177 validated vocabulary entries** are seeded into the app (`app/src/main/assets/seed/seed_words.json`), covering all 20 of the 20 categories from section 6 of the master spec.
 
 This is a genuine starter dataset, not the 10,000-entry target — see "Known limitations" below and the README for how to extend it. No placeholder, dummy or auto-generated-filler rows are included: every entry listed here was individually authored and passed the checks below.
 
@@ -12,36 +12,36 @@ This is a genuine starter dataset, not the 10,000-entry target — see "Known li
 
 | Difficulty | Count |
 |---|---|
-| Beginner | 22 |
-| Intermediate | 25 |
-| Advanced | 13 |
+| Beginner | 75 |
+| Intermediate | 78 |
+| Advanced | 24 |
 
 ## Breakdown by category
 
 | Category | Count |
 |---|---|
-| academic_english | 3 |
-| advanced_english_vocabulary | 3 |
-| business_english | 3 |
-| competitive_examinations | 3 |
-| confusing_english_words | 3 |
-| emotions_and_feelings | 3 |
-| everyday_english | 3 |
-| food_and_nature | 3 |
-| frequently_misspelled_words | 3 |
-| health_and_lifestyle | 3 |
-| idioms_and_phrases | 3 |
-| interview_vocabulary | 3 |
-| personality_and_behaviour | 3 |
-| phrasal_verbs | 3 |
+| academic_english | 7 |
+| advanced_english_vocabulary | 12 |
+| business_english | 12 |
+| competitive_examinations | 6 |
+| confusing_english_words | 12 |
+| emotions_and_feelings | 9 |
+| everyday_english | 7 |
+| food_and_nature | 7 |
+| frequently_misspelled_words | 10 |
+| health_and_lifestyle | 8 |
+| idioms_and_phrases | 11 |
+| interview_vocabulary | 6 |
+| personality_and_behaviour | 11 |
+| phrasal_verbs | 13 |
 | placement_preparation | 3 |
-| professional_communication | 3 |
-| science | 3 |
-| spoken_english | 3 |
-| technology | 3 |
-| travel | 3 |
+| professional_communication | 8 |
+| science | 10 |
+| spoken_english | 5 |
+| technology | 11 |
+| travel | 9 |
 
-Idioms included: 3. Phrasal verbs included: 3.
+Idioms included: 11. Phrasal verbs included: 13.
 
 ## Validation checks run
 

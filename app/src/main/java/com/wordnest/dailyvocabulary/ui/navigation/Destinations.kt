@@ -32,6 +32,4 @@ object Destinations {
     const val GAME = "game/{gameId}"
     fun game(gameId: String) = "game/$gameId"
 
-    const val IDIOM_OF_DAY = "idiom_of_day"
-    const val PHRASAL_VERB_OF_DAY = "phrasal_verb_of_day"
 }

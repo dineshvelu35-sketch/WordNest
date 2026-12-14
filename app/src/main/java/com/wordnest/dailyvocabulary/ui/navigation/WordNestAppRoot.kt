@@ -15,6 +15,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -37,6 +38,10 @@ import com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsScreen
 import com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.GamesScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel
+import com.wordnest.dailyvocabulary.ui.screens.games.RoundGameScreen
+import com.wordnest.dailyvocabulary.ui.screens.games.RoundGameViewModel
+import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleScreen
+import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.wordmatch.WordMatchScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.wordmatch.WordMatchViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.wordscramble.WordScrambleScreen
@@ -73,8 +78,23 @@ private val BOTTOM_TABS = listOf(
  *  covers every other screen. Settings is reached from Home's header rather
  *  than being a sixth tab, per section 20. */
 @Composable
-fun WordNestAppRoot(viewModelFactory: AppViewModelFactory, startDestination: String) {
+fun WordNestAppRoot(
+    viewModelFactory: AppViewModelFactory,
+    startDestination: String,
+    pendingWordId: Int? = null,
+    onPendingWordConsumed: () -> Unit = {}
+) {
     val navController = rememberNavController()
+
+    // A tapped Word-of-the-Day notification opens that word (once onboarding is done).
+    LaunchedEffect(pendingWordId) {
+        if (pendingWordId != null) {
+            if (startDestination != Destinations.ONBOARDING) {
+                navController.navigate(Destinations.wordDetail(pendingWordId))
+            }
+            onPendingWordConsumed()
+        }
+    }
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
     val showBottomBar = BOTTOM_TABS.any { it.route == currentRoute }
@@ -188,7 +208,16 @@ fun WordNestAppRoot(viewModelFactory: AppViewModelFactory, startDestination: Str
                         val vm: WordMatchViewModel = viewModel(factory = viewModelFactory)
                         WordMatchScreen(viewModel = vm, onBack = { navController.popBackStack() })
                     }
-                    else -> Unit // Not implemented yet — GamesScreen already disables these cards.
+                    GameId.WORD_PUZZLE -> {
+                        val vm: WordPuzzleViewModel = viewModel(factory = viewModelFactory)
+                        WordPuzzleScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                    }
+                    GameId.GUESS_THE_WORD, GameId.MISSING_LETTERS, GameId.SYNONYM_CHALLENGE,
+                    GameId.ANTONYM_BATTLE, GameId.SPELLING_BEE, GameId.RAPID_FIRE -> {
+                        val vm: RoundGameViewModel = viewModel(factory = viewModelFactory)
+                        RoundGameScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                    }
+                    else -> LaunchedEffect(Unit) { navController.popBackStack() }
                 }
             }
 

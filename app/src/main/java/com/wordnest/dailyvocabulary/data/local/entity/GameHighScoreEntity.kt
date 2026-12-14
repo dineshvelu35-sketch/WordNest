@@ -20,7 +20,4 @@ object GameId {
     const val ANTONYM_BATTLE = "antonym_battle"
     const val SPELLING_BEE = "spelling_bee"
     const val RAPID_FIRE = "rapid_fire"
-
-    /** Fully playable in this first pass — see docs/TESTING_REPORT.md. */
-    val IMPLEMENTED = setOf(WORD_SCRAMBLE, WORD_MATCH)
 }

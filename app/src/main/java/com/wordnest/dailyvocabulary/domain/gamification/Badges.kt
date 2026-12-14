@@ -21,13 +21,15 @@ data class UserStatsSnapshot(
     val wordsLearnedTotal: Int,
     val quizzesCompleted: Int,
     val totalCorrectQuizAnswers: Int,
-    /** Best score ever recorded in the Spelling Bee game (0 until that game
-     *  has been played — see GameId.IMPLEMENTED). */
+    /** Best score ever recorded in the Spelling Bee game (0 until it has been
+     *  played). A perfect 8-round game scores 40. */
     val spellingBeeHighScore: Int,
     val longestStreak: Int
 )
 
 object Badges {
+
+    const val SPELLING_MASTER_MIN_SCORE = 35
 
     /** Threshold-based unlock rules. Order doesn't matter; all are evaluated every time. */
     private val RULES: List<Pair<String, (UserStatsSnapshot) -> Boolean>> = listOf(
@@ -37,10 +39,8 @@ object Badges {
         BadgeId.WORD_CHAMPION to { it.wordsLearnedTotal >= 500 },
         BadgeId.VOCABULARY_MASTER to { it.wordsLearnedTotal >= 1000 },
         BadgeId.QUIZ_CHAMPION to { it.quizzesCompleted >= 30 },
-        // Spelling Bee isn't implemented in this first pass (see GameId.IMPLEMENTED
-        // in GameHighScoreEntity.kt), so this stays locked until it ships —
-        // deliberately not faked via a quiz-based proxy metric.
-        BadgeId.SPELLING_MASTER to { it.spellingBeeHighScore >= 50 },
+        // Spelling Bee: 8 rounds x 5 points, so 35 means at least 7 of 8 spelled correctly.
+        BadgeId.SPELLING_MASTER to { it.spellingBeeHighScore >= SPELLING_MASTER_MIN_SCORE },
         BadgeId.STREAK_7 to { it.longestStreak >= 7 },
         BadgeId.STREAK_30 to { it.longestStreak >= 30 },
         BadgeId.STREAK_100 to { it.longestStreak >= 100 },

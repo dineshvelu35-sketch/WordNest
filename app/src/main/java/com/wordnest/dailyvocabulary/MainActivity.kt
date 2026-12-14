@@ -4,6 +4,9 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -34,6 +37,20 @@ class MainActivity : ComponentActivity() {
      *  to read from anywhere, unlike an unsynchronized field. */
     private val startDestinationState = mutableStateOf<String?>(null)
 
+    /** Word id from a tapped Word-of-the-Day notification, consumed once by the nav root. */
+    private val pendingWordId = mutableStateOf<Int?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        readOpenWordExtra(intent)
+    }
+
+    private fun readOpenWordExtra(intent: Intent?) {
+        val id = intent?.getIntExtra(EXTRA_OPEN_WORD_ID, -1) ?: -1
+        if (id >= 0) pendingWordId.value = id
+    }
+
     private val requestNotificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { /* no-op: reminders simply won't show if this is denied — see NotificationHelper */ }
@@ -44,6 +61,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         splashScreen.setKeepOnScreenCondition { startDestinationState.value == null }
 
+        readOpenWordExtra(intent)
         maybeRequestNotificationPermission()
 
         val container = (application as WordNestApp).container
@@ -69,17 +87,32 @@ class MainActivity : ComponentActivity() {
                 config.setLocale(Locale(settings.languageCode))
                 baseContext.createConfigurationContext(config)
             }
+            // Apply the user's font-size setting on top of the system font scale.
+            val baseDensity = LocalDensity.current
+            val scaledDensity = remember(baseDensity, settings.fontScale) {
+                Density(baseDensity.density, baseDensity.fontScale * settings.fontScale)
+            }
             CompositionLocalProvider(
                 LocalContext provides localizedContext,
-                LocalConfiguration provides localizedContext.resources.configuration
+                LocalConfiguration provides localizedContext.resources.configuration,
+                LocalDensity provides scaledDensity
             ) {
             WordNestTheme(themeMode = settings.themeMode, reducedAnimations = settings.reducedAnimations) {
                 startDestinationState.value?.let { start ->
-                    WordNestAppRoot(viewModelFactory = viewModelFactory, startDestination = start)
+                    WordNestAppRoot(
+                        viewModelFactory = viewModelFactory,
+                        startDestination = start,
+                        pendingWordId = pendingWordId.value,
+                        onPendingWordConsumed = { pendingWordId.value = null }
+                    )
                 }
             }
             }
         }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_WORD_ID = "com.wordnest.dailyvocabulary.OPEN_WORD_ID"
     }
 
     private fun maybeRequestNotificationPermission() {

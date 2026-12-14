@@ -32,8 +32,9 @@ android {
             )
         }
         debug {
+            // No applicationIdSuffix: the debug APK installs as com.wordnest.dailyvocabulary,
+            // so it shares the app id (and user data) with release builds.
             isMinifyEnabled = false
-            applicationIdSuffix = ".debug"
         }
     }
 

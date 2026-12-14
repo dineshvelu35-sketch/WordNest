@@ -19,9 +19,11 @@ object NotificationHelper {
         val app = context.applicationContext as WordNestApp
         val container = app.container
 
+        var openWordId: Int? = null
         val (title, body) = when (type) {
             ReminderType.MORNING -> {
                 val word = container.vocabularyRepository.wordOfDay()
+                openWordId = word.id
                 context.getString(R.string.notif_morning_title, word.word) to
                     context.getString(R.string.notif_morning_body)
             }
@@ -44,6 +46,7 @@ object NotificationHelper {
             type.requestCode,
             Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                openWordId?.let { putExtra(MainActivity.EXTRA_OPEN_WORD_ID, it) }
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

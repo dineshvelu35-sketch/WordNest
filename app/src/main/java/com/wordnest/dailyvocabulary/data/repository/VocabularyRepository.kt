@@ -18,11 +18,25 @@ class VocabularyRepository(
     private val wordDao: WordDao,
     private val wordOfDayDao: WordOfDayDao
 ) {
-    /** Idempotent: only inserts the seed data the first time the app ever runs. */
+    /**
+     * Idempotent. Seeds on first run, and again whenever the bundled seed file
+     * changes (an app update that ships more words), without touching user data:
+     * progress, bookmarks and custom words live in other tables keyed by word id,
+     * and seed ids are stable across versions.
+     */
     suspend fun ensureSeeded(context: Context) {
-        if (wordDao.count() == 0) {
-            wordDao.insertAll(SeedDataLoader.loadWords(context))
+        val prefs = context.getSharedPreferences(SEED_PREFS, Context.MODE_PRIVATE)
+        val json = SeedDataLoader.readAsset(context)
+        val signature = "${json.length}:${json.hashCode()}"
+        if (wordDao.count() == 0 || prefs.getString(SEED_SIGNATURE_KEY, null) != signature) {
+            wordDao.upsertAll(SeedDataLoader.parseWords(json))
+            prefs.edit().putString(SEED_SIGNATURE_KEY, signature).apply()
         }
+    }
+
+    private companion object {
+        const val SEED_PREFS = "wordnest_seed"
+        const val SEED_SIGNATURE_KEY = "signature"
     }
 
     suspend fun wordOfDay(today: LocalDate = LocalDate.now()): WordEntity {

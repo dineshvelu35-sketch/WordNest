@@ -22,10 +22,14 @@ object SeedDataLoader {
 
     private const val SEED_ASSET_PATH = "seed/seed_words.json"
 
-    fun loadWords(context: Context): List<WordEntity> {
-        val json = context.assets.open(SEED_ASSET_PATH).use { stream ->
+    fun readAsset(context: Context): String =
+        context.assets.open(SEED_ASSET_PATH).use { stream ->
             BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).readText()
         }
+
+    fun loadWords(context: Context): List<WordEntity> = parseWords(readAsset(context))
+
+    fun parseWords(json: String): List<WordEntity> {
         val array = JSONArray(json)
         return buildList(array.length()) {
             for (i in 0 until array.length()) {

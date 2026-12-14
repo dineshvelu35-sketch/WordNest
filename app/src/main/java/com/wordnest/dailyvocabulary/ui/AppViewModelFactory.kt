@@ -78,6 +78,20 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                     container.vocabularyRepository, container.gameHighScoreDao, container.gamificationRepository
                 )
 
+            com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleViewModel(
+                    container.vocabularyRepository, container.gameHighScoreDao, container.gamificationRepository
+                )
+
+            com.wordnest.dailyvocabulary.ui.screens.games.RoundGameViewModel::class.java -> {
+                val gameId = extras.createSavedStateHandle().get<String>("gameId")
+                    ?: throw IllegalArgumentException("Missing required nav argument \"gameId\"")
+                com.wordnest.dailyvocabulary.ui.screens.games.RoundGameViewModel(
+                    gameId, container.vocabularyRepository, container.gameHighScoreDao,
+                    container.gamificationRepository, container.pronunciationPlayer
+                )
+            }
+
             com.wordnest.dailyvocabulary.ui.screens.practice.PracticeViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.practice.PracticeViewModel(container.progressRepository)
 

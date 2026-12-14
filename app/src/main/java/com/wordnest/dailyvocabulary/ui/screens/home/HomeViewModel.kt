@@ -7,6 +7,7 @@ import com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
 import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
 import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
 import com.wordnest.dailyvocabulary.data.repository.VocabularyRepository
+import com.wordnest.dailyvocabulary.domain.daily.DailyPick
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +19,8 @@ import java.time.LocalDate
 
 data class HomeUiState(
     val wordOfDay: WordEntity? = null,
+    val idiomOfDay: WordEntity? = null,
+    val phrasalVerbOfDay: WordEntity? = null,
     val languageCode: String = "en",
     val currentStreak: Int = 0,
     val totalXp: Int = 0,
@@ -64,8 +67,11 @@ class HomeViewModel(
             val word = vocabularyRepository.wordOfDay()
             val streak = gamificationRepository.currentAndLongestStreak().current
             val due = progressRepository.countDue()
+            val epochDay = LocalDate.now().toEpochDay()
             _uiState.value = _uiState.value.copy(
                 wordOfDay = word,
+                idiomOfDay = DailyPick.pick(vocabularyRepository.idioms(), epochDay),
+                phrasalVerbOfDay = DailyPick.pick(vocabularyRepository.phrasalVerbs(), epochDay),
                 currentStreak = streak,
                 wordsDueForRevision = due
             )

@@ -11,4 +11,3 @@ local.properties
 *.aab
 *.jks
 *.keystore
-gradle-wrapper.jar

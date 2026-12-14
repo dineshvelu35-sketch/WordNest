@@ -39,25 +39,15 @@ fun GamesScreen(
         ) {
             items(games) { entry ->
                 Card(
-                    onClick = { if (entry.isImplemented) onOpenGame(entry.gameId) },
+                    onClick = { onOpenGame(entry.gameId) },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (entry.isImplemented) {
-                            MaterialTheme.colorScheme.surface
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        }
-                    )
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(Modifier.padding(16.dp)) {
                         Text(gameLabel(entry.gameId), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            if (entry.isImplemented) {
-                                entry.bestScore?.let { stringResource(R.string.game_high_score, it) }
-                                    ?: stringResource(R.string.practice_games_subtitle)
-                            } else {
-                                stringResource(R.string.game_coming_soon_body)
-                            },
+                            entry.bestScore?.let { stringResource(R.string.game_high_score, it) }
+                                ?: stringResource(R.string.game_not_played_yet),
                             style = MaterialTheme.typography.bodySmall
                         )
                     }

@@ -11,7 +11,6 @@ import kotlinx.coroutines.launch
 
 data class GameListEntry(
     val gameId: String,
-    val isImplemented: Boolean,
     val bestScore: Int?
 )
 
@@ -25,14 +24,14 @@ val GAME_DISPLAY_ORDER = listOf(
 class GamesViewModel(private val gameHighScoreDao: GameHighScoreDao) : ViewModel() {
 
     private val _games = MutableStateFlow(
-        GAME_DISPLAY_ORDER.map { GameListEntry(it, it in GameId.IMPLEMENTED, bestScore = null) }
+        GAME_DISPLAY_ORDER.map { GameListEntry(it, bestScore = null) }
     )
     val games: StateFlow<List<GameListEntry>> = _games.asStateFlow()
 
     init {
         viewModelScope.launch {
             val updated = GAME_DISPLAY_ORDER.map { id ->
-                GameListEntry(id, id in GameId.IMPLEMENTED, gameHighScoreDao.get(id)?.bestScore)
+                GameListEntry(id, gameHighScoreDao.get(id)?.bestScore)
             }
             _games.value = updated
         }

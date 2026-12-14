@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -12,6 +13,10 @@ interface WordDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(words: List<WordEntity>)
+
+    /** Inserts new seed words and refreshes corrected ones; the words table holds seed content only, so replacing rows is safe. */
+    @Upsert
+    suspend fun upsertAll(words: List<WordEntity>)
 
     @Query("SELECT COUNT(*) FROM words")
     suspend fun count(): Int

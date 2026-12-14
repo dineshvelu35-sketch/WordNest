@@ -154,6 +154,28 @@ fun HomeScreen(
                 }
             }
 
+            state.idiomOfDay?.let { idiom ->
+                item {
+                    DailyWordCard(
+                        title = stringResource(R.string.home_idiom_of_day),
+                        word = idiom.word,
+                        meaning = idiom.meaningFor(state.languageCode),
+                        onClick = { onOpenWordDetail(idiom.id) }
+                    )
+                }
+            }
+
+            state.phrasalVerbOfDay?.let { phrasal ->
+                item {
+                    DailyWordCard(
+                        title = stringResource(R.string.home_phrasal_verb_of_day),
+                        word = phrasal.word,
+                        meaning = phrasal.meaningFor(state.languageCode),
+                        onClick = { onOpenWordDetail(phrasal.id) }
+                    )
+                }
+            }
+
             if (state.wordsDueForRevision > 0) {
                 item {
                     Card(onClick = onOpenFlashcards, modifier = Modifier.fillMaxWidth()) {
@@ -168,6 +190,17 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DailyWordCard(title: String, word: String, meaning: String, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(title, style = MaterialTheme.typography.labelMedium)
+            Text(word, style = MaterialTheme.typography.titleMedium)
+            Text(meaning, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

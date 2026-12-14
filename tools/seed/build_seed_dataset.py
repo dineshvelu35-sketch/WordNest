@@ -19,7 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from words_data import WORDS  # noqa: E402
+from words_data import WORDS as CORE_WORDS  # noqa: E402
+from importer import load_batches  # noqa: E402
+
+BATCH_DIR = Path(__file__).resolve().parent / "batches"
+WORDS = CORE_WORDS + load_batches(BATCH_DIR, start_id=max(w["id"] for w in CORE_WORDS) + 1)
 
 OUT_JSON = ROOT / "app" / "src" / "main" / "assets" / "seed" / "seed_words.json"
 OUT_REPORT = ROOT / "docs" / "DATABASE_VALIDATION_REPORT.md"
@@ -85,7 +89,7 @@ def validate(words: list[dict]) -> list[str]:
     #    phrasal verbs) are checked on their first word, which may inflect
     #    irregularly (e.g. "run" -> "ran") — a small lookup covers the
     #    irregular verbs actually used in this dataset.
-    irregular_forms = {"run": "ran", "give": "gave"}
+    irregular_forms = {"run": "ran", "give": "gave", "come": "came", "take": "took", "find": "found"}
     for w in words:
         first_word = re.sub(r"[^a-zA-Z]", "", w["word"].split()[0]).lower()
         headword = first_word[:5]
@@ -109,7 +113,82 @@ def validate(words: list[dict]) -> list[str]:
                     f"id={w['id']} ({w['word']}): '{field}' looks like it's still in English/ASCII"
                 )
 
+    # 8. Headwords are unique across the WHOLE dataset (case-insensitive) —
+    #    the 10,000-word target is 10,000 *unique* words.
+    headword_counts = Counter(w["word"].strip().lower() for w in words)
+    dup_words = sorted(k for k, c in headword_counts.items() if c > 1)
+    if dup_words:
+        problems.append(f"Duplicate headwords across dataset: {dup_words}")
+
+    # 9. Each regional meaning/example is mostly written in its own script
+    #    (Tamil U+0B80-0BFF, Telugu U+0C00-0C7F, Devanagari U+0900-097F),
+    #    and all four example translations are present.
+    blocks = {"ta": (0x0B80, 0x0BFF), "te": (0x0C00, 0x0C7F), "hi": (0x0900, 0x097F)}
+    for w in words:
+        for lang, (lo, hi) in blocks.items():
+            for field in (f"meaning_{lang}", f"example_simple_{lang}"):
+                text = w.get(field) or ""
+                if not text.strip():
+                    problems.append(f"id={w['id']} ({w['word']}): missing '{field}'")
+                    continue
+                letters = [c for c in re.sub(r"'[^']*'", "", text) if c.isalpha()]  # ignore quoted English words like 'principle'
+                in_block = [c for c in letters if lo <= ord(c) <= hi]
+                if not letters or len(in_block) / len(letters) < 0.8:
+                    problems.append(f"id={w['id']} ({w['word']}): '{field}' is not mostly {lang.upper()} script")
+
+    # 10. Synonyms/antonyms: no headword in its own lists, no overlap, no blanks,
+    #     and no duplicates inside a list (the games rely on these lists being clean).
+    for w in words:
+        head = w["word"].strip().lower()
+        syn = [x.strip().lower() for x in w.get("synonyms", [])]
+        ant = [x.strip().lower() for x in w.get("antonyms", [])]
+        if head in syn or head in ant:
+            problems.append(f"id={w['id']} ({w['word']}): headword listed as its own synonym/antonym")
+        if set(syn) & set(ant):
+            problems.append(f"id={w['id']} ({w['word']}): synonym/antonym overlap {sorted(set(syn) & set(ant))}")
+        if len(set(syn)) != len(syn) or len(set(ant)) != len(ant) or "" in syn + ant:
+            problems.append(f"id={w['id']} ({w['word']}): blank or repeated synonym/antonym")
+
+    # 11. English text sanity: meanings are sentences of reasonable length and
+    #     examples are not identical to the meaning.
+    for w in words:
+        if not (8 <= len(w["meaning_en"]) <= 220):
+            problems.append(f"id={w['id']} ({w['word']}): meaning_en length {len(w['meaning_en'])} outside 8-220")
+        if w["example_simple"].strip().lower() == w["meaning_en"].strip().lower():
+            problems.append(f"id={w['id']} ({w['word']}): example equals meaning")
+        if not w["example_simple"].rstrip().endswith((".", "!", "?")):
+            problems.append(f"id={w['id']} ({w['word']}): example_simple lacks end punctuation")
+
     return problems
+
+
+def spelling_warnings(words: list[dict]) -> list[str]:
+    """Advisory spelling check against the hunspell en_US stem list, when that
+    file is available. Headwords and example words not found are WARNINGS
+    (inflections, British spellings and technical terms legitimately miss),
+    printed for manual review rather than failing the build."""
+    dic = Path("/usr/share/hunspell/en_US.dic")
+    if not dic.exists():
+        return ["spelling check skipped: /usr/share/hunspell/en_US.dic not found"]
+    stems = set()
+    for line in dic.read_text(encoding="utf-8", errors="ignore").splitlines()[1:]:
+        stems.add(line.split("/")[0].strip().lower())
+    # crude suffix stripping so plain inflections (-s, -es, -ed, -ing, -ly, -er...) resolve to a stem
+    def known(tok: str) -> bool:
+        t = tok.lower()
+        if t in stems:
+            return True
+        for suf in ("s", "es", "ed", "d", "ing", "ly", "er", "ers", "ness", "ity", "al", "ally", "ies", "ied", "ment", "ments"):
+            if t.endswith(suf) and (t[: -len(suf)] in stems or t[: -len(suf)] + "e" in stems or t[: -len(suf)] + "y" in stems):
+                return True
+        return False
+    out = []
+    for w in words:
+        toks = re.findall(r"[A-Za-z]+", w["word"] + " " + w["example_simple"] + " " + w["meaning_en"] + " " + w.get("example_professional", ""))
+        unknown = sorted({t for t in toks if len(t) > 2 and not known(t)})
+        if unknown:
+            out.append(f"id={w['id']} ({w['word']}): not in en_US stems: {', '.join(unknown)}")
+    return out
 
 
 def to_entity(w: dict) -> dict:
@@ -263,6 +342,11 @@ def write_report(words: list[dict], problems: list[str]) -> None:
 
 def main() -> int:
     problems = validate(WORDS)
+    spell_notes = spelling_warnings(WORDS)
+    if spell_notes:
+        print(f"Spelling advisories ({len(spell_notes)} entries, manual review):")
+        for n in spell_notes:
+            print("  ~", n)
 
     if problems:
         print(f"VALIDATION FAILED — {len(problems)} problem(s):", file=sys.stderr)
