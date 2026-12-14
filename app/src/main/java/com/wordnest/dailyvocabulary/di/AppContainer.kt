@@ -7,6 +7,7 @@ import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
 import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
 import com.wordnest.dailyvocabulary.data.repository.QuizRepository
 import com.wordnest.dailyvocabulary.data.repository.VocabularyRepository
+import com.wordnest.dailyvocabulary.tts.PronunciationPlayer
 
 /**
  * Hand-rolled dependency container (no Hilt/Dagger) — deliberate, given this
@@ -57,4 +58,6 @@ class AppContainer(context: Context) {
     val mistakeDao = database.mistakeDao()
     val flashcardCollectionDao = database.flashcardCollectionDao()
     val gameHighScoreDao = database.gameHighScoreDao()
+
+    val pronunciationPlayer = PronunciationPlayer(appContext)
 }

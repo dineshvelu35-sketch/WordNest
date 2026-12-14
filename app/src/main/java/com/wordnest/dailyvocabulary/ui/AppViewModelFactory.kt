@@ -2,6 +2,7 @@ package com.wordnest.dailyvocabulary.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.wordnest.dailyvocabulary.di.AppContainer
 
@@ -32,7 +33,44 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                     container.gamificationRepository, container.preferencesRepository
                 )
 
+            com.wordnest.dailyvocabulary.ui.screens.explore.ExploreViewModel::class.java ->
+                com.wordnest.dailyvocabulary.ui.screens.explore.ExploreViewModel(container.vocabularyRepository)
+
+            com.wordnest.dailyvocabulary.ui.screens.explore.CategoryWordsViewModel::class.java -> {
+                val category = extras.createSavedStateHandle().get<String>("category")
+                    ?: throw IllegalArgumentException("Missing required nav argument \"category\"")
+                com.wordnest.dailyvocabulary.ui.screens.explore.CategoryWordsViewModel(
+                    category, container.vocabularyRepository
+                )
+            }
+
+            com.wordnest.dailyvocabulary.ui.screens.worddetail.WordDetailViewModel::class.java -> {
+                val wordId = requireIntArg(extras, "wordId")
+                com.wordnest.dailyvocabulary.ui.screens.worddetail.WordDetailViewModel(
+                    wordId = wordId,
+                    vocabularyRepository = container.vocabularyRepository,
+                    progressRepository = container.progressRepository,
+                    gamificationRepository = container.gamificationRepository,
+                    preferencesRepository = container.preferencesRepository,
+                    bookmarkDao = container.bookmarkDao,
+                    pronunciationPlayer = container.pronunciationPlayer
+                )
+            }
+
             else -> null
         }
+    }
+
+    /** Reads a nav-graph argument out of the SavedStateHandle Navigation
+     *  Compose populates automatically when a ViewModel is created scoped to
+     *  a NavBackStackEntry. Accepts either an Int (if the route declared
+     *  `NavType.IntType`) or a String fallback, so a route wiring mistake
+     *  (forgetting the navArgument type) fails loudly instead of silently
+     *  defaulting to word id 0. */
+    private fun requireIntArg(extras: CreationExtras, key: String): Int {
+        val handle = extras.createSavedStateHandle()
+        return handle.get<Int>(key)
+            ?: handle.get<String>(key)?.toIntOrNull()
+            ?: throw IllegalArgumentException("Missing required nav argument \"$key\"")
     }
 }

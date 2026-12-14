@@ -207,7 +207,6 @@ private fun SelectableRow(label: String, selected: Boolean, onClick: () -> Unit)
             verticalAlignment = Alignment.CenterVertically
         ) {
             RadioButton(selected = selected, onClick = onClick)
-            Spacer(Modifier.height(0.dp))
             Box(Modifier.padding(start = 8.dp)) { Text(label) }
         }
     }

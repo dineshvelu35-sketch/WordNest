@@ -75,6 +75,8 @@
     <string name="word_bookmarked">Bookmarked</string>
     <string name="word_share">Share</string>
     <string name="word_mark_learned">Mark as learned</string>
+    <string name="word_already_learned">Learned</string>
+    <string name="word_not_found">This word couldn\'t be found.</string>
     <string name="word_play_pronunciation">Play pronunciation</string>
     <string name="word_play_slow">Play slowly</string>
     <string name="word_no_offline_voice">No offline voice is installed for this language, so playback isn\'t available right now — the phonetic spelling above is still accurate.</string>
@@ -88,6 +90,28 @@
     <string name="explore_by_difficulty">By difficulty</string>
     <string name="explore_alphabetical">A–Z</string>
     <string name="explore_word_of_day_history">Word of the Day history</string>
+
+    <!-- Category display names, one per Category.kt slug -->
+    <string name="category_everyday_english">Everyday English</string>
+    <string name="category_spoken_english">Spoken English</string>
+    <string name="category_academic_english">Academic English</string>
+    <string name="category_business_english">Business English</string>
+    <string name="category_professional_communication">Professional Communication</string>
+    <string name="category_interview_vocabulary">Interview Vocabulary</string>
+    <string name="category_placement_preparation">Placement Preparation</string>
+    <string name="category_competitive_examinations">Competitive Examinations</string>
+    <string name="category_technology">Technology</string>
+    <string name="category_science">Science</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_health_and_lifestyle">Health &amp; Lifestyle</string>
+    <string name="category_emotions_and_feelings">Emotions &amp; Feelings</string>
+    <string name="category_personality_and_behaviour">Personality &amp; Behaviour</string>
+    <string name="category_food_and_nature">Food &amp; Nature</string>
+    <string name="category_idioms_and_phrases">Idioms &amp; Phrases</string>
+    <string name="category_phrasal_verbs">Phrasal Verbs</string>
+    <string name="category_confusing_english_words">Confusing Words</string>
+    <string name="category_frequently_misspelled_words">Frequently Misspelled Words</string>
+    <string name="category_advanced_english_vocabulary">Advanced Vocabulary</string>
 
     <!-- Practice hub -->
     <string name="practice_title">Practice</string>
