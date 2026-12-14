@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WordNest</string>
+    <string name="app_tagline">Learn Daily. Speak Confidently.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Learn new words every day</string>
+    <string name="onboarding_body_1">A fresh, carefully chosen word lands on your home screen every morning.</string>
+    <string name="onboarding_title_2">Understand English in your own language</string>
+    <string name="onboarding_body_2">Every meaning is explained in Tamil, Telugu or Hindi alongside English.</string>
+    <string name="onboarding_title_3">Improve vocabulary through fun quizzes</string>
+    <string name="onboarding_body_3">Ten quick questions a day keep what you learn from slipping away.</string>
+    <string name="onboarding_title_4">Build confidence through daily practice</string>
+    <string name="onboarding_body_4">Flashcards, games and spaced revision turn new words into words you own.</string>
+    <string name="onboarding_title_5">Learn anywhere without internet</string>
+    <string name="onboarding_body_5">WordNest works completely offline, from the very first launch.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_choose_language">Choose your language</string>
+    <string name="onboarding_choose_level">What\'s your English level?</string>
+    <string name="onboarding_level_beginner">Beginner</string>
+    <string name="onboarding_level_intermediate">Intermediate</string>
+    <string name="onboarding_level_advanced">Advanced</string>
+    <string name="onboarding_choose_goal">Pick a daily learning goal</string>
+    <string name="onboarding_goal_casual">1 word a day · Casual</string>
+    <string name="onboarding_goal_regular">3 words a day · Regular</string>
+    <string name="onboarding_goal_recommended">5 words a day · Recommended</string>
+    <string name="onboarding_goal_intensive">10 words a day · Intensive</string>
+    <string name="onboarding_choose_reminder_time">When should we remind you?</string>
+    <string name="onboarding_reminder_time_hint">Default is 7:00 AM, your time</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_my_words">My Words</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning, learner</string>
+    <string name="home_greeting_afternoon">Good afternoon, learner</string>
+    <string name="home_greeting_evening">Good evening, learner</string>
+    <string name="home_word_of_day">Word of the Day</string>
+    <string name="home_streak_days">%1$d day streak</string>
+    <string name="home_xp_total">%1$d XP</string>
+    <string name="home_daily_goal_progress">%1$d of %2$d words today</string>
+    <string name="home_continue_learning">Continue learning</string>
+    <string name="home_daily_quiz">Daily Quiz</string>
+    <string name="home_flashcards">Flashcards</string>
+    <string name="home_word_games">Word Games</string>
+    <string name="home_smart_revision">Smart Revision</string>
+    <string name="home_explore_categories">Explore categories</string>
+    <string name="home_idiom_of_day">Idiom of the Day</string>
+    <string name="home_phrasal_verb_of_day">Phrasal Verb of the Day</string>
+    <string name="home_activity_summary">This week\'s activity</string>
+
+    <!-- Word of the day / word detail -->
+    <string name="word_pronunciation">Pronunciation</string>
+    <string name="word_part_of_speech">Part of speech</string>
+    <string name="word_meaning_english">English meaning</string>
+    <string name="word_meaning_regional">Meaning</string>
+    <string name="word_example_simple">Example</string>
+    <string name="word_example_professional">Professional example</string>
+    <string name="word_synonyms">Synonyms</string>
+    <string name="word_antonyms">Antonyms</string>
+    <string name="word_related_words">Related words</string>
+    <string name="word_common_combinations">Common combinations</string>
+    <string name="word_common_mistakes">Common mistakes</string>
+    <string name="word_memory_tip">Memory tip</string>
+    <string name="word_difficulty">Difficulty</string>
+    <string name="word_category">Category</string>
+    <string name="word_bookmark">Bookmark</string>
+    <string name="word_bookmarked">Bookmarked</string>
+    <string name="word_share">Share</string>
+    <string name="word_mark_learned">Mark as learned</string>
+    <string name="word_play_pronunciation">Play pronunciation</string>
+    <string name="word_play_slow">Play slowly</string>
+    <string name="word_no_offline_voice">No offline voice is installed for this language, so playback isn\'t available right now — the phonetic spelling above is still accurate.</string>
+
+    <!-- Dictionary / Explore -->
+    <string name="explore_search_hint">Search English, Tamil, Telugu or Hindi…</string>
+    <string name="explore_recent_searches">Recent searches</string>
+    <string name="explore_no_results">"%1$s" isn\'t in the offline dictionary yet.</string>
+    <string name="explore_random_word">Surprise me</string>
+    <string name="explore_by_category">By category</string>
+    <string name="explore_by_difficulty">By difficulty</string>
+    <string name="explore_alphabetical">A–Z</string>
+    <string name="explore_word_of_day_history">Word of the Day history</string>
+
+    <!-- Practice hub -->
+    <string name="practice_title">Practice</string>
+    <string name="practice_flashcards_subtitle">Swipe through words due for review</string>
+    <string name="practice_quiz_subtitle">10 questions from what you\'ve learned</string>
+    <string name="practice_games_subtitle">Nine ways to make vocabulary stick</string>
+    <string name="practice_revision_subtitle">Words the spaced-repetition engine picked for today</string>
+
+    <!-- Flashcards -->
+    <string name="flashcard_tap_to_flip">Tap to flip</string>
+    <string name="flashcard_again">Again</string>
+    <string name="flashcard_hard">Hard</string>
+    <string name="flashcard_good">Good</string>
+    <string name="flashcard_easy">Easy</string>
+    <string name="flashcard_session_complete">Session complete</string>
+    <string name="flashcard_create_collection">Create collection</string>
+
+    <!-- Quiz -->
+    <string name="quiz_question_counter">Question %1$d of %2$d</string>
+    <string name="quiz_submit">Submit</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_incorrect">Not quite</string>
+    <string name="quiz_results_title">Quiz complete</string>
+    <string name="quiz_score">%1$d / %2$d correct</string>
+    <string name="quiz_accuracy">%1$d%% accuracy</string>
+    <string name="quiz_xp_earned">+%1$d XP</string>
+    <string name="quiz_practice_mode">Practice mode</string>
+    <string name="quiz_timed_mode">Timed challenge</string>
+    <string name="quiz_type_choose_meaning">Choose the correct meaning</string>
+    <string name="quiz_type_identify_word">Identify the word from its meaning</string>
+    <string name="quiz_type_synonym">Find the synonym</string>
+    <string name="quiz_type_antonym">Find the antonym</string>
+    <string name="quiz_type_fill_blank">Fill in the blank</string>
+    <string name="quiz_type_spelling">Identify the correct spelling</string>
+    <string name="quiz_type_match">Match the word with its meaning</string>
+    <string name="quiz_type_part_of_speech">Identify the part of speech</string>
+    <string name="quiz_type_sentence">Choose the correct sentence</string>
+    <string name="quiz_type_translate">Translate the meaning</string>
+
+    <!-- Games -->
+    <string name="game_word_scramble">Word Scramble</string>
+    <string name="game_word_match">Word Match</string>
+    <string name="game_guess_the_word">Guess the Word</string>
+    <string name="game_missing_letters">Missing Letters</string>
+    <string name="game_word_puzzle">Word Puzzle</string>
+    <string name="game_synonym_challenge">Synonym Challenge</string>
+    <string name="game_antonym_battle">Antonym Battle</string>
+    <string name="game_spelling_bee">Spelling Bee</string>
+    <string name="game_rapid_fire">Rapid Fire</string>
+    <string name="game_coming_soon_title">Coming soon</string>
+    <string name="game_coming_soon_body">This game is on the roadmap — Word Scramble and Word Match are ready to play right now.</string>
+    <string name="game_high_score">Best: %1$d</string>
+    <string name="game_hint">Hint</string>
+    <string name="game_untimed_toggle">Untimed (accessibility)</string>
+
+    <!-- My Words -->
+    <string name="my_words_bookmarks">Bookmarked</string>
+    <string name="my_words_custom">Custom words</string>
+    <string name="my_words_mistakes">Mistake book</string>
+    <string name="my_words_add_custom">Add a word</string>
+    <string name="my_words_export_csv">Export as CSV</string>
+    <string name="my_words_filter_mastery">Filter by mastery</string>
+    <string name="my_words_empty">Nothing saved here yet.</string>
+
+    <!-- Progress dashboard -->
+    <string name="progress_total_learned">Words learned</string>
+    <string name="progress_mastered">Mastered</string>
+    <string name="progress_needs_revision">Needs revision</string>
+    <string name="progress_quizzes_completed">Quizzes completed</string>
+    <string name="progress_accuracy">Quiz accuracy</string>
+    <string name="progress_total_xp">Total XP</string>
+    <string name="progress_current_streak">Current streak</string>
+    <string name="progress_longest_streak">Longest streak</string>
+    <string name="progress_weekly">This week</string>
+    <string name="progress_monthly">This month</string>
+    <string name="progress_category_performance">Category performance</string>
+    <string name="progress_consistency_calendar">Learning calendar</string>
+    <string name="progress_mastery_distribution">Mastery distribution</string>
+
+    <!-- Gamification -->
+    <string name="badge_first_word">First Word</string>
+    <string name="badge_word_explorer">Word Explorer</string>
+    <string name="badge_vocabulary_builder">Vocabulary Builder</string>
+    <string name="badge_word_champion">Word Champion</string>
+    <string name="badge_vocabulary_master">Vocabulary Master</string>
+    <string name="badge_quiz_champion">Quiz Champion</string>
+    <string name="badge_spelling_master">Spelling Master</string>
+    <string name="badge_streak_7">7-Day Streak</string>
+    <string name="badge_streak_30">30-Day Streak</string>
+    <string name="badge_streak_100">100-Day Streak</string>
+    <string name="badge_streak_365">365-Day Streak</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notif_morning">Morning vocabulary reminder</string>
+    <string name="settings_notif_evening">Evening revision reminder</string>
+    <string name="settings_notif_quiz">Daily quiz reminder</string>
+    <string name="settings_notif_streak">Streak reminder</string>
+    <string name="settings_reduced_animations">Reduce animations</string>
+    <string name="settings_font_size">Font size</string>
+    <string name="settings_backup_restore">Backup and restore</string>
+    <string name="settings_backup">Back up now</string>
+    <string name="settings_restore">Restore from backup</string>
+    <string name="settings_reset_progress">Reset progress</string>
+    <string name="settings_reset_progress_confirm_title">Reset all progress?</string>
+    <string name="settings_reset_progress_confirm_body">This clears your streak, XP, mastery levels and quiz history. Your vocabulary database stays installed. This can\'t be undone.</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_open_source_licenses">Open-source licenses</string>
+    <string name="settings_about">About WordNest</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_done">Done</string>
+
+    <!-- Widget -->
+    <string name="widget_word_of_day_label">WordNest Word of the Day</string>
+    <string name="widget_word_of_day_description">Shows today\'s word, meaning and a shortcut to WordNest.</string>
+    <string name="widget_goal_label">Daily goal</string>
+    <string name="widget_streak_label">Streak</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_morning_name">Morning vocabulary</string>
+    <string name="notif_channel_morning_desc">Your daily Word of the Day reminder.</string>
+    <string name="notif_channel_evening_name">Evening revision</string>
+    <string name="notif_channel_evening_desc">A nudge to review words due today.</string>
+    <string name="notif_channel_quiz_name">Daily quiz</string>
+    <string name="notif_channel_quiz_desc">A reminder to take today\'s quiz.</string>
+    <string name="notif_channel_streak_name">Streak reminder</string>
+    <string name="notif_channel_streak_desc">A late-day nudge so you don\'t lose your streak.</string>
+    <string name="notif_morning_title">📚 Word of the Day – %1$s</string>
+    <string name="notif_morning_body">Learn a new word and improve your English in just 2 minutes!</string>
+    <string name="notif_evening_title">Time for a quick revision</string>
+    <string name="notif_evening_body">%1$d words are waiting for review today.</string>
+    <string name="notif_quiz_title">Today\'s quiz is ready</string>
+    <string name="notif_quiz_body">Ten questions, two minutes, real progress.</string>
+    <string name="notif_streak_title">Keep your %1$d-day streak alive</string>
+    <string name="notif_streak_body">Learn just one word before the day ends.</string>
+    <string name="notif_exact_unavailable">Exact-time delivery isn\'t available on this device, so reminders may arrive a few minutes after the selected time.</string>
+</resources>

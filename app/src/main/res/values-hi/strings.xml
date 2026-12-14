@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hindi (हिन्दी) UI strings.
+  NOTE: AI-assisted draft translations — please have a native Hindi
+  speaker/localizer review before shipping. Untranslated keys fall back to
+  English automatically, so nothing ever renders blank or broken.
+-->
+<resources>
+    <string name="app_tagline">रोज़ सीखो। भरोसे से बोलो।</string>
+
+    <string name="onboarding_title_1">हर दिन नए शब्द सीखें</string>
+    <string name="onboarding_body_1">हर सुबह ध्यान से चुना गया एक शब्द आपकी होम स्क्रीन पर आएगा।</string>
+    <string name="onboarding_title_2">अंग्रेज़ी को अपनी भाषा में समझें</string>
+    <string name="onboarding_body_2">हर अर्थ अंग्रेज़ी के साथ-साथ हिन्दी में भी समझाया जाएगा।</string>
+    <string name="onboarding_title_3">मज़ेदार क्विज़ से शब्दावली बेहतर बनाएं</string>
+    <string name="onboarding_body_3">रोज़ाना दस छोटे सवाल आपने जो सीखा है उसे भूलने नहीं देंगे।</string>
+    <string name="onboarding_title_4">रोज़ाना अभ्यास से आत्मविश्वास बढ़ाएं</string>
+    <string name="onboarding_body_4">फ्लैशकार्ड, गेम्स और स्मार्ट रिवीज़न नए शब्दों को आपका अपना बना देंगे।</string>
+    <string name="onboarding_title_5">बिना इंटरनेट के कहीं भी सीखें</string>
+    <string name="onboarding_body_5">WordNest पहली बार खोलने से ही पूरी तरह ऑफ़लाइन काम करता है।</string>
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_next">आगे</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_choose_language">अपनी भाषा चुनें</string>
+    <string name="onboarding_choose_level">आपका अंग्रेज़ी स्तर क्या है?</string>
+    <string name="onboarding_level_beginner">शुरुआती</string>
+    <string name="onboarding_level_intermediate">मध्यम</string>
+    <string name="onboarding_level_advanced">उन्नत</string>
+    <string name="onboarding_choose_goal">रोज़ाना लक्ष्य चुनें</string>
+    <string name="onboarding_goal_casual">रोज़ 1 शब्द · सामान्य</string>
+    <string name="onboarding_goal_regular">रोज़ 3 शब्द · नियमित</string>
+    <string name="onboarding_goal_recommended">रोज़ 5 शब्द · अनुशंसित</string>
+    <string name="onboarding_goal_intensive">रोज़ 10 शब्द · गहन</string>
+    <string name="onboarding_choose_reminder_time">आपको कब याद दिलाएं?</string>
+    <string name="onboarding_reminder_time_hint">डिफ़ॉल्ट सुबह 7:00 बजे, आपके समय अनुसार</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_explore">एक्सप्लोर</string>
+    <string name="nav_practice">अभ्यास</string>
+    <string name="nav_my_words">मेरे शब्द</string>
+    <string name="nav_progress">प्रगति</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="home_greeting_morning">सुप्रभात, सीखने वाले</string>
+    <string name="home_greeting_afternoon">नमस्कार, सीखने वाले</string>
+    <string name="home_greeting_evening">शुभ संध्या, सीखने वाले</string>
+    <string name="home_word_of_day">आज का शब्द</string>
+    <string name="home_streak_days">%1$d दिन की लगातार श्रृंखला</string>
+    <string name="home_xp_total">%1$d XP</string>
+    <string name="home_daily_goal_progress">आज %2$d में से %1$d शब्द</string>
+    <string name="home_continue_learning">सीखना जारी रखें</string>
+    <string name="home_daily_quiz">रोज़ाना क्विज़</string>
+    <string name="home_flashcards">फ्लैशकार्ड</string>
+    <string name="home_word_games">शब्द खेल</string>
+    <string name="home_smart_revision">स्मार्ट रिवीज़न</string>
+    <string name="home_explore_categories">श्रेणियाँ देखें</string>
+    <string name="home_idiom_of_day">आज का मुहावरा</string>
+    <string name="home_phrasal_verb_of_day">आज का phrasal verb</string>
+    <string name="home_activity_summary">इस सप्ताह की गतिविधि</string>
+
+    <string name="word_pronunciation">उच्चारण</string>
+    <string name="word_part_of_speech">शब्द भेद</string>
+    <string name="word_meaning_english">अंग्रेज़ी अर्थ</string>
+    <string name="word_meaning_regional">अर्थ</string>
+    <string name="word_example_simple">उदाहरण</string>
+    <string name="word_example_professional">व्यावसायिक उदाहरण</string>
+    <string name="word_synonyms">समानार्थी शब्द</string>
+    <string name="word_antonyms">विलोम शब्द</string>
+    <string name="word_related_words">संबंधित शब्द</string>
+    <string name="word_common_combinations">सामान्य शब्द-संयोजन</string>
+    <string name="word_common_mistakes">आम गलतियाँ</string>
+    <string name="word_memory_tip">याद रखने की तरकीब</string>
+    <string name="word_difficulty">कठिनाई स्तर</string>
+    <string name="word_category">श्रेणी</string>
+    <string name="word_bookmark">बुकमार्क</string>
+    <string name="word_bookmarked">बुकमार्क किया गया</string>
+    <string name="word_share">साझा करें</string>
+    <string name="word_mark_learned">सीखा हुआ चिह्नित करें</string>
+    <string name="word_play_pronunciation">उच्चारण सुनें</string>
+    <string name="word_play_slow">धीरे सुनें</string>
+
+    <string name="explore_search_hint">अंग्रेज़ी, तमिल, तेलुगु या हिन्दी में खोजें…</string>
+    <string name="explore_recent_searches">हाल की खोजें</string>
+    <string name="explore_random_word">कोई शब्द दिखाएँ</string>
+    <string name="explore_by_category">श्रेणी अनुसार</string>
+    <string name="explore_by_difficulty">कठिनाई अनुसार</string>
+    <string name="explore_alphabetical">वर्णानुक्रम</string>
+
+    <string name="practice_title">अभ्यास</string>
+    <string name="flashcard_tap_to_flip">पलटने के लिए टैप करें</string>
+    <string name="flashcard_again">फिर से</string>
+    <string name="flashcard_hard">कठिन</string>
+    <string name="flashcard_good">ठीक</string>
+    <string name="flashcard_easy">आसान</string>
+    <string name="flashcard_session_complete">सत्र पूरा हुआ</string>
+
+    <string name="quiz_question_counter">प्रश्न %1$d / %2$d</string>
+    <string name="quiz_submit">जमा करें</string>
+    <string name="quiz_next">आगे</string>
+    <string name="quiz_correct">सही!</string>
+    <string name="quiz_incorrect">गलत</string>
+    <string name="quiz_results_title">क्विज़ पूरी हुई</string>
+    <string name="quiz_score">%2$d में से %1$d सही</string>
+    <string name="quiz_xp_earned">+%1$d XP</string>
+
+    <string name="my_words_bookmarks">बुकमार्क किए गए</string>
+    <string name="my_words_custom">अपने शब्द</string>
+    <string name="my_words_mistakes">गलतियों की किताब</string>
+    <string name="my_words_add_custom">शब्द जोड़ें</string>
+    <string name="my_words_export_csv">CSV के रूप में निर्यात करें</string>
+
+    <string name="progress_total_learned">सीखे गए शब्द</string>
+    <string name="progress_mastered">पूर्ण रूप से सीखे गए</string>
+    <string name="progress_needs_revision">रिवीज़न ज़रूरी</string>
+    <string name="progress_quizzes_completed">पूरी हुई क्विज़ें</string>
+    <string name="progress_accuracy">सटीकता</string>
+    <string name="progress_total_xp">कुल XP</string>
+    <string name="progress_current_streak">मौजूदा लगातार श्रृंखला</string>
+    <string name="progress_longest_streak">सबसे लंबी श्रृंखला</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_language">ऐप की भाषा</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_notifications">सूचनाएँ</string>
+    <string name="settings_reset_progress">प्रगति रीसेट करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_about">WordNest के बारे में</string>
+
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="action_retry">फिर से कोशिश करें</string>
+    <string name="action_done">हो गया</string>
+
+    <string name="widget_word_of_day_label">WordNest आज का शब्द</string>
+    <string name="widget_goal_label">रोज़ाना लक्ष्य</string>
+    <string name="widget_streak_label">लगातार श्रृंखला</string>
+
+    <string name="notif_morning_title">📚 आज का शब्द – %1$s</string>
+    <string name="notif_morning_body">सिर्फ़ 2 मिनट में एक नया शब्द सीखें और अपनी अंग्रेज़ी सुधारें!</string>
+    <string name="notif_evening_title">रिवीज़न का समय</string>
+    <string name="notif_evening_body">आज %1$d शब्द रिवीज़न के लिए तैयार हैं।</string>
+    <string name="notif_quiz_title">आज की क्विज़ तैयार है</string>
+    <string name="notif_quiz_body">दस सवाल, दो मिनट, असली प्रगति।</string>
+    <string name="notif_streak_title">अपनी %1$d दिन की श्रृंखला बचाएं</string>
+    <string name="notif_streak_body">दिन खत्म होने से पहले कम से कम एक शब्द सीख लें।</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WordNest stores everything locally (Room DB + DataStore prefs) and has no
+  server, so Auto Backup is safe to allow for all of it: reinstalling the app
+  restores vocabulary progress, streaks and settings.
+-->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+    <include domain="file" path="datastore" />
+</full-backup-content>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat white silhouette required for the status bar icon (Android ignores color/alpha here). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"
+    android:tint="#FFFFFFFF">
+    <path android:pathData="M54,74 L26,46 L30,40 L54,64 Z" android:fillColor="#FF000000" />
+    <path android:pathData="M54,74 L82,46 L78,40 L54,64 Z" android:fillColor="#FF000000" />
+    <path android:pathData="M52.5,64 L55.5,64 L55.5,75 L52.5,75 Z" android:fillColor="#FF000000" />
+    <path android:pathData="M42,36 L54,24 L66,36 L60,36 L54,30 L48,36 Z" android:fillColor="#FF000000" />
+</vector>

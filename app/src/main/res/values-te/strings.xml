@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Telugu (తెలుగు) UI strings.
+  NOTE: AI-assisted draft translations — please have a native Telugu
+  speaker/localizer review before shipping. Untranslated keys fall back to
+  English automatically, so nothing ever renders blank or broken.
+-->
+<resources>
+    <string name="app_tagline">ప్రతిరోజూ నేర్చుకోండి. నమ్మకంగా మాట్లాడండి.</string>
+
+    <string name="onboarding_title_1">ప్రతిరోజూ కొత్త పదాలు నేర్చుకోండి</string>
+    <string name="onboarding_body_1">ప్రతి ఉదయం జాగ్రత్తగా ఎంపిక చేసిన ఒక పదం మీ హోమ్ స్క్రీన్‌పై వస్తుంది.</string>
+    <string name="onboarding_title_2">ఆంగ్లాన్ని మీ సొంత భాషలో అర్థం చేసుకోండి</string>
+    <string name="onboarding_body_2">ప్రతి అర్థం ఆంగ్లంతో పాటు తెలుగులో వివరించబడుతుంది.</string>
+    <string name="onboarding_title_3">సరదా క్విజ్‌ల ద్వారా పదసంపదను మెరుగుపరచుకోండి</string>
+    <string name="onboarding_body_3">ప్రతిరోజూ పది చిన్న ప్రశ్నలు మీరు నేర్చుకున్నది గుర్తుంచుకోవడానికి సహాయపడతాయి.</string>
+    <string name="onboarding_title_4">రోజువారీ అభ్యాసంతో ఆత్మవిశ్వాసం పెంచుకోండి</string>
+    <string name="onboarding_body_4">ఫ్లాష్‌కార్డులు, గేమ్‌లు మరియు పునశ్చరణ కొత్త పదాలను మీ సొంతం చేస్తాయి.</string>
+    <string name="onboarding_title_5">ఇంటర్నెట్ లేకుండా ఎక్కడైనా నేర్చుకోండి</string>
+    <string name="onboarding_body_5">WordNest మొదటి ప్రారంభం నుండే పూర్తిగా ఆఫ్‌లైన్‌లో పనిచేస్తుంది.</string>
+    <string name="onboarding_skip">దాటవేయి</string>
+    <string name="onboarding_next">తరువాత</string>
+    <string name="onboarding_get_started">ప్రారంభించండి</string>
+    <string name="onboarding_choose_language">మీ భాషను ఎంచుకోండి</string>
+    <string name="onboarding_choose_level">మీ ఆంగ్ల స్థాయి ఏమిటి?</string>
+    <string name="onboarding_level_beginner">ప్రారంభ స్థాయి</string>
+    <string name="onboarding_level_intermediate">మధ్యస్థ స్థాయి</string>
+    <string name="onboarding_level_advanced">ఉన్నత స్థాయి</string>
+    <string name="onboarding_choose_goal">రోజువారీ లక్ష్యాన్ని ఎంచుకోండి</string>
+    <string name="onboarding_goal_casual">రోజుకు 1 పదం · సాధారణం</string>
+    <string name="onboarding_goal_regular">రోజుకు 3 పదాలు · సాధారణ అభ్యాసం</string>
+    <string name="onboarding_goal_recommended">రోజుకు 5 పదాలు · సిఫార్సు చేయబడింది</string>
+    <string name="onboarding_goal_intensive">రోజుకు 10 పదాలు · తీవ్రమైనది</string>
+    <string name="onboarding_choose_reminder_time">మిమ్మల్ని ఎప్పుడు గుర్తు చేయాలి?</string>
+    <string name="onboarding_reminder_time_hint">డిఫాల్ట్ ఉదయం 7:00 గంటలు, మీ సమయం ప్రకారం</string>
+
+    <string name="nav_home">హోమ్</string>
+    <string name="nav_explore">అన్వేషించండి</string>
+    <string name="nav_practice">అభ్యాసం</string>
+    <string name="nav_my_words">నా పదాలు</string>
+    <string name="nav_progress">పురోగతి</string>
+    <string name="nav_settings">సెట్టింగ్‌లు</string>
+
+    <string name="home_greeting_morning">శుభోదయం, అభ్యాసకుడా</string>
+    <string name="home_greeting_afternoon">శుభ మధ్యాహ్నం, అభ్యాసకుడా</string>
+    <string name="home_greeting_evening">శుభ సాయంత్రం, అభ్యాసకుడా</string>
+    <string name="home_word_of_day">ఈరోజు పదం</string>
+    <string name="home_streak_days">%1$d రోజుల వరుస</string>
+    <string name="home_xp_total">%1$d XP</string>
+    <string name="home_daily_goal_progress">ఈరోజు %2$d లో %1$d పదాలు</string>
+    <string name="home_continue_learning">నేర్చుకోవడం కొనసాగించండి</string>
+    <string name="home_daily_quiz">రోజువారీ క్విజ్</string>
+    <string name="home_flashcards">ఫ్లాష్‌కార్డులు</string>
+    <string name="home_word_games">పద ఆటలు</string>
+    <string name="home_smart_revision">స్మార్ట్ పునశ్చరణ</string>
+    <string name="home_explore_categories">వర్గాలను అన్వేషించండి</string>
+    <string name="home_idiom_of_day">ఈరోజు జాతీయం</string>
+    <string name="home_phrasal_verb_of_day">ఈరోజు phrasal verb</string>
+    <string name="home_activity_summary">ఈ వారం కార్యకలాపం</string>
+
+    <string name="word_pronunciation">ఉచ్చారణ</string>
+    <string name="word_part_of_speech">పద రకం</string>
+    <string name="word_meaning_english">ఆంగ్ల అర్థం</string>
+    <string name="word_meaning_regional">అర్థం</string>
+    <string name="word_example_simple">ఉదాహరణ</string>
+    <string name="word_example_professional">వృత్తిపరమైన ఉదాహరణ</string>
+    <string name="word_synonyms">పర్యాయపదాలు</string>
+    <string name="word_antonyms">వ్యతిరేక పదాలు</string>
+    <string name="word_related_words">సంబంధిత పదాలు</string>
+    <string name="word_common_combinations">సాధారణ పద కలయికలు</string>
+    <string name="word_common_mistakes">సాధారణ తప్పులు</string>
+    <string name="word_memory_tip">జ్ఞాపక సూచన</string>
+    <string name="word_difficulty">కఠినత్వం</string>
+    <string name="word_category">వర్గం</string>
+    <string name="word_bookmark">బుక్‌మార్క్</string>
+    <string name="word_bookmarked">బుక్‌మార్క్ చేయబడింది</string>
+    <string name="word_share">పంచుకోండి</string>
+    <string name="word_mark_learned">నేర్చుకున్నట్లు గుర్తించండి</string>
+    <string name="word_play_pronunciation">ఉచ్చారణ వినండి</string>
+    <string name="word_play_slow">నెమ్మదిగా వినండి</string>
+
+    <string name="explore_search_hint">ఆంగ్లం, తమిళం, తెలుగు లేదా హిందీలో వెతకండి…</string>
+    <string name="explore_recent_searches">ఇటీవలి శోధనలు</string>
+    <string name="explore_random_word">యాదృచ్ఛిక పదం చూపించు</string>
+    <string name="explore_by_category">వర్గం వారీగా</string>
+    <string name="explore_by_difficulty">కఠినత్వం వారీగా</string>
+    <string name="explore_alphabetical">అక్షర క్రమం</string>
+
+    <string name="practice_title">అభ్యాసం</string>
+    <string name="flashcard_tap_to_flip">తిప్పడానికి నొక్కండి</string>
+    <string name="flashcard_again">మళ్ళీ</string>
+    <string name="flashcard_hard">కష్టం</string>
+    <string name="flashcard_good">బాగుంది</string>
+    <string name="flashcard_easy">సులభం</string>
+    <string name="flashcard_session_complete">సెషన్ పూర్తయింది</string>
+
+    <string name="quiz_question_counter">ప్రశ్న %1$d / %2$d</string>
+    <string name="quiz_submit">సమర్పించండి</string>
+    <string name="quiz_next">తరువాత</string>
+    <string name="quiz_correct">సరైనది!</string>
+    <string name="quiz_incorrect">సరికాదు</string>
+    <string name="quiz_results_title">క్విజ్ పూర్తయింది</string>
+    <string name="quiz_score">%2$d లో %1$d సరైనవి</string>
+    <string name="quiz_xp_earned">+%1$d XP</string>
+
+    <string name="my_words_bookmarks">బుక్‌మార్క్ చేసినవి</string>
+    <string name="my_words_custom">సొంత పదాలు</string>
+    <string name="my_words_mistakes">తప్పుల పుస్తకం</string>
+    <string name="my_words_add_custom">పదం జోడించండి</string>
+    <string name="my_words_export_csv">CSVగా ఎగుమతి చేయండి</string>
+
+    <string name="progress_total_learned">నేర్చుకున్న పదాలు</string>
+    <string name="progress_mastered">పట్టు సాధించినవి</string>
+    <string name="progress_needs_revision">పునశ్చరణ అవసరం</string>
+    <string name="progress_quizzes_completed">పూర్తయిన క్విజ్‌లు</string>
+    <string name="progress_accuracy">ఖచ్చితత్వం</string>
+    <string name="progress_total_xp">మొత్తం XP</string>
+    <string name="progress_current_streak">ప్రస్తుత వరుస</string>
+    <string name="progress_longest_streak">అత్యధిక వరుస</string>
+
+    <string name="settings_title">సెట్టింగ్‌లు</string>
+    <string name="settings_language">యాప్ భాష</string>
+    <string name="settings_theme">థీమ్</string>
+    <string name="settings_theme_light">లైట్</string>
+    <string name="settings_theme_dark">డార్క్</string>
+    <string name="settings_theme_system">సిస్టమ్ డిఫాల్ట్</string>
+    <string name="settings_notifications">నోటిఫికేషన్లు</string>
+    <string name="settings_reset_progress">పురోగతిని రీసెట్ చేయండి</string>
+    <string name="settings_privacy_policy">గోప్యతా విధానం</string>
+    <string name="settings_about">WordNest గురించి</string>
+
+    <string name="action_cancel">రద్దు చేయి</string>
+    <string name="action_confirm">నిర్ధారించండి</string>
+    <string name="action_save">సేవ్ చేయండి</string>
+    <string name="action_delete">తొలగించండి</string>
+    <string name="action_retry">మళ్ళీ ప్రయత్నించండి</string>
+    <string name="action_done">పూర్తయింది</string>
+
+    <string name="widget_word_of_day_label">WordNest ఈరోజు పదం</string>
+    <string name="widget_goal_label">రోజువారీ లక్ష్యం</string>
+    <string name="widget_streak_label">వరుస</string>
+
+    <string name="notif_morning_title">📚 ఈరోజు పదం – %1$s</string>
+    <string name="notif_morning_body">కేవలం 2 నిమిషాల్లో కొత్త పదం నేర్చుకుని మీ ఆంగ్లాన్ని మెరుగుపరచుకోండి!</string>
+    <string name="notif_evening_title">పునశ్చరణ సమయం</string>
+    <string name="notif_evening_body">ఈరోజు %1$d పదాలు పునశ్చరణ కోసం ఎదురుచూస్తున్నాయి.</string>
+    <string name="notif_quiz_title">ఈరోజు క్విజ్ సిద్ధంగా ఉంది</string>
+    <string name="notif_quiz_body">పది ప్రశ్నలు, రెండు నిమిషాలు, నిజమైన పురోగతి.</string>
+    <string name="notif_streak_title">మీ %1$d రోజుల వరుసను కాపాడుకోండి</string>
+    <string name="notif_streak_body">రోజు ముగిసేలోపు కనీసం ఒక్క పదమైనా నేర్చుకోండి.</string>
+</resources>

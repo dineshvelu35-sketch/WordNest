@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Base application theme. Compose owns all real theming (see ui/theme/Theme.kt);
+      this XML theme only needs to exist for the window before Compose inflates,
+      and it must NEVER follow Force Dark (section 21 of the spec is explicit about
+      this), so we fix an explicit light background rather than inheriting DayNight.
+    -->
+    <style name="Theme.WordNest" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_light_background</item>
+        <item name="android:statusBarColor">@color/brand_light_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:navigationBarColor">@color/brand_light_background</item>
+    </style>
+
+    <style name="Theme.WordNest.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_light_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.WordNest</item>
+    </style>
+
+</resources>
