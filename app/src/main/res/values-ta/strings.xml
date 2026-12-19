@@ -307,7 +307,6 @@
     <string name="home_today_words_title">இன்றைய சொற்கள்</string>
     <string name="home_today_words_sub">உங்கள் நிலைக்கு ஏற்ற %1$d புதிய சொற்கள்</string>
     <string name="home_settings">அமைப்புகள்</string>
-    <string name="home_level_up">அருமை! %1$s சொற்களை முடித்துவிட்டீர்கள். இன்று முதல் %2$s சொற்கள்.</string>
     <string name="home_quiz_ready">உங்கள் சொற்களில் 10 புதிய கேள்விகள்</string>
     <string name="home_more_title">கற்க மேலும் வழிகள்</string>
     <string name="home_loading_words">இன்றைய சொற்கள் தயாராகின்றன</string>
@@ -375,4 +374,7 @@
     <string name="lang_name_te">தெலுங்கு</string>
     <string name="lang_name_hi">இந்தி</string>
     <string name="home_revise_count">மீள்பார்வைக்கு %1$d சொற்கள்</string>
+    <string name="home_review_day">%1$s நிலையின் எல்லா புதிய சொற்களையும் பார்த்துவிட்டீர்கள். இன்றைய சொற்கள் மீள்பார்வைக்கானவை. புதிய சொற்களுக்கு அமைப்புகளில் வேறு நிலையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="progress_phrases_left">உங்கள் நிலையில் இன்னும் காட்டப்படாதவை: %1$d மரபுத்தொடர்கள், %2$d வினைச்சொல் தொடர்கள்</string>
+    <string name="word_another_meaning">மற்றொரு பொருள்</string>
 </resources>

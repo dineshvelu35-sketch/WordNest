@@ -8,8 +8,10 @@ import com.wordnest.dailyvocabulary.data.local.dao.WordOfDayDao
 import com.wordnest.dailyvocabulary.data.local.entity.Difficulty
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
 import com.wordnest.dailyvocabulary.data.prefs.EnglishLevel
+import com.wordnest.dailyvocabulary.data.seed.PhraseLoader
 import com.wordnest.dailyvocabulary.data.seed.SeedDataLoader
 import com.wordnest.dailyvocabulary.data.seed.WordNetLoader
+import com.wordnest.dailyvocabulary.domain.level.LevelPolicy
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +24,9 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class VocabularyRepository(
     private val wordDao: WordDao,
-    @Suppress("unused") private val wordOfDayDao: WordOfDayDao
+    @Suppress("unused") private val wordOfDayDao: WordOfDayDao,
+    /** The learner's level, for games that do not pass one in. */
+    private val currentLevel: suspend () -> EnglishLevel = { EnglishLevel.BEGINNER }
 ) {
     private val _curatedReady = MutableStateFlow(false)
 
@@ -63,6 +67,39 @@ class VocabularyRepository(
         _wordNetReady.value = true
     }
 
+    /**
+     * Loads the idiom and phrasal-verb pool (once per data version), then hides the old WordNet
+     * copies of idioms and phrasal verbs. Rows are only added or refreshed, never deleted, so My
+     * Words, history and quiz results keep working.
+     */
+    suspend fun ensurePhrasesSeeded(context: Context) {
+        val prefs = context.getSharedPreferences(SEED_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getInt(PHRASES_VERSION_KEY, 0) != PhraseLoader.DATA_VERSION || wordDao.countPhrasePool() == 0) {
+            PhraseLoader.readAll(context).chunked(1000).forEach { wordDao.upsertAll(it) }
+            prefs.edit().putInt(PHRASES_VERSION_KEY, PhraseLoader.DATA_VERSION).apply()
+        }
+        retireOldPhrases()
+        _phrasesReady.value = true
+    }
+
+    /** Cheap; run again after every WordNet load, which brings the old idiom flags back. */
+    suspend fun retireOldPhrases() {
+        wordDao.retireWordNetPhrases()
+    }
+
+    suspend fun ensureWiktionarySeeded(context: Context) {
+        val prefs = context.getSharedPreferences(SEED_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getInt(WIKTIONARY_VERSION_KEY, 0) != WordNetLoader.WIKTIONARY_DATA_VERSION || wordDao.countWiktionary() == 0) {
+            WordNetLoader.forEachBatch(context, asset = WordNetLoader.WIKTIONARY_ASSET) { batch -> wordDao.upsertAll(batch) }
+            prefs.edit().putInt(WIKTIONARY_VERSION_KEY, WordNetLoader.WIKTIONARY_DATA_VERSION).apply()
+        }
+    }
+
+    private val _phrasesReady = MutableStateFlow(false)
+
+    /** True once the idiom and phrasal-verb pool is loaded. */
+    val phrasesReady: StateFlow<Boolean> = _phrasesReady.asStateFlow()
+
     fun observeById(id: Int): Flow<WordEntity?> = wordDao.observeById(id)
 
     suspend fun getById(id: Int): WordEntity? = wordDao.getById(id)
@@ -94,9 +131,9 @@ class VocabularyRepository(
     suspend fun gameWordsWithExample(level: EnglishLevel, count: Int = 200): List<WordEntity> =
         wordDao.sampleWithExample(levelsAround(level), count)
 
-    /** A random mix of all levels (for games that are not tied to the learner's level). */
+    /** A random sample of the learner's own level (word scramble, puzzle and match games). */
     suspend fun mixedSample(count: Int = 400): List<WordEntity> =
-        wordDao.sampleWords(listOf(Difficulty.BEGINNER, Difficulty.INTERMEDIATE, Difficulty.ADVANCED), count)
+        wordDao.sampleWords(levelsAround(currentLevel()), count)
 
     suspend fun sampleIdioms(count: Int): List<WordEntity> = wordDao.sampleIdioms(count)
 
@@ -114,17 +151,14 @@ class VocabularyRepository(
         private const val SEED_PREFS = "wordnest_seed"
         private const val SEED_SIGNATURE_KEY = "signature"
         private const val WORDNET_VERSION_KEY = "wordnet_version"
+        private const val WIKTIONARY_VERSION_KEY = "wiktionary_version"
+        private const val PHRASES_VERSION_KEY = "phrases_version"
 
-        fun slugFor(level: EnglishLevel): String = when (level) {
-            EnglishLevel.BEGINNER -> Difficulty.BEGINNER
-            EnglishLevel.INTERMEDIATE -> Difficulty.INTERMEDIATE
-            EnglishLevel.ADVANCED -> Difficulty.ADVANCED
-        }
+        fun slugFor(level: EnglishLevel): String = LevelPolicy.slugFor(level)
 
-        fun levelsAround(level: EnglishLevel): List<String> = when (level) {
-            EnglishLevel.BEGINNER -> listOf(Difficulty.BEGINNER, Difficulty.INTERMEDIATE)
-            EnglishLevel.INTERMEDIATE -> listOf(Difficulty.INTERMEDIATE, Difficulty.BEGINNER, Difficulty.ADVANCED)
-            EnglishLevel.ADVANCED -> listOf(Difficulty.ADVANCED, Difficulty.INTERMEDIATE)
-        }
+        /** Words for games, quizzes and flashcards come from the learner's own level only. */
+        fun levelsAround(level: EnglishLevel): List<String> = LevelPolicy.wordLevels(level)
+
+        fun phraseLevelOrder(level: EnglishLevel): List<String> = LevelPolicy.phraseLevelOrder(level)
     }
 }

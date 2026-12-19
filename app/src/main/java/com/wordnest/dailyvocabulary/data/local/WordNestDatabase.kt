@@ -68,7 +68,7 @@ import com.wordnest.dailyvocabulary.data.local.entity.WordOfDayHistoryEntity
         DailyPlanEntity::class,
         TranslationEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class WordNestDatabase : RoomDatabase() {
@@ -110,6 +110,14 @@ abstract class WordNestDatabase : RoomDatabase() {
             }
         }
 
+        /** Version 3 adds a second meaning for idioms and phrasal verbs. One new nullable column;
+         *  no row is changed, so history, quiz results and My Words are kept. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `words` ADD COLUMN `meaningAlt` TEXT")
+            }
+        }
+
         @Volatile
         private var instance: WordNestDatabase? = null
 
@@ -119,7 +127,7 @@ abstract class WordNestDatabase : RoomDatabase() {
                     context.applicationContext,
                     WordNestDatabase::class.java,
                     DATABASE_NAME
-                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
             }
     }
 }

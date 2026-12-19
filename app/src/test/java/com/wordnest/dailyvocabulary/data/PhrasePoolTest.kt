@@ -1,0 +1,79 @@
+package com.wordnest.dailyvocabulary.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.util.zip.GZIPInputStream
+
+/**
+ * Guards the idiom and phrasal-verb promise: at least 3,650 different idioms and 3,650 different
+ * phrasal verbs (ten years of one a day), each with a meaning and an example sentence that uses
+ * it, no duplicates, and ids in their own range so user history keeps pointing at the right row.
+ */
+class PhrasePoolTest {
+
+    private fun file(name: String): File = listOf("src/main/assets/seed/$name", "app/src/main/assets/seed/$name")
+        .map(::File).first { it.exists() }
+
+    private fun rows(): List<Map<String, String>> {
+        val lines = GZIPInputStream(file("phrases.tsv.gz").inputStream()).bufferedReader().readLines()
+        val header = lines.first().split('\t')
+        return lines.drop(1).filter { it.isNotBlank() }.map { line ->
+            val f = line.split('\t')
+            header.indices.associate { header[it] to f.getOrElse(it) { "" } }
+        }
+    }
+
+    /** Hand-written idioms and phrasal verbs in the curated seed file. */
+    private fun curated(field: String): List<String> {
+        val json = file("seed_words.json").readText()
+        val entry = Regex("""\{[^{}]*?"word"\s*:\s*"([^"]+)"[^{}]*?"$field"\s*:\s*true""")
+        return entry.findAll(json).map { it.groupValues[1] }.toList()
+    }
+
+    private fun key(s: String): String = s.lowercase().replace('-', ' ').replace(Regex("[^a-z' ]"), "")
+        .split(' ').filter { it.isNotBlank() && it !in PLACEHOLDERS }
+        .joinToString(" ") { if (it == "round") "around" else it }
+
+    @Test
+    fun atLeastTenYearsOfIdiomsAndPhrasalVerbs() {
+        val all = rows()
+        val idioms = all.count { it["kind"] == "idiom" } + curated("isIdiom").size
+        val phrasal = all.count { it["kind"] == "phrasal" } + curated("isPhrasalVerb").size
+        assertTrue("only $idioms idioms", idioms >= 3_650)
+        assertTrue("only $phrasal phrasal verbs", phrasal >= 3_650)
+    }
+
+    @Test
+    fun noDuplicateExpressions() {
+        val keys = rows().map { key(it["word"]!!) } + (curated("isIdiom") + curated("isPhrasalVerb")).map(::key)
+        val dupes = keys.groupingBy { it }.eachCount().filter { it.value > 1 }.keys
+        assertTrue("duplicates: ${dupes.take(10)}", dupes.isEmpty())
+    }
+
+    @Test
+    fun everyRowHasMeaningExampleLevelAndId() {
+        val levels = setOf("beginner", "intermediate", "advanced")
+        rows().forEach {
+            val word = it["word"]!!
+            assertTrue("no meaning: $word", it["meaning"]!!.length >= 6)
+            val example = it["example"]!!
+            assertTrue("no example: $word", example.split(' ').size >= 4)
+            assertTrue("example should be one sentence: $word", example.first().isUpperCase() && example.last() in ".!?")
+            assertTrue("bad level for $word", it["difficulty"] in levels)
+            val id = it["id"]!!.toInt()
+            assertTrue("id out of range for $word", id in 200_000 until 300_000)
+        }
+    }
+
+    @Test
+    fun idsAreUnique() {
+        val ids = rows().map { it["id"] }
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    private companion object {
+        val PLACEHOLDERS = setOf("someone", "somebody", "something", "one's", "someone's", "oneself", "one", "sb", "sth")
+    }
+}

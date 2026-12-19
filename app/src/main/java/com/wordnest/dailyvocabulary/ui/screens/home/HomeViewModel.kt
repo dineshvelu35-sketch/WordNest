@@ -27,8 +27,10 @@ data class HomeUiState(
     val todayWords: List<WordEntity> = emptyList(),
     val idiomOfDay: WordEntity? = null,
     val phrasalVerbOfDay: WordEntity? = null,
-    val leveledUpTo: EnglishLevel? = null,
-    val previousLevel: EnglishLevel? = null,
+    /** How many of today's words are revision words (all new words of the level were shown). */
+    val reviewCount: Int = 0,
+    val level: EnglishLevel = EnglishLevel.BEGINNER,
+    val reviewNoteClosed: Boolean = false,
     val languageCode: String = "en",
     val currentStreak: Int = 0,
     val totalXp: Int = 0,
@@ -73,6 +75,11 @@ class HomeViewModel(
             )
         }.onEach { _uiState.value = it }.launchIn(viewModelScope)
 
+        // On the very first launch the idiom pool loads a moment after Home opens.
+        dailyContentRepository.phrasesReady
+            .onEach { ready -> if (ready) refresh() }
+            .launchIn(viewModelScope)
+
         // Changing the daily goal (3, 5 or 10 words) updates today's words straight away.
         preferencesRepository.settings
             .onEach { refresh() }
@@ -82,7 +89,6 @@ class HomeViewModel(
     /** Also called when the screen comes back to the front, in case the date rolled over. */
     fun refresh() {
         viewModelScope.launch {
-            val before = preferencesRepository.settings.first().englishLevel
             val content = dailyContentRepository.today()
             val ids = content.words.map { it.id } + listOfNotNull(content.idiom?.id, content.phrasal?.id)
             val saved = ids.filter { bookmarkDao.get(it) != null }.toSet()
@@ -92,8 +98,8 @@ class HomeViewModel(
                 todayWords = content.words,
                 idiomOfDay = content.idiom,
                 phrasalVerbOfDay = content.phrasal,
-                leveledUpTo = content.leveledUpTo ?: _uiState.value.leveledUpTo,
-                previousLevel = if (content.leveledUpTo != null) before else _uiState.value.previousLevel,
+                reviewCount = content.reviewCount,
+                level = content.level,
                 currentStreak = gamificationRepository.currentAndLongestStreak().current,
                 wordsDueForRevision = progressRepository.countDue(),
                 savedIds = saved,
@@ -103,8 +109,8 @@ class HomeViewModel(
         }
     }
 
-    fun dismissLevelUp() {
-        _uiState.value = _uiState.value.copy(leveledUpTo = null)
+    fun dismissReviewNote() {
+        _uiState.value = _uiState.value.copy(reviewNoteClosed = true)
     }
 
     fun speak(word: WordEntity) = pronunciationPlayer.speak(word.word)

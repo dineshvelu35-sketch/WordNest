@@ -14,7 +14,6 @@ private val Context.dataStore by preferencesDataStore(name = "wordnest_settings"
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
-enum class EnglishLevel { BEGINNER, INTERMEDIATE, ADVANCED }
 
 /** The four goals from section 3 of the spec. */
 enum class DailyGoal(val wordsPerDay: Int) {

@@ -3,6 +3,8 @@ package com.wordnest.dailyvocabulary.ui.screens.progress
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wordnest.dailyvocabulary.data.local.entity.MasteryStatus
+import com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
+import com.wordnest.dailyvocabulary.data.repository.DailyContentRepository
 import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
 import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
 import com.wordnest.dailyvocabulary.data.repository.QuizRepository
@@ -33,6 +35,10 @@ data class ProgressUiState(
     val quizAccuracyPercent: Int = 0,
     val activeDaysLast14: Set<String> = emptySet(),
     val categoryBreakdown: List<CategoryProgress> = emptyList(),
+    /** Never-shown words, idioms and phrasal verbs left at the learner's level. */
+    val wordsLeft: Int? = null,
+    val idiomsLeft: Int = 0,
+    val phrasalLeft: Int = 0,
     val isLoading: Boolean = true
 ) {
     val totalWordsTracked: Int get() =
@@ -43,7 +49,9 @@ class ProgressViewModel(
     private val vocabularyRepository: VocabularyRepository,
     private val progressRepository: ProgressRepository,
     private val gamificationRepository: GamificationRepository,
-    private val quizRepository: QuizRepository
+    private val quizRepository: QuizRepository,
+    private val dailyContentRepository: DailyContentRepository,
+    private val preferences: UserPreferencesRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProgressUiState())
@@ -94,6 +102,10 @@ class ProgressViewModel(
      *  open and whenever the screen is revisited, same pattern as HomeViewModel. */
     fun refreshOneShotStats() {
         viewModelScope.launch {
+            val level = preferences.settings.first().englishLevel
+            val wordsLeft = dailyContentRepository.wordsLeft(level)
+            val (idiomsLeft, phrasalLeft) = dailyContentRepository.phrasesLeft(level)
+            _uiState.value = _uiState.value.copy(wordsLeft = wordsLeft, idiomsLeft = idiomsLeft, phrasalLeft = phrasalLeft)
             val streak = gamificationRepository.currentAndLongestStreak()
             val activity = gamificationRepository.observeAllActivity().first()
             val activeDays = activity.filter { it.wordsLearned > 0 || it.wordsReviewed > 0 }

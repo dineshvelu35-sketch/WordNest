@@ -40,9 +40,19 @@ object Difficulty {
     const val BEGINNER = "beginner"
     const val INTERMEDIATE = "intermediate"
     const val ADVANCED = "advanced"
+
+    /** WordNet idiom and phrasal-verb rows replaced by the phrase pool. The rows stay, so a
+     *  bookmark or an old day that points at one still opens, but they are never offered again. */
+    const val RETIRED = "retired"
 }
 
 const val WORDNET_FIRST_ID = 100000
+
+/** Idioms and phrasal verbs from tools/phrases (assets/seed/phrases.tsv.gz). */
+const val PHRASE_FIRST_ID = 200000
+
+/** Hand-picked Wiktionary words that WordNet lacks (assets/seed/wiktionary_words.tsv.gz). */
+const val WIKTIONARY_FIRST_ID = 300000
 
 /**
  * Core vocabulary entry. See docs/DATABASE_VALIDATION_REPORT.md for the actual
@@ -79,7 +89,9 @@ data class WordEntity(
     val category: String,
     val examTags: String? = null,
     val isIdiom: Boolean = false,
-    val isPhrasalVerb: Boolean = false
+    val isPhrasalVerb: Boolean = false,
+    /** A second, different meaning (idioms and phrasal verbs often have two). */
+    val meaningAlt: String? = null
 ) {
     val synonymList: List<String> get() = synonyms.toListOrEmpty()
     val antonymList: List<String> get() = antonyms.toListOrEmpty()

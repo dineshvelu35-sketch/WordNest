@@ -21,6 +21,7 @@ java -cp "$KCP" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflec
   -cp "$STD:$JUNIT" -d "$OUT/classes" \
   "$OUT/stubs/androidx/room/Stubs.kt" "$M/domain" \
   "$M/data/local/entity/WordEntity.kt" "$M/data/local/entity/UserWordProgressEntity.kt" \
+  "$M/data/prefs/EnglishLevel.kt" \
   "$ROOT/app/src/test" 2>&1 | grep -v "^Picked up" || true
 CLASSES=$(cd "$OUT/classes" && find . -name '*Test.class' | sed 's#^\./##; s#\.class$##; s#/#.#g' | tr '\n' ' ')
 java -cp "$OUT/classes:$STD:$JUNIT" org.junit.runner.JUnitCore $CLASSES 2>&1 | grep -v "^Picked up"

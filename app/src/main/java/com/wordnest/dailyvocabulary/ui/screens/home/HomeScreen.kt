@@ -94,8 +94,8 @@ fun HomeScreen(
     ) {
         item { HeaderRow(state, onOpenSettings) }
 
-        state.leveledUpTo?.let { newLevel ->
-            item { LevelUpNote(state.previousLevel, newLevel, onClose = viewModel::dismissLevelUp) }
+        if (state.reviewCount > 0 && !state.reviewNoteClosed) {
+            item { ReviewNote(state.level, onClose = viewModel::dismissReviewNote) }
         }
 
         item {
@@ -333,7 +333,7 @@ private fun QuizRow(state: HomeUiState, onOpenQuiz: () -> Unit) {
 }
 
 @Composable
-private fun LevelUpNote(previous: EnglishLevel?, now: EnglishLevel, onClose: () -> Unit) {
+private fun ReviewNote(level: EnglishLevel, onClose: () -> Unit) {
     val name: @Composable (EnglishLevel) -> String = {
         stringResource(
             when (it) {
@@ -350,7 +350,7 @@ private fun LevelUpNote(previous: EnglishLevel?, now: EnglishLevel, onClose: () 
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(R.string.home_level_up, name(previous ?: EnglishLevel.BEGINNER), name(now)),
+                stringResource(R.string.home_review_day, name(level)),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f)

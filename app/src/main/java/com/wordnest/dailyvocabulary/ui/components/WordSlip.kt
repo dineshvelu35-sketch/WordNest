@@ -92,13 +92,22 @@ fun WordSlip(
                 Spacer(Modifier.height(8.dp))
                 RegionalMeaning(word, languageCode, MaterialTheme.typography.bodyLarge)
             }
-            if (word.exampleSimple.isNotBlank() && !compact) {
+            // Idioms and phrasal verbs always show their example: the phrase only makes sense in use.
+            if (word.exampleSimple.isNotBlank() && (!compact || word.isIdiom || word.isPhrasalVerb)) {
                 Spacer(Modifier.height(12.dp))
                 Text(
                     "\u201C${word.exampleSimple}\u201D",
                     style = MaterialTheme.typography.bodyLarge.copy(fontFamily = WordFont, fontStyle = FontStyle.Italic),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (languageCode != "en") {
+                    RegionalLine(
+                        english = word.exampleSimple,
+                        handWritten = word.exampleTranslationFor(languageCode),
+                        lang = languageCode,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {

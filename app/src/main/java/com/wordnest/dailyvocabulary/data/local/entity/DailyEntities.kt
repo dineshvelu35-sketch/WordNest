@@ -40,6 +40,9 @@ object PlanSlot {
     const val IDIOM = "IDIOM"
     const val PHRASAL = "PHRASAL"
     const val QUIZ = "QUIZ"
+
+    /** Which of a day's words are revision words (every new word of the level was already shown). */
+    const val REVIEW = "REVIEW"
 }
 
 /** On-device translations, cached so a meaning is translated once per language. */
