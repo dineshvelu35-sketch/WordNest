@@ -53,4 +53,10 @@ interface TranslationDao {
 
     @Query("SELECT translated FROM translations WHERE sourceText = :source AND lang = :lang")
     suspend fun get(source: String, lang: String): String?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(items: List<TranslationEntity>)
+
+    @Query("SELECT COUNT(*) FROM translations WHERE lang = :lang")
+    suspend fun count(lang: String): Int
 }

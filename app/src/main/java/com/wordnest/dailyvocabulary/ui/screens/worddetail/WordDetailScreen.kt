@@ -102,6 +102,17 @@ fun WordDetailScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary
             )
+            if (word.isVerbPreposition) {
+                Text(
+                    stringResource(R.string.pos_verb_preposition_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (word.difficulty in setOf("beginner", "intermediate", "advanced")) {
+                Spacer(Modifier.height(8.dp))
+                com.wordnest.dailyvocabulary.ui.components.LevelTag(word.difficulty)
+            }
 
             Spacer(Modifier.height(16.dp))
             Text(word.meaningEnglish, style = MaterialTheme.typography.bodyLarge)

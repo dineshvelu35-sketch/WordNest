@@ -54,11 +54,11 @@ interface WordDao {
     suspend fun search(query: String): List<WordEntity>
 
     /** Curated words first, then WordNet words; capped so a big category stays light on memory. */
-    @Query("SELECT * FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired') ORDER BY (id >= 100000) ASC, word ASC LIMIT 400")
-    fun observeByCategory(category: String): Flow<List<WordEntity>>
+    @Query("SELECT * FROM words WHERE category = :category AND difficulty = :level ORDER BY (id >= 100000) ASC, word ASC LIMIT 400")
+    fun observeByCategory(category: String, level: String): Flow<List<WordEntity>>
 
-    @Query("SELECT COUNT(*) FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired')")
-    suspend fun countInCategory(category: String): Int
+    @Query("SELECT COUNT(*) FROM words WHERE category = :category AND difficulty = :level")
+    suspend fun countInCategory(category: String, level: String): Int
 
     @Query("SELECT * FROM words WHERE difficulty = :difficulty ORDER BY word ASC")
     fun observeByDifficulty(difficulty: String): Flow<List<WordEntity>>
@@ -134,7 +134,8 @@ interface WordDao {
           AND CAST(w.id AS TEXT) NOT IN (SELECT itemKey FROM served_items WHERE kind = 'PHRASAL')
           AND LOWER(w.word) NOT IN (SELECT LOWER(x.word) FROM words x JOIN served_items s
                 ON s.kind = 'PHRASAL' AND s.itemKey = CAST(x.id AS TEXT))
-        ORDER BY (CASE w.difficulty WHEN :l1 THEN 0 WHEN :l2 THEN 1 ELSE 2 END), (w.id >= 100000) ASC, RANDOM()
+        ORDER BY (w.partOfSpeech = 'verb + preposition'),
+                 (CASE w.difficulty WHEN :l1 THEN 0 WHEN :l2 THEN 1 ELSE 2 END), (w.id >= 100000) ASC, RANDOM()
         LIMIT 1
         """
     )
@@ -173,8 +174,12 @@ interface WordDao {
     )
     suspend fun retireWordNetPhrases(): Int
 
-    @Query("SELECT COUNT(*) FROM words WHERE id >= 200000 AND id < 300000")
+    @Query("SELECT COUNT(*) FROM words WHERE id >= 200000 AND id < 300000 AND difficulty != 'retired'")
     suspend fun countPhrasePool(): Int
+
+    /** Hides every phrase-pool row before a newer pool is loaded over it. */
+    @Query("UPDATE words SET difficulty = 'retired', isIdiom = 0, isPhrasalVerb = 0 WHERE id >= 200000 AND id < 300000")
+    suspend fun retireAllPhrasePool(): Int
 
     @Query("SELECT COUNT(*) FROM words WHERE id >= 300000")
     suspend fun countWiktionary(): Int
@@ -228,14 +233,21 @@ interface WordDao {
     )
     suspend fun sampleWithExample(levels: List<String>, count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE isIdiom = 1 AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count")
-    suspend fun sampleIdioms(count: Int): List<WordEntity>
+    /** Idioms of one level, for the idiom game. */
+    @Query("SELECT * FROM words WHERE isIdiom = 1 AND difficulty = :level AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count")
+    suspend fun sampleIdioms(level: String, count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE isPhrasalVerb = 1 AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count")
-    suspend fun samplePhrasal(count: Int): List<WordEntity>
+    /** Genuine phrasal verbs of one level (never a plain verb + preposition), for the particle game. */
+    @Query(
+        """
+        SELECT * FROM words WHERE isPhrasalVerb = 1 AND partOfSpeech != 'verb + preposition' AND difficulty = :level
+          AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count
+        """
+    )
+    suspend fun samplePhrasal(level: String, count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired') ORDER BY RANDOM() LIMIT :count")
-    suspend fun sampleInCategory(category: String, count: Int): List<WordEntity>
+    @Query("SELECT * FROM words WHERE category = :category AND difficulty = :level ORDER BY RANDOM() LIMIT :count")
+    suspend fun sampleInCategory(category: String, level: String, count: Int): List<WordEntity>
 
     /** Light projection for features that scan every headword (Word Root Explorer). */
     @Query("SELECT id, word FROM words WHERE isIdiom = 0 AND isPhrasalVerb = 0 AND difficulty NOT IN ('familiar', 'retired')")

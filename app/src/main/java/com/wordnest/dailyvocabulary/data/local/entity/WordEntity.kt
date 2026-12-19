@@ -48,6 +48,9 @@ object Difficulty {
 
 const val WORDNET_FIRST_ID = 100000
 
+const val POS_PHRASAL_VERB = "phrasal verb"
+const val POS_VERB_PREPOSITION = "verb + preposition"
+
 /** Idioms and phrasal verbs from tools/phrases (assets/seed/phrases.tsv.gz). */
 const val PHRASE_FIRST_ID = 200000
 
@@ -93,6 +96,10 @@ data class WordEntity(
     /** A second, different meaning (idioms and phrasal verbs often have two). */
     val meaningAlt: String? = null
 ) {
+    /** A plain verb + preposition pair (depend on, apply for). Stored with the phrasal verbs but
+     *  never called one: the preposition only introduces the object. */
+    val isVerbPreposition: Boolean get() = isPhrasalVerb && partOfSpeech == POS_VERB_PREPOSITION
+
     val synonymList: List<String> get() = synonyms.toListOrEmpty()
     val antonymList: List<String> get() = antonyms.toListOrEmpty()
     val relatedWordList: List<String> get() = relatedWords.toListOrEmpty()

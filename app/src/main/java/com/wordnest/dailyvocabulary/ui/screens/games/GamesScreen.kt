@@ -42,7 +42,7 @@ fun GamesScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
             modifier = Modifier.padding(padding)
         ) {
-            GAME_GROUPS.forEach { (titleRes, ids) ->
+            GAME_GROUPS.map { (t, ids) -> t to ids.filter { it in best } }.filter { it.second.isNotEmpty() }.forEach { (titleRes, ids) ->
                 item(key = "title_$titleRes") {
                     Spacer(Modifier.height(20.dp))
                     SectionTitle(stringResource(titleRes))

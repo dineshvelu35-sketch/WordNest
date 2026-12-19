@@ -43,7 +43,7 @@ class WordNestApp : Application() {
         }
         applicationScope.launch {
             val lang = container.preferencesRepository.settings.first().languageCode
-            if (lang != "en") container.translationRepository.ensurePack(lang)
+            if (lang != "en") logged("translations $lang") { container.translationRepository.ensureBundled(lang) }
         }
     }
 

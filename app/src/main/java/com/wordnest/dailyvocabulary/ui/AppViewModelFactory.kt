@@ -83,7 +83,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                 )
 
             com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel::class.java ->
-                com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel(container.gameHighScoreDao)
+                com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel(container.gameHighScoreDao, container.preferencesRepository)
 
             com.wordnest.dailyvocabulary.ui.screens.games.wordscramble.WordScrambleViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.games.wordscramble.WordScrambleViewModel(

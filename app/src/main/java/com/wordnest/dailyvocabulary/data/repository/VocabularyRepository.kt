@@ -13,6 +13,8 @@ import com.wordnest.dailyvocabulary.data.seed.SeedDataLoader
 import com.wordnest.dailyvocabulary.data.seed.WordNetLoader
 import com.wordnest.dailyvocabulary.domain.level.LevelPolicy
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,7 +77,14 @@ class VocabularyRepository(
     suspend fun ensurePhrasesSeeded(context: Context) {
         val prefs = context.getSharedPreferences(SEED_PREFS, Context.MODE_PRIVATE)
         if (prefs.getInt(PHRASES_VERSION_KEY, 0) != PhraseLoader.DATA_VERSION || wordDao.countPhrasePool() == 0) {
-            PhraseLoader.readAll(context).chunked(1000).forEach { wordDao.upsertAll(it) }
+            val rows = PhraseLoader.readAll(context)
+            // Entries dropped from a newer pool stay (history and My Words still open them) but are
+            // hidden; the upsert brings back every entry that is still in the pool. If the app stops
+            // half way, the version is not saved yet, so the next launch simply repeats this.
+            if (rows.isNotEmpty()) {
+                wordDao.retireAllPhrasePool()
+                rows.chunked(1000).forEach { wordDao.upsertAll(it) }
+            }
             prefs.edit().putInt(PHRASES_VERSION_KEY, PhraseLoader.DATA_VERSION).apply()
         }
         retireOldPhrases()
@@ -110,15 +119,17 @@ class VocabularyRepository(
     suspend fun search(query: String): List<WordEntity> =
         if (query.isBlank()) emptyList() else wordDao.search(query.trim())
 
-    fun observeByCategory(category: String): Flow<List<WordEntity>> = wordDao.observeByCategory(category)
+    /** A category's words at the learner's level only. */
+    fun observeByCategory(category: String): Flow<List<WordEntity>> =
+        flow { emitAll(wordDao.observeByCategory(category, slugFor(currentLevel()))) }
 
-    suspend fun countInCategory(category: String): Int = wordDao.countInCategory(category)
+    suspend fun countInCategory(category: String): Int = wordDao.countInCategory(category, slugFor(currentLevel()))
 
     suspend fun countsByCategory(): List<CategoryCount> = wordDao.countsByCategory()
 
     suspend fun randomWord(): WordEntity? = wordDao.random()
 
-    /** Words for games at the learner's level (and the level around it, for variety). */
+    /** Words for games at the learner's level only. */
     suspend fun gameWords(level: EnglishLevel, count: Int = 300): List<WordEntity> =
         wordDao.sampleWords(levelsAround(level), count)
 
@@ -126,7 +137,7 @@ class VocabularyRepository(
         wordDao.sampleWithSynonyms(levelsAround(level), count)
 
     suspend fun gameWordsWithAntonyms(level: EnglishLevel, count: Int = 200): List<WordEntity> =
-        wordDao.sampleWithAntonyms(levelsAround(level) + Difficulty.FAMILIAR, count)
+        wordDao.sampleWithAntonyms(levelsAround(level), count)
 
     suspend fun gameWordsWithExample(level: EnglishLevel, count: Int = 200): List<WordEntity> =
         wordDao.sampleWithExample(levelsAround(level), count)
@@ -135,12 +146,12 @@ class VocabularyRepository(
     suspend fun mixedSample(count: Int = 400): List<WordEntity> =
         wordDao.sampleWords(levelsAround(currentLevel()), count)
 
-    suspend fun sampleIdioms(count: Int): List<WordEntity> = wordDao.sampleIdioms(count)
+    suspend fun sampleIdioms(level: EnglishLevel, count: Int): List<WordEntity> = wordDao.sampleIdioms(slugFor(level), count)
 
-    suspend fun samplePhrasal(count: Int): List<WordEntity> = wordDao.samplePhrasal(count)
+    suspend fun samplePhrasal(level: EnglishLevel, count: Int): List<WordEntity> = wordDao.samplePhrasal(slugFor(level), count)
 
-    suspend fun sampleInCategory(category: String, count: Int): List<WordEntity> =
-        wordDao.sampleInCategory(category, count)
+    suspend fun sampleInCategory(category: String, level: EnglishLevel, count: Int): List<WordEntity> =
+        wordDao.sampleInCategory(category, slugFor(level), count)
 
     suspend fun allHeads(): List<WordHead> = wordDao.allHeads()
 

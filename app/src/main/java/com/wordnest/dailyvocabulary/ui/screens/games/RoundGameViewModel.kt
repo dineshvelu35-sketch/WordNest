@@ -89,9 +89,9 @@ class RoundGameViewModel(
                     .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.fillBlank(x, pool, random) } }
                 GameId.TRUE_FALSE -> vocabularyRepository.gameWords(level, 120).map { it.toGameWord() }
                     .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.trueFalse(x, pool, random) } }
-                GameId.IDIOM_MEANING -> vocabularyRepository.sampleIdioms(120).map { it.toGameWord() }
+                GameId.IDIOM_MEANING -> vocabularyRepository.sampleIdioms(level, 120).map { it.toGameWord() }
                     .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.idiomMeaning(x, pool, random) } }
-                GameId.PHRASAL_PARTICLE -> vocabularyRepository.samplePhrasal(160).map { it.toGameWord() }
+                GameId.PHRASAL_PARTICLE -> vocabularyRepository.samplePhrasal(level, 160).map { it.toGameWord() }
                     .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, _ -> GameRoundFactory.phrasalParticle(x, random) } }
                 GameId.ODD_ONE_OUT -> vocabularyRepository.gameWordsWithSynonyms(level, 260).map { it.toGameWord() }
                     .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.oddOneOut(x, pool, random) } }
