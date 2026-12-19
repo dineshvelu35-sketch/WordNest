@@ -23,6 +23,23 @@ def adb(*a, check=False):
 
 
 def dump():
+    nodes = _dump()
+    # A slow CI emulator sometimes shows "Pixel Launcher isn't responding" over everything.
+    # That is the emulator's own launcher, not WordNest: tap Wait and read the screen again.
+    for _ in range(3):
+        if not any("isn't responding" in t for t, _, _ in nodes):
+            break
+        wait = [(x, y) for t, x, y in nodes if t == "Wait"]
+        if wait:
+            adb("shell", "input", "tap", str(wait[0][0]), str(wait[0][1]))
+        else:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+        nodes = _dump()
+    return nodes
+
+
+def _dump():
     for _ in range(3):
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         xml = adb("exec-out", "cat", "/sdcard/ui.xml")
