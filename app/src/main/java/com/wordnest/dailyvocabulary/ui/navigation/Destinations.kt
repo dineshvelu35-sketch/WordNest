@@ -21,11 +21,14 @@ object Destinations {
     const val CATEGORY_WORDS = "category_words/{category}"
     fun categoryWords(category: String) = "category_words/$category"
 
-    const val FLASHCARDS = "flashcards?collectionId={collectionId}"
+    const val FLASHCARDS = "flashcards?collectionId={collectionId}&mode={mode}"
     fun flashcards(collectionId: Long? = null) =
         if (collectionId == null) "flashcards" else "flashcards?collectionId=$collectionId"
+    /** Revision deck: words that are due, with Remembered / Forgot. */
+    fun revision() = "flashcards?mode=revision"
 
-    const val QUIZ = "quiz"
+    const val QUIZ = "quiz?category={category}"
+    fun quiz(category: String? = null) = if (category == null) "quiz" else "quiz?category=$category"
 
     const val DAILY5 = "daily5"
     const val ROOTS = "roots"

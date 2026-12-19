@@ -42,6 +42,8 @@ data class RootsUiState(
     val isLoading: Boolean = true
 )
 
+private const val MAX_WORDS_PER_ROOT = 40
+
 /** Word Root Explorer: each root lists the dictionary words that are built from it (matched live, never hard-coded). */
 class RootsViewModel(
     private val contentRepository: ContentRepository,
@@ -54,11 +56,14 @@ class RootsViewModel(
     init {
         viewModelScope.launch {
             val lang = preferencesRepository.settings.first().languageCode
-            val words = vocabularyRepository.allWords()
+            // Every headword (about 50,000, curated ones first), matched against each root.
+            val words = vocabularyRepository.allHeads().sortedBy { it.id }
+            val byWord = words.groupBy { it.word }.mapValues { it.value.first().id }
+            val heads = words.map { it.word }
             val groups = contentRepository.roots().mapNotNull { root ->
-                val hits = RootMatcher.wordsFor(root.pattern, words.map { it.word }, root.excludes)
+                val hits = RootMatcher.wordsFor(root.pattern, heads, root.excludes).distinct().take(MAX_WORDS_PER_ROOT)
                 if (hits.isEmpty()) null
-                else RootGroup(root, hits.mapNotNull { h -> words.firstOrNull { it.word == h }?.let { it.id to it.word } })
+                else RootGroup(root, hits.mapNotNull { h -> byWord[h]?.let { it to h } })
             }
             _uiState.value = RootsUiState(groups, lang, isLoading = false)
         }

@@ -35,14 +35,14 @@ class WordOfDayWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val container = (context.applicationContext as WordNestApp).container
         val settings = container.preferencesRepository.settings.first()
-        val word = runCatching { container.vocabularyRepository.wordOfDay() }.getOrNull()
+        val word = runCatching { container.dailyContentRepository.today().wordOfDay }.getOrNull()
 
         provideContent {
             val open = actionStartActivity(Intent(context, MainActivity::class.java))
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(ColorProvider(Color(0xFF635BFF)))
+                    .background(ColorProvider(Color(0xFF4A17B3)))
                     .padding(14.dp)
                     .clickable(open)
             ) {

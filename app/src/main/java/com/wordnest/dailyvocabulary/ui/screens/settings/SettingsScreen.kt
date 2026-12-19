@@ -45,7 +45,7 @@ private enum class SettingsDialog { NONE, LANGUAGE, THEME, GOAL, LEVEL, PRIVACY,
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel) {
+fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
     val settings by viewModel.settings.collectAsState()
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -82,8 +82,26 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
         }
     }
 
+    val translator = com.wordnest.dailyvocabulary.ui.LocalAppContainer.current.translationRepository
+    val packStates by translator.states.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(settings.languageCode) {
+        if (settings.languageCode != "en") translator.refreshState(settings.languageCode)
+    }
+
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) }
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.settings_title)) },
+                navigationIcon = {
+                    androidx.compose.material3.IconButton(onClick = onBack) {
+                        androidx.compose.material3.Icon(
+                            androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
+                    }
+                }
+            )
+        }
     ) { padding ->
         LazyColumn(modifier = Modifier.padding(padding)) {
             item {
@@ -92,6 +110,21 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                     value = languageDisplayName(settings.languageCode),
                     onClick = { dialog = SettingsDialog.LANGUAGE }
                 )
+                if (settings.languageCode != "en") {
+                    val packState = packStates[settings.languageCode]
+                    SettingsRow(
+                        title = stringResource(R.string.settings_language_pack),
+                        value = stringResource(
+                            when (packState) {
+                                com.wordnest.dailyvocabulary.data.repository.LanguagePackState.READY -> R.string.settings_pack_ready
+                                com.wordnest.dailyvocabulary.data.repository.LanguagePackState.DOWNLOADING -> R.string.settings_pack_downloading
+                                com.wordnest.dailyvocabulary.data.repository.LanguagePackState.FAILED -> R.string.settings_pack_failed
+                                else -> R.string.settings_pack_missing
+                            }
+                        ),
+                        onClick = { coroutineScope.launch { translator.ensurePack(settings.languageCode) } }
+                    )
+                }
                 SettingsRow(
                     title = stringResource(R.string.settings_english_level),
                     value = levelDisplayName(settings.englishLevel),
@@ -230,8 +263,9 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
         )
         SettingsDialog.ABOUT -> InfoDialog(
             title = stringResource(R.string.settings_about),
-            body = stringResource(R.string.settings_version, "1.0.0") + "\n\n" +
-                stringResource(R.string.settings_about_body),
+            body = stringResource(R.string.settings_version, "2.0.0") + "\n\n" +
+                stringResource(R.string.settings_about_body) + "\n\n" +
+                stringResource(R.string.settings_credits),
             onDismiss = { dialog = SettingsDialog.NONE }
         )
         SettingsDialog.RESET_CONFIRM -> AlertDialog(

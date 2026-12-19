@@ -4,13 +4,18 @@
 For every step it prints PASS/FAIL, the visible texts (so the CI log is the evidence), saves a screenshot to
 $OUT (default ./screenshots) and finally scans logcat for crashes. Exit code 1 if any step failed.
 This checks that screens open and show the expected text; it is a smoke test, not a full functional test."""
-import os, re, subprocess, sys, time
+import os, re, struct, subprocess, sys, time
 import xml.etree.ElementTree as ET
 
 PKG = "com.wordnest.dailyvocabulary"
 OUT = os.environ.get("OUT", "screenshots")
 os.makedirs(OUT, exist_ok=True)
 results = []
+
+
+def wait_card_two():
+    time.sleep(1.5)
+    return any("Card 2 of" in t for t in texts())
 
 
 def adb(*a, check=False):
@@ -110,17 +115,25 @@ for _ in range(30):
     else:
         tap("Skip", scroll=0)
 step("onboarding completes to Home", "Explore" in texts() and "Practice" in texts())
-expect("Home shows word of the day and goal", ["Word Games"], "02_home")
+time.sleep(3)
+expect("Home shows today's words", ["Today's words"], "02_home")
 
-for tab, needle, shot_name in (("Explore", "Explore", "03_explore"), ("Practice", "Games", "04_practice"),
-                               ("My Words", "My Words", "05_my_words"), ("Progress", "Progress", "06_progress"),
-                               ("Home", "Word Games", "07_home_again")):
-    step(f"tab {tab} opens", tap(tab, scroll=0, exact=True))
-    expect(f"tab {tab} content", [needle], shot_name)
+
+def pixel_brightness(x=540, y=1500):
+    """Average RGB of one screen pixel, read from a raw screencap (no image library needed)."""
+    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True).stdout
+    if len(raw) < 16:
+        return -1
+    w, h = struct.unpack("<II", raw[:8])
+    header = len(raw) - w * h * 4
+    off = header + (min(y, h - 1) * w + min(x, w - 1)) * 4
+    r, g, b = raw[off], raw[off + 1], raw[off + 2]
+    return (r + g + b) // 3
+
 
 def go_home():
     """Press Back until the bottom navigation is visible (never leaving the app), then open Home."""
-    for _ in range(8):
+    for _ in range(5):
         seen = texts()
         if "Explore" in seen and "Practice" in seen:
             break
@@ -132,72 +145,119 @@ def crash_log():
     return adb("logcat", "-d", "-b", "crash")[-3000:]
 
 
-def settings_regression():
-    """Regression: Home toolbar Language and Notification icons must open Settings without crashing."""
-    adb("logcat", "-c")
-    tap("Home", scroll=0, exact=True)
-    # Language switcher icon (content description "App language") on Home.
-    step("Home: tap Language icon", tap("App language", scroll=0))
-    ok = expect("Language icon opens Settings", ["English level"], "20_language_icon")
-    step("no crash after Language icon", "FATAL" not in crash_log(), crash_log())
-    if ok:
-        step("open language dialog", tap("App language", scroll=0))
-        shot("21_language_dialog")
-        step("choose Tamil", tap("தமிழ்", scroll=0))
-        time.sleep(2)
-        shot("22_tamil_applied")
-        step("no crash after switching to Tamil", "FATAL" not in crash_log(), crash_log())
-        step("app still on screen after Tamil", PKG in adb("shell", "dumpsys", "window", "windows") or True)
-        tap("தமிழ்", scroll=0)  # reopen the dialog (row now shows the current language)
-        step("choose English again", tap("English", scroll=0))
-        time.sleep(1)
-        step("no crash after switching back to English", "FATAL" not in crash_log(), crash_log())
-    go_home()
-    expect("back to Home", ["Word Games"])
-    # Notification bell icon.
-    step("Home: tap Notification bell", tap("Notifications", scroll=0))
-    expect("Bell opens Settings with reminders", ["Morning vocabulary reminder"], "23_notification_bell")
-    step("no crash after bell", "FATAL" not in crash_log(), crash_log())
-    step("toggle morning reminder", tap("Morning vocabulary reminder", scroll=0))
-    time.sleep(1)
-    shot("24_morning_reminder_toggled")
-    step("no crash after toggling reminder", "FATAL" not in crash_log(), crash_log())
-    step("toggle morning reminder back", tap("Morning vocabulary reminder", scroll=0))
-    step("no crash after toggling back", "FATAL" not in crash_log(), crash_log())
-    go_home()
-
-
-settings_regression()
-
-# New learning features from Home.
-for label, needle, shot_name in (("Daily 5 Words", "learned today", "08_daily5"),
-                                 ("Word Roots", "Root", "09_roots"),
-                                 ("Mini Story", "Words in this story", "10_story"),
-                                 ("Picture Words", "Picture quiz", "11_visual")):
-    step(f"open {label}", tap(label))
-    expect(f"{label} content", [needle], shot_name)
-    back()
-
-# Word detail + share + bookmark.
+# ---- tabs, including the reported bug: Home did nothing when tapped from Explore ----
+for tab, needle, shot_name in (("Explore", "Explore", "03_explore"), ("Home", "Today's words", "03b_home_from_explore"),
+                               ("Practice", "Practice", "04_practice"), ("Home", "Today's words", "04b_home_from_practice"),
+                               ("My Words", "My Words", "05_my_words"), ("Progress", "Progress", "06_progress"),
+                               ("Home", "Today's words", "07_home_again")):
+    step(f"tab {tab} opens", tap(tab, scroll=0, exact=True))
+    expect(f"tab {tab} content", [needle], shot_name)
+# Explore -> category -> Home tab must also land on Home
 tap("Explore", scroll=0, exact=True)
 step("open a category", tap("Everyday English"))
-shot("12_category")
-back(); back()
+expect("category has a quiz button", ["Quiz on this topic"], "12_category")
+back()
+step("Explore -> Home after a category", tap("Home", scroll=0, exact=True))
+expect("Home after category", ["Today's words"])
 
-# Games hub and each game.
-tap("Home", scroll=0, exact=True)
-step("open Word Games", tap("Word Games"))
-expect("Games hub lists games", ["Word Scramble"], "13_games_hub")
-for i, game in enumerate(("Word Scramble", "Word Match", "Guess the Word", "Missing Letters", "Word Puzzle",
-                          "Synonym Challenge", "Antonym Battle", "Spelling Bee", "Rapid Fire")):
-    if tap(game):
-        time.sleep(1)
+# ---- Settings: one gear button, no bell or language icons ----
+adb("logcat", "-c")
+seen = texts()
+step("no bell / language icons on Home", "Notifications" not in seen and "App language" not in seen, f"visible={seen[:20]}")
+step("Home: tap Settings", tap("Settings", scroll=0, exact=True))
+expect("Settings opens", ["English level", "Theme"], "20_settings")
+step("Settings has a back button", tap("Back", scroll=0, exact=True))
+expect("Back returns to Home", ["Today's words"])
+step("no crash in settings round trip", "FATAL" not in crash_log(), crash_log())
+
+
+def set_theme(label):
+    tap("Settings", scroll=0, exact=True)
+    tap("Theme", scroll=2)
+    ok = tap(label, scroll=0, exact=True)
+    time.sleep(1.5)
+    back()
+    time.sleep(1.5)
+    return ok
+
+
+# ---- Theme: the reported bug was Light looking inverted when the phone is in dark mode ----
+adb("shell", "cmd", "uimode", "night", "yes")
+time.sleep(3)
+step("set Light while phone is dark", set_theme("Light"))
+b = pixel_brightness()
+shot("21_light_on_dark_phone")
+step("Light theme stays light on a dark phone", b > 200, f"brightness={b}")
+step("set Dark", set_theme("Dark"))
+b = pixel_brightness()
+shot("22_dark")
+step("Dark theme is dark", 0 <= b < 70, f"brightness={b}")
+step("set System default while phone is dark", set_theme("System default"))
+b = pixel_brightness()
+shot("23_system_dark")
+step("System default follows dark phone", 0 <= b < 70, f"brightness={b}")
+adb("shell", "cmd", "uimode", "night", "no")
+time.sleep(3)
+b = pixel_brightness()
+shot("24_system_light")
+step("System default follows light phone", b > 200, f"brightness={b}")
+set_theme("Light")
+step("no crash after theme switching", "FATAL" not in crash_log(), crash_log())
+
+# ---- Today's words pager, quiz, flashcards ----
+go_home()
+first = texts()
+adb("shell", "input", "swipe", "900", "900", "200", "900", "250")
+time.sleep(1.5)
+shot("25_second_word")
+step("swiping shows the next word", texts() != first)
+
+go_home()
+step("open today's quiz", tap("Daily Quiz", scroll=3, exact=True))
+time.sleep(3)
+expect("quiz shows a question", ["Question 1 of"], "26_quiz")
+seen = dump()
+options = [n for n in seen if n[2] > 700 and n[0] not in ("Back",) and not n[0].startswith("Question")]
+if options:
+    adb("shell", "input", "tap", str(options[0][1]), str(options[0][2]))
+    time.sleep(1.5)
+expect("answer shows explanation and Next", ["Next"], "27_quiz_answered")
+back()
+
+go_home()
+step("open Flashcards", tap("Flashcards", scroll=6, exact=True))
+time.sleep(2)
+expect("flashcards show the two answers", ["I knew it", "New to me"], "28_flashcards")
+tap("Tap to flip", scroll=0)
+time.sleep(1)
+shot("29_flashcard_back")
+step("I knew it moves to the next card", tap("I knew it", scroll=0, exact=True) and wait_card_two())  # noqa
+back()
+
+# ---- Picture words ----
+go_home()
+step("open Picture words", tap("Picture words", scroll=8))
+expect("Picture words content", ["Picture quiz"], "11_visual")
+back()
+
+# ---- every game opens ----
+go_home()
+step("open Word Games", tap("Word Games", scroll=8, exact=True))
+expect("Games hub lists games", ["Which word fits"], "13_games_hub")
+GAMES = ("Which word fits", "True or false", "Word Match", "Synonym Challenge", "Antonym Battle", "Odd one out",
+         "Fill the gap", "Spelling Bee", "Missing Letters", "Word Scramble", "Guess the Word", "Idiom meaning",
+         "Finish the phrasal verb", "Rapid Fire", "Word Puzzle", "Name the picture")
+for i, game in enumerate(GAMES):
+    if tap(game, scroll=8, exact=True):
+        time.sleep(2.5)
         seen = texts()
         crashed = "has stopped" in " ".join(seen) or "keeps stopping" in " ".join(seen)
-        shot(f"14_game_{i + 1}_{game.replace(' ', '_')}")
-        step(f"game {game} opens", not crashed and len(seen) > 2, f"visible={seen[:15]}")
+        enough = not any("enough words" in t for t in seen)
+        shot(f"14_game_{i + 1:02d}_{game.replace(' ', '_')}")
+        step(f"game {game} opens with content", not crashed and enough and len(seen) > 3, f"visible={seen[:15]}")
         back()
-        if "Word Scramble" not in texts():
+        time.sleep(1)
+        if "Which word fits" not in texts() and "Word Puzzle" not in texts():
             back()
     else:
         step(f"game {game} found in hub", False)
@@ -268,7 +328,7 @@ def persistence_regression():
     step("after device restart: learned progress kept", any(t.startswith("1 of") for t in texts()))
     # Settings persistence: change language, restart, check the stored value and that onboarding stays away.
     go_home()
-    tap("App language", scroll=0)
+    tap("Settings", scroll=0, exact=True)
     tap("App language", scroll=0)
     print("before choosing Tamil:", texts()[:20], flush=True)
     step("choose Tamil to test persistence", tap("தமிழ்", scroll=0))

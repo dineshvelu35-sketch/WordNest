@@ -35,10 +35,14 @@ object Category {
 }
 
 object Difficulty {
+    /** Very common words (WordNet import only) that are never offered as new daily words. */
+    const val FAMILIAR = "familiar"
     const val BEGINNER = "beginner"
     const val INTERMEDIATE = "intermediate"
     const val ADVANCED = "advanced"
 }
+
+const val WORDNET_FIRST_ID = 100000
 
 /**
  * Core vocabulary entry. See docs/DATABASE_VALIDATION_REPORT.md for the actual
@@ -84,19 +88,31 @@ data class WordEntity(
     val commonMistakeList: List<String> get() = commonMistakes.toListOrEmpty()
     val examTagList: List<String> get() = examTags.toListOrEmpty()
 
-    fun meaningFor(languageCode: String): String = when (languageCode) {
+    /** Hand-written meaning in [languageCode], or the English meaning when this word has none
+     *  (WordNet words: the screen then shows an on-device translation, see TranslationRepository). */
+    fun meaningFor(languageCode: String): String = regionalMeaning(languageCode) ?: meaningEnglish
+
+    /** The hand-written Tamil/Telugu/Hindi meaning, or null when there is none. */
+    fun regionalMeaning(languageCode: String): String? = when (languageCode) {
         "ta" -> meaningTamil
         "te" -> meaningTelugu
         "hi" -> meaningHindi
-        else -> meaningEnglish
-    }
+        else -> null
+    }?.takeIf { it.isNotBlank() }
+
+    fun hasRegional(languageCode: String): Boolean = regionalMeaning(languageCode) != null
+
+    /** True for the large Open English WordNet pool (ids from 100000), false for curated words. */
+    val isWordNet: Boolean get() = id >= WORDNET_FIRST_ID
+
+    val hasExample: Boolean get() = exampleSimple.isNotBlank()
 
     fun exampleTranslationFor(languageCode: String): String? = when (languageCode) {
         "ta" -> exampleSimpleTamil
         "te" -> exampleSimpleTelugu
         "hi" -> exampleSimpleHindi
         else -> null
-    }
+    }?.takeIf { it.isNotBlank() }
 }
 
 private fun String?.toListOrEmpty(): List<String> =

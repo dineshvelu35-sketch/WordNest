@@ -2,22 +2,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-      Base application theme. Compose owns all real theming (see ui/theme/Theme.kt);
-      this XML theme only needs to exist for the window before Compose inflates,
-      and it must NEVER follow Force Dark (section 21 of the spec is explicit about
-      this), so we fix an explicit light background rather than inheriting DayNight.
+      Window theme before Compose draws. Compose owns all real theming (ui/theme/Theme.kt).
+      The app sets its own night mode (MainActivity.applyAppNightMode), so @color/window_background
+      resolves to paper or night from the app's setting, never from the phone's alone.
+      Force Dark stays off: the app has a real dark theme and must never be colour-inverted.
     -->
     <style name="Theme.WordNest" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/brand_light_background</item>
-        <item name="android:statusBarColor">@color/brand_light_background</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/window_background</item>
         <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
-        <item name="android:navigationBarColor">@color/brand_light_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <style name="Theme.WordNest.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/brand_light_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenBackground">@color/window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.WordNest</item>
     </style>
 

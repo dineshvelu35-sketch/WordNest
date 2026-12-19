@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">WordNest</string>
-    <string name="app_tagline">Learn Daily. Speak Confidently.</string>
+    <string name="app_tagline">A new English word every day, with its meaning in your language</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title_1">Learn new words every day</string>
@@ -13,7 +13,7 @@
     <string name="onboarding_title_4">Build confidence through daily practice</string>
     <string name="onboarding_body_4">Flashcards, games and spaced revision turn new words into words you own.</string>
     <string name="onboarding_title_5">Learn anywhere without internet</string>
-    <string name="onboarding_body_5">WordNest works completely offline, from the very first launch.</string>
+    <string name="onboarding_body_5">Words, games and quizzes work without internet. Meanings in your language for the big word list need one small download.</string>
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_get_started">Get started</string>
@@ -79,7 +79,7 @@
     <string name="word_not_found">This word couldn\'t be found.</string>
     <string name="word_play_pronunciation">Play pronunciation</string>
     <string name="word_play_slow">Play slowly</string>
-    <string name="word_no_offline_voice">No offline voice is installed for this language, so playback isn\'t available right now — the phonetic spelling above is still accurate.</string>
+    <string name="word_no_offline_voice">No offline voice is installed for this language, so playback isn\'t available right now - the phonetic spelling above is still accurate.</string>
 
     <!-- Dictionary / Explore -->
     <string name="explore_search_hint">Search English, Tamil, Telugu or Hindi…</string>
@@ -115,9 +115,9 @@
 
     <!-- Practice hub -->
     <string name="practice_title">Practice</string>
-    <string name="practice_flashcards_subtitle">Swipe through words due for review</string>
+    <string name="practice_flashcards_subtitle">Ten new words at a time, never repeated</string>
     <string name="practice_quiz_subtitle">10 questions from what you\'ve learned</string>
-    <string name="practice_games_subtitle">Nine ways to make vocabulary stick</string>
+    <string name="practice_games_subtitle">16 word games, from spelling to idioms</string>
     <string name="practice_revision_subtitle">Words the spaced-repetition engine picked for today</string>
 
     <!-- Flashcards -->
@@ -249,7 +249,7 @@
     <string name="settings_reset_progress_confirm_title">Reset all progress?</string>
     <string name="settings_reset_progress_confirm_body">This clears your streak, XP, mastery levels and quiz history. Your vocabulary database stays installed. This can\'t be undone.</string>
     <string name="settings_privacy_policy">Privacy policy</string>
-    <string name="settings_privacy_policy_body">WordNest works entirely on your device. It has no account/login, no analytics or tracking SDKs, no ads, and makes no network requests — your vocabulary, progress, notebook entries and settings are stored only in this app\'s local database and never leave your phone unless you explicitly export or share them yourself (My Words → Export as CSV, or Settings → Back up now).</string>
+    <string name="settings_privacy_policy_body">WordNest keeps your words, progress, notebook and settings on this phone. There is no account, no ads and no analytics. The app uses the internet only to download Google\'s free translation pack for Tamil, Telugu or Hindi, once per language. After that, translations happen on your phone. Nothing else leaves your phone unless you share or export it yourself.</string>
     <string name="settings_about_body">WordNest – Daily Vocabulary helps you build English vocabulary a little every day, entirely offline. See the project\'s README for the current word count, supported languages and build details.</string>
     <string name="settings_open_source_licenses">Open-source licenses</string>
     <string name="settings_about">About WordNest</string>
@@ -279,7 +279,7 @@
     <string name="notif_channel_quiz_desc">A reminder to take today\'s quiz.</string>
     <string name="notif_channel_streak_name">Streak reminder</string>
     <string name="notif_channel_streak_desc">A late-day nudge so you don\'t lose your streak.</string>
-    <string name="notif_morning_title">📚 Word of the Day – %1$s</string>
+    <string name="notif_morning_title">Word of the Day: %1$s</string>
     <string name="notif_morning_body">Learn a new word and improve your English in just 2 minutes!</string>
     <string name="notif_evening_title">Time for a quick revision</string>
     <string name="notif_evening_body">%1$d words are waiting for review today.</string>
@@ -305,7 +305,7 @@
     <string name="visual_browse">Browse</string>
     <string name="visual_quiz">Picture quiz</string>
     <string name="visual_play_again">Play again</string>
-    <string name="share_card_tagline">Learn Daily. Speak Confidently.</string>
+    <string name="share_card_tagline">A new English word every day, with its meaning in your language</string>
     <string name="widget_goal_done">Goal reached. Great work!</string>
     <string name="widget_goal_keep_going">Keep going</string>
     <string name="widget_goal_description">Shows words learned today against your daily goal.</string>
@@ -315,4 +315,104 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+
+    <!-- v2: daily engine, sharing, translation, new games -->
+    <string name="home_today_words_title">Today\'s words</string>
+    <string name="home_today_words_sub">%1$d new words, picked for your level</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_level_up">Well done! You finished the %1$s words. From today your words are %2$s.</string>
+    <string name="home_quiz_ready">10 new questions on your words</string>
+    <string name="home_more_title">More ways to learn</string>
+    <string name="home_loading_words">Getting today\'s words ready</string>
+    <string name="home_swipe_hint">Swipe for the next word</string>
+    <string name="home_word_n_of">%1$d of %2$d</string>
+    <string name="word_listen">Listen</string>
+    <string name="word_save">Save</string>
+    <string name="word_saved">Saved</string>
+    <string name="word_learned_done">Learned</string>
+    <string name="share_whatsapp">WhatsApp</string>
+    <string name="share_card">Share as card</string>
+    <string name="share_text">Share as text</string>
+    <string name="share_card_failed">Couldn\'t make the card. Try sharing as text.</string>
+    <string name="share_get_app_line">Learn a new English word every day with WordNest: %1$s</string>
+    <string name="share_card_footer">Get WordNest: %1$s</string>
+    <string name="share_label_word">A word worth knowing</string>
+    <string name="share_quiz_label">Today\'s WordNest quiz</string>
+    <string name="share_quiz_caption">correct answers</string>
+    <string name="share_quiz_text">I got %1$d out of %2$d in today\'s WordNest English quiz. Can you beat me?</string>
+    <string name="share_meaning">Meaning: %1$s</string>
+    <string name="share_example">Example: %1$s</string>
+    <string name="translation_auto">Auto-translated</string>
+    <string name="translation_pending">The %1$s meaning shows up once the %1$s language pack is on your phone (about 30 MB, one time).</string>
+    <string name="translation_download">Download now</string>
+    <string name="settings_language_pack">Meanings for new words</string>
+    <string name="settings_pack_ready">Ready. Works without internet.</string>
+    <string name="settings_pack_missing">Not on this phone yet. Tap to download (about 30 MB).</string>
+    <string name="settings_pack_downloading">Downloading</string>
+    <string name="settings_pack_failed">Download failed. Tap to try again.</string>
+    <string name="settings_pack_not_needed">Not needed for English</string>
+    <string name="settings_credits">Word list from Open English WordNet (CC BY 4.0, based on Princeton WordNet). Pronunciations from CMUdict. Pictures from Microsoft Fluent Emoji (MIT). Fonts: Alegreya and Noto (SIL OFL). Translations of new words by Google ML Kit, on your phone.</string>
+    <string name="flashcard_knew_it">I knew it</string>
+    <string name="flashcard_learn_this">New to me</string>
+    <string name="flashcard_new_deck">Show 10 new words</string>
+    <string name="flashcard_deck_done">All %1$d cards done. Words marked New to me are saved in My Words and come back for revision.</string>
+    <string name="flashcard_how_it_works">Tap the card to see the meaning. Every card is a word you have not seen in WordNest before.</string>
+    <string name="flashcard_revision_title">Revision</string>
+    <string name="flashcard_remembered">Remembered</string>
+    <string name="flashcard_forgot">Forgot</string>
+    <string name="flashcard_no_revision">Nothing to revise right now.</string>
+    <string name="quiz_none_left">No new questions right now. Come back tomorrow.</string>
+    <string name="quiz_category_title">Quiz: %1$s</string>
+    <string name="quiz_take_category">Quiz on this topic</string>
+    <string name="quiz_daily_title">Today\'s quiz</string>
+    <string name="quiz_result_line">%1$d of %2$d right</string>
+    <string name="quiz_meaning_in">Meaning in %1$s</string>
+    <string name="games_title">Word games</string>
+    <string name="games_group_meaning">Know the meaning</string>
+    <string name="games_group_spelling">Spell it right</string>
+    <string name="games_group_phrases">Phrases and idioms</string>
+    <string name="games_group_puzzles">Puzzles and speed</string>
+    <string name="game_fill_blank">Fill the gap</string>
+    <string name="game_true_false">True or false</string>
+    <string name="game_idiom_meaning">Idiom meaning</string>
+    <string name="game_phrasal_particle">Finish the phrasal verb</string>
+    <string name="game_odd_one_out">Odd one out</string>
+    <string name="game_definition_duel">Which word fits</string>
+    <string name="game_picture_words">Name the picture</string>
+    <string name="game_true">True</string>
+    <string name="game_false">False</string>
+    <string name="game_tf_detail">Is this the meaning?</string>
+    <string name="game_odd_detail">Three of these mean nearly the same. Which one does not?</string>
+    <string name="game_particle_detail">Pick the missing word</string>
+    <string name="game_idiom_detail">What does this idiom mean?</string>
+    <string name="game_fill_detail">Choose the word that completes the sentence</string>
+    <string name="game_duel_detail">Which word has this meaning?</string>
+    <string name="picture_title">Picture words</string>
+    <string name="picture_hint">Tap a picture to hear it and see its name in your language.</string>
+    <string name="picture_all">All</string>
+    <string name="picture_group_fruits">Fruits</string>
+    <string name="picture_group_vegetables">Vegetables</string>
+    <string name="picture_group_food">Food</string>
+    <string name="picture_group_animals">Animals</string>
+    <string name="picture_group_water">Water life</string>
+    <string name="picture_group_birds">Birds and insects</string>
+    <string name="picture_group_home">At home</string>
+    <string name="picture_group_things">Things</string>
+    <string name="picture_group_clothes">Clothes</string>
+    <string name="picture_group_transport">Getting around</string>
+    <string name="picture_group_nature">Nature</string>
+    <string name="picture_group_places">Places</string>
+    <string name="picture_group_body">Body</string>
+    <string name="picture_group_games">Games</string>
+    <string name="picture_quiz_prompt">What is this called?</string>
+    <string name="progress_words_left">%1$d new words left at your level</string>
+    <string name="explore_words_count">%1$d words</string>
+    <string name="level_beginner_short">beginner</string>
+    <string name="level_intermediate_short">intermediate</string>
+    <string name="level_advanced_short">advanced</string>
+    <string name="lang_name_en">English</string>
+    <string name="lang_name_ta">Tamil</string>
+    <string name="lang_name_te">Telugu</string>
+    <string name="lang_name_hi">Hindi</string>
+    <string name="home_revise_count">%1$d words to revise</string>
 </resources>

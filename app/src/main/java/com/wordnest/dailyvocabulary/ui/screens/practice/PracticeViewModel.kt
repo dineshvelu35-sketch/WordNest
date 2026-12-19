@@ -8,11 +8,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class PracticeViewModel(progressRepository: ProgressRepository) : ViewModel() {
+class PracticeViewModel(private val progressRepository: ProgressRepository) : ViewModel() {
     private val _wordsDue = MutableStateFlow(0)
     val wordsDue: StateFlow<Int> = _wordsDue.asStateFlow()
 
     init {
+        refresh()
+    }
+
+    fun refresh() {
         viewModelScope.launch { _wordsDue.value = progressRepository.countDue() }
     }
 }

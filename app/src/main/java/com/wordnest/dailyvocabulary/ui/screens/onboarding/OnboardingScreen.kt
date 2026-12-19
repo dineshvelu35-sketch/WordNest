@@ -1,5 +1,7 @@
 package com.wordnest.dailyvocabulary.ui.screens.onboarding
 
+import androidx.compose.foundation.background
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -104,9 +106,24 @@ private fun IntroPages() {
     // all five as a scrollable list keeps the onboarding content available
     // without needing a separate HorizontalPager dependency.
     LazyColumn(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        item {
+            Column {
+                com.wordnest.dailyvocabulary.ui.components.LogoMark(size = 88.dp)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontFamily = com.wordnest.dailyvocabulary.ui.theme.WordFont
+                )
+                Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         items(INTRO_PAGES) { (titleRes, bodyRes) ->
             Column {
-                Icon(Icons.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(32.dp))
+                Spacer(Modifier.height(4.dp))
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(width = 32.dp, height = 3.dp).background(MaterialTheme.colorScheme.secondary)
+                )
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(titleRes), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(4.dp))

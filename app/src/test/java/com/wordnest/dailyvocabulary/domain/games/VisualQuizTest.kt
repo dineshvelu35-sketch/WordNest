@@ -16,7 +16,7 @@ class VisualQuizTest {
         assertEquals(6, rounds.size)
         rounds.forEach { r ->
             assertEquals(4, r.options.toSet().size)
-            assertEquals(items.first { it.emoji == r.emoji }.word, r.answer)
+            assertEquals(items.first { it.image == r.image }.word, r.answer)
         }
     }
 }

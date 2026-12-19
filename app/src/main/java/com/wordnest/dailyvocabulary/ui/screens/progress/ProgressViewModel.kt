@@ -100,19 +100,20 @@ class ProgressViewModel(
                 .map { it.dateIso }
                 .toSet()
 
-            val allWords = vocabularyRepository.allWords()
+            val totals = vocabularyRepository.countsByCategory()
             val allProgress = progressRepository.observeAllProgress().first()
-            val learnedWordIds = allProgress.filter { it.isLearned }.map { it.wordId }.toSet()
-            val breakdown = allWords.groupBy { it.category }
-                .map { (category, words) ->
+            val learnedIds = allProgress.filter { it.isLearned }.map { it.wordId }
+            val learnedByCategory = vocabularyRepository.getByIds(learnedIds).groupingBy { it.category }.eachCount()
+            val breakdown = totals
+                .map { c ->
                     CategoryProgress(
-                        category = category,
-                        labelRes = categoryLabelRes(category),
-                        learned = words.count { it.id in learnedWordIds },
-                        total = words.size
+                        category = c.category,
+                        labelRes = categoryLabelRes(c.category),
+                        learned = learnedByCategory[c.category] ?: 0,
+                        total = c.total
                     )
                 }
-                .sortedByDescending { it.total }
+                .sortedByDescending { it.learned * 100000 + it.total }
 
             _uiState.value = _uiState.value.copy(
                 currentStreak = streak.current,

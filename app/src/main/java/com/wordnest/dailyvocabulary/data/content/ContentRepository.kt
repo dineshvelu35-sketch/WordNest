@@ -75,7 +75,14 @@ class ContentRepository(private val context: Context) {
         val arr = JSONArray(readAsset("visual_words.json"))
         List(arr.length()) { i ->
             val o = arr.getJSONObject(i)
-            VisualItem(o.getString("word"), o.getString("emoji"))
+            VisualItem(
+                word = o.getString("word"),
+                image = o.getString("image"),
+                ta = o.optString("ta"),
+                te = o.optString("te"),
+                hi = o.optString("hi"),
+                group = o.optString("group")
+            )
         }
     }.also { visuals = it }
 }

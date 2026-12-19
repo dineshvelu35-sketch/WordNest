@@ -44,7 +44,7 @@ class WordScrambleViewModel(
     init {
         viewModelScope.launch {
             val bestScore = gameHighScoreDao.get(GameId.WORD_SCRAMBLE)?.bestScore
-            val pool = vocabularyRepository.allWords()
+            val pool = vocabularyRepository.mixedSample()
                 .filter { it.word.none(Char::isWhitespace) && it.word.length in 4..12 }
                 .shuffled()
                 .take(ROUND_COUNT)

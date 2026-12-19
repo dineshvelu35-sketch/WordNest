@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 data class QuizUiState(
+    val category: String? = null,
+    val languageCode: String = "en",
     val questions: List<QuizQuestion> = emptyList(),
     val currentIndex: Int = 0,
     val selectedOptionId: String? = null,
@@ -27,21 +29,27 @@ data class QuizUiState(
     val currentQuestion: QuizQuestion? get() = questions.getOrNull(currentIndex)
 }
 
+/**
+ * Today's quiz (ten never-asked questions, the same ones all day) or, with [category], a quiz on
+ * one Explore topic. Questions never repeat in either (see DailyContentRepository).
+ */
 class QuizViewModel(
+    private val category: String?,
     private val quizRepository: QuizRepository,
     private val progressRepository: ProgressRepository,
     private val gamificationRepository: GamificationRepository,
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(QuizUiState())
+    private val _uiState = MutableStateFlow(QuizUiState(category = category))
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     init {
         viewModelScope.launch {
             val languageCode = preferencesRepository.settings.first().languageCode
-            val questions = quizRepository.buildQuiz(languageCode)
+            val questions = runCatching { quizRepository.buildQuiz(languageCode, category) }.getOrDefault(emptyList())
             _uiState.value = _uiState.value.copy(
+                languageCode = languageCode,
                 questions = questions,
                 isLoading = false,
                 isComplete = questions.isEmpty()

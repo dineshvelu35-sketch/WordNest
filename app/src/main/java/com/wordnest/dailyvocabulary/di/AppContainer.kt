@@ -45,12 +45,6 @@ class AppContainer(context: Context) {
         gameHighScoreDao = database.gameHighScoreDao()
     )
 
-    val quizRepository = QuizRepository(
-        vocabularyRepository = vocabularyRepository,
-        progressRepository = progressRepository,
-        quizDao = database.quizDao(),
-        wordDao = database.wordDao()
-    )
 
     // Exposed directly for screens whose needs are simple CRUD against one
     // table (bookmarks, custom words, flashcard collections, game scores) —
@@ -63,4 +57,19 @@ class AppContainer(context: Context) {
     val gameHighScoreDao = database.gameHighScoreDao()
 
     val pronunciationPlayer = PronunciationPlayer(appContext)
+
+    val dailyContentRepository = com.wordnest.dailyvocabulary.data.repository.DailyContentRepository(
+        database = database,
+        preferences = preferencesRepository,
+        progressRepository = progressRepository
+    )
+
+    val quizRepository = QuizRepository(
+        dailyContentRepository = dailyContentRepository,
+        quizDao = database.quizDao()
+    )
+
+    val translationRepository = com.wordnest.dailyvocabulary.data.repository.TranslationRepository(
+        database.translationDao()
+    )
 }

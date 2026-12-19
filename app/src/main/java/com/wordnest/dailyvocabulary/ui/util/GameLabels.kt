@@ -17,6 +17,13 @@ fun gameLabelRes(gameId: String): Int = when (gameId) {
     GameId.ANTONYM_BATTLE -> R.string.game_antonym_battle
     GameId.SPELLING_BEE -> R.string.game_spelling_bee
     GameId.RAPID_FIRE -> R.string.game_rapid_fire
+    GameId.FILL_BLANK -> R.string.game_fill_blank
+    GameId.TRUE_FALSE -> R.string.game_true_false
+    GameId.IDIOM_MEANING -> R.string.game_idiom_meaning
+    GameId.PHRASAL_PARTICLE -> R.string.game_phrasal_particle
+    GameId.ODD_ONE_OUT -> R.string.game_odd_one_out
+    GameId.DEFINITION_DUEL -> R.string.game_definition_duel
+    GameId.PICTURE_WORDS -> R.string.game_picture_words
     else -> R.string.game_word_scramble
 }
 

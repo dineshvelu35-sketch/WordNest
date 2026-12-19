@@ -4,6 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.wordnest.dailyvocabulary.data.local.dao.DailyPlanDao
+import com.wordnest.dailyvocabulary.data.local.dao.ServedDao
+import com.wordnest.dailyvocabulary.data.local.dao.TranslationDao
+import com.wordnest.dailyvocabulary.data.local.entity.DailyPlanEntity
+import com.wordnest.dailyvocabulary.data.local.entity.ServedItemEntity
+import com.wordnest.dailyvocabulary.data.local.entity.TranslationEntity
 import com.wordnest.dailyvocabulary.data.local.dao.AchievementDao
 import com.wordnest.dailyvocabulary.data.local.dao.ActivityDao
 import com.wordnest.dailyvocabulary.data.local.dao.BookmarkDao
@@ -55,9 +63,12 @@ import com.wordnest.dailyvocabulary.data.local.entity.WordOfDayHistoryEntity
         FlashcardCollectionEntity::class,
         FlashcardCollectionWordEntity::class,
         GameHighScoreEntity::class,
-        WeeklyChallengeEntity::class
+        WeeklyChallengeEntity::class,
+        ServedItemEntity::class,
+        DailyPlanEntity::class,
+        TranslationEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class WordNestDatabase : RoomDatabase() {
@@ -73,9 +84,31 @@ abstract class WordNestDatabase : RoomDatabase() {
     abstract fun flashcardCollectionDao(): FlashcardCollectionDao
     abstract fun gameHighScoreDao(): GameHighScoreDao
     abstract fun weeklyChallengeDao(): WeeklyChallengeDao
+    abstract fun servedDao(): ServedDao
+    abstract fun dailyPlanDao(): DailyPlanDao
+    abstract fun translationDao(): TranslationDao
 
     companion object {
         private const val DATABASE_NAME = "wordnest.db"
+
+        /** Version 2 adds the never-repeat history, the per-day plan and the translation cache.
+         *  Nothing existing is touched, so streaks, progress and bookmarks survive the update. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `served_items` (`kind` TEXT NOT NULL, `itemKey` TEXT NOT NULL, " +
+                        "`servedDate` TEXT NOT NULL, PRIMARY KEY(`kind`, `itemKey`))"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `daily_plan` (`dateIso` TEXT NOT NULL, `slot` TEXT NOT NULL, " +
+                        "`position` INTEGER NOT NULL, `itemKey` TEXT NOT NULL, PRIMARY KEY(`dateIso`, `slot`, `position`))"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `translations` (`sourceText` TEXT NOT NULL, `lang` TEXT NOT NULL, " +
+                        "`translated` TEXT NOT NULL, PRIMARY KEY(`sourceText`, `lang`))"
+                )
+            }
+        }
 
         @Volatile
         private var instance: WordNestDatabase? = null
@@ -86,7 +119,7 @@ abstract class WordNestDatabase : RoomDatabase() {
                     context.applicationContext,
                     WordNestDatabase::class.java,
                     DATABASE_NAME
-                ).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
             }
     }
 }

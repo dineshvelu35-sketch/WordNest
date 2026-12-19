@@ -1,5 +1,10 @@
 package com.wordnest.dailyvocabulary.ui.screens.games
 
+import com.wordnest.dailyvocabulary.data.local.entity.GameId
+import com.wordnest.dailyvocabulary.ui.components.OptionRow
+import com.wordnest.dailyvocabulary.ui.components.OptionState
+import com.wordnest.dailyvocabulary.ui.theme.WordFont
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -74,7 +79,7 @@ fun RoundGameScreen(viewModel: RoundGameViewModel, onBack: () -> Unit) {
                     Spacer(Modifier.height(16.dp))
                     Button(onClick = onBack) { Text(stringResource(R.string.action_back)) }
                 }
-                state.isComplete -> GameComplete(state, onBack)
+                state.isComplete -> GameComplete(state, onBack, onPlayAgain = viewModel::load)
                 else -> RoundContent(state, viewModel)
             }
         }
@@ -113,16 +118,28 @@ private fun RoundContent(state: RoundGameUiState, vm: RoundGameViewModel) {
             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = stringResource(R.string.game_replay))
         }
     }
+    gameInstructionRes(state.gameId)?.let {
+        Text(
+            stringResource(it),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(10.dp))
+    }
     if (round.prompt.isNotBlank()) {
+        val isSentence = state.gameId == GameId.FILL_BLANK || state.gameId == GameId.DEFINITION_DUEL || round.prompt.length > 40
         Text(
             round.prompt,
-            style = if (round.isMultipleChoice) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleMedium,
+            style = if (isSentence) MaterialTheme.typography.titleLarge
+            else if (round.isMultipleChoice) MaterialTheme.typography.displaySmall.copy(fontFamily = WordFont)
+            else MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center
         )
     }
     if (round.detail.isNotBlank()) {
         Spacer(Modifier.height(8.dp))
-        Text(round.detail, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        Text(round.detail, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
     }
     round.pattern?.let {
         Spacer(Modifier.height(16.dp))
@@ -136,23 +153,21 @@ private fun RoundContent(state: RoundGameUiState, vm: RoundGameViewModel) {
     Spacer(Modifier.height(20.dp))
 
     if (round.isMultipleChoice) {
+        val trueLabel = stringResource(R.string.game_true)
+        val falseLabel = stringResource(R.string.game_false)
         round.options.forEachIndexed { i, option ->
             val answered = state.feedback != AnswerFeedback.NONE
-            val container = when {
-                answered && i == round.correctIndex -> MaterialTheme.success
-                answered && i == state.selectedIndex -> MaterialTheme.colorScheme.error
-                else -> MaterialTheme.colorScheme.primary
-            }
-            Button(
-                onClick = { vm.chooseOption(i) },
-                enabled = !answered || i == round.correctIndex || i == state.selectedIndex,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = container,
-                    disabledContainerColor = container,
-                    disabledContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            ) { Text(option) }
+            val label = if (state.gameId == GameId.TRUE_FALSE) (if (i == 0) trueLabel else falseLabel) else option
+            OptionRow(
+                text = label,
+                state = when {
+                    answered && i == round.correctIndex -> OptionState.RIGHT
+                    answered && i == state.selectedIndex -> OptionState.WRONG
+                    else -> OptionState.IDLE
+                },
+                enabled = !answered,
+                onClick = { vm.chooseOption(i) }
+            )
         }
     } else {
         OutlinedTextField(
@@ -185,7 +200,7 @@ private fun RoundContent(state: RoundGameUiState, vm: RoundGameViewModel) {
 }
 
 @Composable
-private fun GameComplete(state: RoundGameUiState, onBack: () -> Unit) {
+private fun GameComplete(state: RoundGameUiState, onBack: () -> Unit, onPlayAgain: () -> Unit) {
     Spacer(Modifier.height(48.dp))
     Text(stringResource(R.string.quiz_results_title), style = MaterialTheme.typography.headlineSmall)
     Spacer(Modifier.height(12.dp))
@@ -197,5 +212,19 @@ private fun GameComplete(state: RoundGameUiState, onBack: () -> Unit) {
     Text(stringResource(R.string.game_final_score, state.score))
     state.bestScore?.let { Text(stringResource(R.string.game_high_score, it)) }
     Spacer(Modifier.height(20.dp))
-    Button(onClick = onBack) { Text(stringResource(R.string.action_done)) }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = onBack) { Text(stringResource(R.string.action_done)) }
+        Button(onClick = onPlayAgain) { Text(stringResource(R.string.visual_play_again)) }
+    }
+}
+
+/** Instruction line for the newer games (their prompts are content only). */
+private fun gameInstructionRes(gameId: String): Int? = when (gameId) {
+    GameId.FILL_BLANK -> R.string.game_fill_detail
+    GameId.TRUE_FALSE -> R.string.game_tf_detail
+    GameId.IDIOM_MEANING -> R.string.game_idiom_detail
+    GameId.PHRASAL_PARTICLE -> R.string.game_particle_detail
+    GameId.ODD_ONE_OUT -> R.string.game_odd_detail
+    GameId.DEFINITION_DUEL -> R.string.game_duel_detail
+    else -> null
 }

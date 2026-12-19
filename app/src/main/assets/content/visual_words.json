@@ -1,286 +1,1786 @@
 [
  {
-  "word": "Tomato",
-  "emoji": "🍅"
+  "word": "Banana",
+  "image": "banana",
+  "ta": "வாழைப்பழம்",
+  "te": "అరటిపండు",
+  "hi": "केला",
+  "group": "fruits"
  },
  {
-  "word": "Potato",
-  "emoji": "🥔"
+  "word": "Apple",
+  "image": "apple",
+  "ta": "ஆப்பிள்",
+  "te": "ఆపిల్",
+  "hi": "सेब",
+  "group": "fruits"
  },
  {
-  "word": "Rice",
-  "emoji": "🍚"
+  "word": "Mango",
+  "image": "mango",
+  "ta": "மாம்பழம்",
+  "te": "మామిడిపండు",
+  "hi": "आम",
+  "group": "fruits"
  },
  {
-  "word": "Honey",
-  "emoji": "🍯"
+  "word": "Grapes",
+  "image": "grapes",
+  "ta": "திராட்சை",
+  "te": "ద్రాక్ష",
+  "hi": "अंगूर",
+  "group": "fruits"
  },
  {
   "word": "Lemon",
-  "emoji": "🍋"
- },
- {
-  "word": "Grape",
-  "emoji": "🍇"
- },
- {
-  "word": "Strawberry",
-  "emoji": "🍓"
- },
- {
-  "word": "Pineapple",
-  "emoji": "🍍"
- },
- {
-  "word": "Coconut",
-  "emoji": "🥥"
- },
- {
-  "word": "Mushroom",
-  "emoji": "🍄"
- },
- {
-  "word": "Garlic",
-  "emoji": "🧄"
- },
- {
-  "word": "Onion",
-  "emoji": "🧅"
- },
- {
-  "word": "Corn",
-  "emoji": "🌽"
- },
- {
-  "word": "Peach",
-  "emoji": "🍑"
+  "image": "lemon",
+  "ta": "எலுமிச்சை",
+  "te": "నిమ్మకాయ",
+  "hi": "नींबू",
+  "group": "fruits"
  },
  {
   "word": "Watermelon",
-  "emoji": "🍉"
+  "image": "watermelon",
+  "ta": "தர்பூசணி",
+  "te": "పుచ్చకాయ",
+  "hi": "तरबूज़",
+  "group": "fruits"
  },
  {
-  "word": "Horse",
-  "emoji": "🐴"
+  "word": "Pineapple",
+  "image": "pineapple",
+  "ta": "அன்னாசி",
+  "te": "అనాస",
+  "hi": "अनानास",
+  "group": "fruits"
+ },
+ {
+  "word": "Coconut",
+  "image": "coconut",
+  "ta": "தேங்காய்",
+  "te": "కొబ్బరికాయ",
+  "hi": "नारियल",
+  "group": "fruits"
+ },
+ {
+  "word": "Orange",
+  "image": "orange",
+  "ta": "ஆரஞ்சு",
+  "te": "నారింజ",
+  "hi": "संतरा",
+  "group": "fruits"
+ },
+ {
+  "word": "Strawberry",
+  "image": "strawberry",
+  "ta": "ஸ்ட்ராபெர்ரி",
+  "te": "స్ట్రాబెర్రీ",
+  "hi": "स्ट्रॉबेरी",
+  "group": "fruits"
+ },
+ {
+  "word": "Pear",
+  "image": "pear",
+  "ta": "பேரிக்காய்",
+  "te": "బేరి పండు",
+  "hi": "नाशपाती",
+  "group": "fruits"
+ },
+ {
+  "word": "Cherry",
+  "image": "cherry",
+  "ta": "செர்ரி",
+  "te": "చెర్రీ",
+  "hi": "चेरी",
+  "group": "fruits"
+ },
+ {
+  "word": "Melon",
+  "image": "melon",
+  "ta": "முலாம்பழம்",
+  "te": "కర్బూజ",
+  "hi": "खरबूज़ा",
+  "group": "fruits"
+ },
+ {
+  "word": "Peach",
+  "image": "peach",
+  "ta": "பீச் பழம்",
+  "te": "పీచ్ పండు",
+  "hi": "आड़ू",
+  "group": "fruits"
+ },
+ {
+  "word": "Tomato",
+  "image": "tomato",
+  "ta": "தக்காளி",
+  "te": "టమాటా",
+  "hi": "टमाटर",
+  "group": "vegetables"
+ },
+ {
+  "word": "Potato",
+  "image": "potato",
+  "ta": "உருளைக்கிழங்கு",
+  "te": "బంగాళాదుంప",
+  "hi": "आलू",
+  "group": "vegetables"
+ },
+ {
+  "word": "Carrot",
+  "image": "carrot",
+  "ta": "கேரட்",
+  "te": "క్యారెట్",
+  "hi": "गाजर",
+  "group": "vegetables"
+ },
+ {
+  "word": "Onion",
+  "image": "onion",
+  "ta": "வெங்காயம்",
+  "te": "ఉల్లిపాయ",
+  "hi": "प्याज़",
+  "group": "vegetables"
+ },
+ {
+  "word": "Garlic",
+  "image": "garlic",
+  "ta": "பூண்டு",
+  "te": "వెల్లుల్లి",
+  "hi": "लहसुन",
+  "group": "vegetables"
+ },
+ {
+  "word": "Ginger",
+  "image": "ginger",
+  "ta": "இஞ்சி",
+  "te": "అల్లం",
+  "hi": "अदरक",
+  "group": "vegetables"
+ },
+ {
+  "word": "Brinjal",
+  "image": "brinjal",
+  "ta": "கத்தரிக்காய்",
+  "te": "వంకాయ",
+  "hi": "बैंगन",
+  "group": "vegetables"
+ },
+ {
+  "word": "Cucumber",
+  "image": "cucumber",
+  "ta": "வெள்ளரிக்காய்",
+  "te": "దోసకాయ",
+  "hi": "खीरा",
+  "group": "vegetables"
+ },
+ {
+  "word": "Chilli",
+  "image": "chilli",
+  "ta": "மிளகாய்",
+  "te": "మిరపకాయ",
+  "hi": "मिर्च",
+  "group": "vegetables"
+ },
+ {
+  "word": "Capsicum",
+  "image": "capsicum",
+  "ta": "குடைமிளகாய்",
+  "te": "క్యాప్సికమ్",
+  "hi": "शिमला मिर्च",
+  "group": "vegetables"
+ },
+ {
+  "word": "Mushroom",
+  "image": "mushroom",
+  "ta": "காளான்",
+  "te": "పుట్టగొడుగు",
+  "hi": "मशरूम",
+  "group": "vegetables"
+ },
+ {
+  "word": "Corn",
+  "image": "corn",
+  "ta": "மக்காச்சோளம்",
+  "te": "మొక్కజొన్న",
+  "hi": "मक्का",
+  "group": "vegetables"
+ },
+ {
+  "word": "Peas",
+  "image": "peas",
+  "ta": "பட்டாணி",
+  "te": "బఠాణీ",
+  "hi": "मटर",
+  "group": "vegetables"
+ },
+ {
+  "word": "Peanuts",
+  "image": "peanuts",
+  "ta": "வேர்க்கடலை",
+  "te": "వేరుశెనగ",
+  "hi": "मूंगफली",
+  "group": "vegetables"
+ },
+ {
+  "word": "Broccoli",
+  "image": "broccoli",
+  "ta": "ப்ரோக்கோலி",
+  "te": "బ్రోకలీ",
+  "hi": "ब्रोकली",
+  "group": "vegetables"
+ },
+ {
+  "word": "Greens",
+  "image": "greens",
+  "ta": "கீரை",
+  "te": "ఆకుకూర",
+  "hi": "हरी पत्तेदार सब्ज़ी",
+  "group": "vegetables"
+ },
+ {
+  "word": "Bread",
+  "image": "bread",
+  "ta": "ரொட்டி",
+  "te": "బ్రెడ్",
+  "hi": "ब्रेड",
+  "group": "food"
+ },
+ {
+  "word": "Egg",
+  "image": "egg",
+  "ta": "முட்டை",
+  "te": "గుడ్డు",
+  "hi": "अंडा",
+  "group": "food"
+ },
+ {
+  "word": "Rice",
+  "image": "rice",
+  "ta": "சாதம்",
+  "te": "అన్నం",
+  "hi": "चावल",
+  "group": "food"
+ },
+ {
+  "word": "Milk",
+  "image": "milk",
+  "ta": "பால்",
+  "te": "పాలు",
+  "hi": "दूध",
+  "group": "food"
+ },
+ {
+  "word": "Honey",
+  "image": "honey",
+  "ta": "தேன்",
+  "te": "తేనె",
+  "hi": "शहद",
+  "group": "food"
+ },
+ {
+  "word": "Butter",
+  "image": "butter",
+  "ta": "வெண்ணெய்",
+  "te": "వెన్న",
+  "hi": "मक्खन",
+  "group": "food"
+ },
+ {
+  "word": "Cheese",
+  "image": "cheese",
+  "ta": "பாலாடைக்கட்டி",
+  "te": "జున్ను",
+  "hi": "चीज़",
+  "group": "food"
+ },
+ {
+  "word": "Salt",
+  "image": "salt",
+  "ta": "உப்பு",
+  "te": "ఉప్పు",
+  "hi": "नमक",
+  "group": "food"
+ },
+ {
+  "word": "Tea",
+  "image": "tea",
+  "ta": "தேநீர்",
+  "te": "టీ",
+  "hi": "चाय",
+  "group": "food"
+ },
+ {
+  "word": "Biscuit",
+  "image": "biscuit",
+  "ta": "பிஸ்கட்",
+  "te": "బిస్కెట్",
+  "hi": "बिस्कुट",
+  "group": "food"
+ },
+ {
+  "word": "Cake",
+  "image": "cake",
+  "ta": "கேக்",
+  "te": "కేక్",
+  "hi": "केक",
+  "group": "food"
+ },
+ {
+  "word": "Ice cream",
+  "image": "ice_cream",
+  "ta": "ஐஸ்கிரீம்",
+  "te": "ఐస్‌క్రీమ్",
+  "hi": "आइसक्रीम",
+  "group": "food"
+ },
+ {
+  "word": "Chocolate",
+  "image": "chocolate",
+  "ta": "சாக்லேட்",
+  "te": "చాక్లెట్",
+  "hi": "चॉकलेट",
+  "group": "food"
+ },
+ {
+  "word": "Popcorn",
+  "image": "popcorn",
+  "ta": "பாப்கார்ன்",
+  "te": "పాప్‌కార్న్",
+  "hi": "पॉपकॉर्न",
+  "group": "food"
+ },
+ {
+  "word": "Curry",
+  "image": "curry",
+  "ta": "குழம்பு சாதம்",
+  "te": "కూర అన్నం",
+  "hi": "करी चावल",
+  "group": "food"
+ },
+ {
+  "word": "Chapati",
+  "image": "chapati",
+  "ta": "சப்பாத்தி",
+  "te": "చపాతీ",
+  "hi": "रोटी",
+  "group": "food"
+ },
+ {
+  "word": "Sandwich",
+  "image": "sandwich",
+  "ta": "சாண்ட்விச்",
+  "te": "శాండ్‌విచ్",
+  "hi": "सैंडविच",
+  "group": "food"
+ },
+ {
+  "word": "Pizza",
+  "image": "pizza",
+  "ta": "பீட்சா",
+  "te": "పిజ్జా",
+  "hi": "पिज़्ज़ा",
+  "group": "food"
+ },
+ {
+  "word": "Cow",
+  "image": "cow",
+  "ta": "பசு",
+  "te": "ఆవు",
+  "hi": "गाय",
+  "group": "animals"
+ },
+ {
+  "word": "Buffalo",
+  "image": "buffalo",
+  "ta": "எருமை",
+  "te": "గేదె",
+  "hi": "भैंस",
+  "group": "animals"
+ },
+ {
+  "word": "Ox",
+  "image": "ox",
+  "ta": "காளை",
+  "te": "ఎద్దు",
+  "hi": "बैल",
+  "group": "animals"
+ },
+ {
+  "word": "Dog",
+  "image": "dog",
+  "ta": "நாய்",
+  "te": "కుక్క",
+  "hi": "कुत्ता",
+  "group": "animals"
+ },
+ {
+  "word": "Cat",
+  "image": "cat",
+  "ta": "பூனை",
+  "te": "పిల్లి",
+  "hi": "बिल्ली",
+  "group": "animals"
  },
  {
   "word": "Elephant",
-  "emoji": "🐘"
+  "image": "elephant",
+  "ta": "யானை",
+  "te": "ఏనుగు",
+  "hi": "हाथी",
+  "group": "animals"
  },
  {
   "word": "Tiger",
-  "emoji": "🐯"
+  "image": "tiger",
+  "ta": "புலி",
+  "te": "పులి",
+  "hi": "बाघ",
+  "group": "animals"
+ },
+ {
+  "word": "Lion",
+  "image": "lion",
+  "ta": "சிங்கம்",
+  "te": "సింహం",
+  "hi": "शेर",
+  "group": "animals"
+ },
+ {
+  "word": "Horse",
+  "image": "horse",
+  "ta": "குதிரை",
+  "te": "గుర్రం",
+  "hi": "घोड़ा",
+  "group": "animals"
+ },
+ {
+  "word": "Goat",
+  "image": "goat",
+  "ta": "ஆடு",
+  "te": "మేక",
+  "hi": "बकरी",
+  "group": "animals"
  },
  {
   "word": "Monkey",
-  "emoji": "🐒"
- },
- {
-  "word": "Wolf",
-  "emoji": "🐺"
- },
- {
-  "word": "Eagle",
-  "emoji": "🦅"
- },
- {
-  "word": "Owl",
-  "emoji": "🦉"
- },
- {
-  "word": "Parrot",
-  "emoji": "🦜"
- },
- {
-  "word": "Butterfly",
-  "emoji": "🦋"
- },
- {
-  "word": "Bee",
-  "emoji": "🐝"
- },
- {
-  "word": "Spider",
-  "emoji": "🕷️"
- },
- {
-  "word": "Snake",
-  "emoji": "🐍"
- },
- {
-  "word": "Turtle",
-  "emoji": "🐢"
- },
- {
-  "word": "Dolphin",
-  "emoji": "🐬"
- },
- {
-  "word": "Whale",
-  "emoji": "🐋"
- },
- {
-  "word": "Shark",
-  "emoji": "🦈"
- },
- {
-  "word": "Octopus",
-  "emoji": "🐙"
- },
- {
-  "word": "Crab",
-  "emoji": "🦀"
- },
- {
-  "word": "Frog",
-  "emoji": "🐸"
+  "image": "monkey",
+  "ta": "குரங்கு",
+  "te": "కోతి",
+  "hi": "बंदर",
+  "group": "animals"
  },
  {
   "word": "Camel",
-  "emoji": "🐪"
+  "image": "camel",
+  "ta": "ஒட்டகம்",
+  "te": "ఒంటె",
+  "hi": "ऊँट",
+  "group": "animals"
  },
  {
-  "word": "Giraffe",
-  "emoji": "🦒"
- },
- {
-  "word": "Zebra",
-  "emoji": "🦓"
- },
- {
-  "word": "Kangaroo",
-  "emoji": "🦘"
- },
- {
-  "word": "Penguin",
-  "emoji": "🐧"
- },
- {
-  "word": "Peacock",
-  "emoji": "🦚"
+  "word": "Rabbit",
+  "image": "rabbit",
+  "ta": "முயல்",
+  "te": "కుందేలు",
+  "hi": "खरगोश",
+  "group": "animals"
  },
  {
   "word": "Deer",
-  "emoji": "🦌"
+  "image": "deer",
+  "ta": "மான்",
+  "te": "జింక",
+  "hi": "हिरन",
+  "group": "animals"
  },
  {
-  "word": "Rose",
-  "emoji": "🌹"
+  "word": "Bear",
+  "image": "bear",
+  "ta": "கரடி",
+  "te": "ఎలుగుబంటి",
+  "hi": "भालू",
+  "group": "animals"
  },
  {
-  "word": "Cloud",
-  "emoji": "☁️"
+  "word": "Fox",
+  "image": "fox",
+  "ta": "நரி",
+  "te": "నక్క",
+  "hi": "लोमड़ी",
+  "group": "animals"
  },
  {
-  "word": "Rainbow",
-  "emoji": "🌈"
+  "word": "Wolf",
+  "image": "wolf",
+  "ta": "ஓநாய்",
+  "te": "తోడేలు",
+  "hi": "भेड़िया",
+  "group": "animals"
  },
  {
-  "word": "Lightning",
-  "emoji": "⚡"
+  "word": "Pig",
+  "image": "pig",
+  "ta": "பன்றி",
+  "te": "పంది",
+  "hi": "सूअर",
+  "group": "animals"
  },
  {
-  "word": "Volcano",
-  "emoji": "🌋"
+  "word": "Mouse",
+  "image": "mouse",
+  "ta": "எலி",
+  "te": "ఎలుక",
+  "hi": "चूहा",
+  "group": "animals"
  },
  {
-  "word": "Island",
-  "emoji": "🏝️"
+  "word": "Squirrel",
+  "image": "squirrel",
+  "ta": "அணில்",
+  "te": "ఉడుత",
+  "hi": "गिलहरी",
+  "group": "animals"
  },
  {
-  "word": "Desert",
-  "emoji": "🏜️"
+  "word": "Donkey",
+  "image": "donkey",
+  "ta": "கழுதை",
+  "te": "గాడిద",
+  "hi": "गधा",
+  "group": "animals"
  },
  {
-  "word": "Glacier",
-  "emoji": "🧊"
+  "word": "Giraffe",
+  "image": "giraffe",
+  "ta": "ஒட்டகச்சிவிங்கி",
+  "te": "జిరాఫీ",
+  "hi": "जिराफ़",
+  "group": "animals"
  },
  {
-  "word": "Passport",
-  "emoji": "🛂"
+  "word": "Zebra",
+  "image": "zebra",
+  "ta": "வரிக்குதிரை",
+  "te": "జీబ్రా",
+  "hi": "ज़ेबरा",
+  "group": "animals"
  },
  {
-  "word": "Luggage",
-  "emoji": "🧳"
+  "word": "Kangaroo",
+  "image": "kangaroo",
+  "ta": "கங்காரு",
+  "te": "కంగారూ",
+  "hi": "कंगारू",
+  "group": "animals"
  },
  {
-  "word": "Map",
-  "emoji": "🗺️"
+  "word": "Bat",
+  "image": "bat",
+  "ta": "வௌவால்",
+  "te": "గబ్బిలం",
+  "hi": "चमगादड़",
+  "group": "animals"
  },
  {
-  "word": "Compass",
-  "emoji": "🧭"
+  "word": "Snake",
+  "image": "snake",
+  "ta": "பாம்பு",
+  "te": "పాము",
+  "hi": "साँप",
+  "group": "animals"
  },
  {
-  "word": "Hospital",
-  "emoji": "🏥"
+  "word": "Lizard",
+  "image": "lizard",
+  "ta": "பல்லி",
+  "te": "బల్లి",
+  "hi": "छिपकली",
+  "group": "animals"
+ },
+ {
+  "word": "Frog",
+  "image": "frog",
+  "ta": "தவளை",
+  "te": "కప్ప",
+  "hi": "मेंढक",
+  "group": "animals"
+ },
+ {
+  "word": "Turtle",
+  "image": "turtle",
+  "ta": "ஆமை",
+  "te": "తాబేలు",
+  "hi": "कछुआ",
+  "group": "animals"
+ },
+ {
+  "word": "Crocodile",
+  "image": "crocodile",
+  "ta": "முதலை",
+  "te": "మొసలి",
+  "hi": "मगरमच्छ",
+  "group": "animals"
+ },
+ {
+  "word": "Fish",
+  "image": "fish",
+  "ta": "மீன்",
+  "te": "చేప",
+  "hi": "मछली",
+  "group": "water"
+ },
+ {
+  "word": "Crab",
+  "image": "crab",
+  "ta": "நண்டு",
+  "te": "పీత",
+  "hi": "केकड़ा",
+  "group": "water"
+ },
+ {
+  "word": "Prawn",
+  "image": "prawn",
+  "ta": "இறால்",
+  "te": "రొయ్య",
+  "hi": "झींगा",
+  "group": "water"
+ },
+ {
+  "word": "Octopus",
+  "image": "octopus",
+  "ta": "ஆக்டோபஸ்",
+  "te": "ఆక్టోపస్",
+  "hi": "ऑक्टोपस",
+  "group": "water"
+ },
+ {
+  "word": "Dolphin",
+  "image": "dolphin",
+  "ta": "டால்பின்",
+  "te": "డాల్ఫిన్",
+  "hi": "डॉल्फ़िन",
+  "group": "water"
+ },
+ {
+  "word": "Whale",
+  "image": "whale",
+  "ta": "திமிங்கலம்",
+  "te": "తిమింగలం",
+  "hi": "व्हेल",
+  "group": "water"
+ },
+ {
+  "word": "Hen",
+  "image": "hen",
+  "ta": "கோழி",
+  "te": "కోడి",
+  "hi": "मुर्गी",
+  "group": "birds"
+ },
+ {
+  "word": "Rooster",
+  "image": "rooster",
+  "ta": "சேவல்",
+  "te": "కోడిపుంజు",
+  "hi": "मुर्गा",
+  "group": "birds"
+ },
+ {
+  "word": "Duck",
+  "image": "duck",
+  "ta": "வாத்து",
+  "te": "బాతు",
+  "hi": "बत्तख",
+  "group": "birds"
+ },
+ {
+  "word": "Peacock",
+  "image": "peacock",
+  "ta": "மயில்",
+  "te": "నెమలి",
+  "hi": "मोर",
+  "group": "birds"
+ },
+ {
+  "word": "Parrot",
+  "image": "parrot",
+  "ta": "கிளி",
+  "te": "చిలుక",
+  "hi": "तोता",
+  "group": "birds"
+ },
+ {
+  "word": "Owl",
+  "image": "owl",
+  "ta": "ஆந்தை",
+  "te": "గుడ్లగూబ",
+  "hi": "उल्लू",
+  "group": "birds"
+ },
+ {
+  "word": "Eagle",
+  "image": "eagle",
+  "ta": "கழுகு",
+  "te": "గరుడ పక్షి",
+  "hi": "गरुड़",
+  "group": "birds"
+ },
+ {
+  "word": "Dove",
+  "image": "dove",
+  "ta": "புறா",
+  "te": "పావురం",
+  "hi": "कबूतर",
+  "group": "birds"
+ },
+ {
+  "word": "Swan",
+  "image": "swan",
+  "ta": "அன்னம்",
+  "te": "హంస",
+  "hi": "हंस",
+  "group": "birds"
+ },
+ {
+  "word": "Butterfly",
+  "image": "butterfly",
+  "ta": "வண்ணத்துப்பூச்சி",
+  "te": "సీతాకోకచిలుక",
+  "hi": "तितली",
+  "group": "birds"
+ },
+ {
+  "word": "Bee",
+  "image": "bee",
+  "ta": "தேனீ",
+  "te": "తేనెటీగ",
+  "hi": "मधुमक्खी",
+  "group": "birds"
+ },
+ {
+  "word": "Ant",
+  "image": "ant",
+  "ta": "எறும்பு",
+  "te": "చీమ",
+  "hi": "चींटी",
+  "group": "birds"
+ },
+ {
+  "word": "Mosquito",
+  "image": "mosquito",
+  "ta": "கொசு",
+  "te": "దోమ",
+  "hi": "मच्छर",
+  "group": "birds"
+ },
+ {
+  "word": "Spider",
+  "image": "spider",
+  "ta": "சிலந்தி",
+  "te": "సాలీడు",
+  "hi": "मकड़ी",
+  "group": "birds"
+ },
+ {
+  "word": "Snail",
+  "image": "snail",
+  "ta": "நத்தை",
+  "te": "నత్త",
+  "hi": "घोंघा",
+  "group": "birds"
+ },
+ {
+  "word": "Chair",
+  "image": "chair",
+  "ta": "நாற்காலி",
+  "te": "కుర్చీ",
+  "hi": "कुर्सी",
+  "group": "home"
+ },
+ {
+  "word": "Bed",
+  "image": "bed",
+  "ta": "கட்டில்",
+  "te": "మంచం",
+  "hi": "पलंग",
+  "group": "home"
+ },
+ {
+  "word": "Door",
+  "image": "door",
+  "ta": "கதவு",
+  "te": "తలుపు",
+  "hi": "दरवाज़ा",
+  "group": "home"
+ },
+ {
+  "word": "Window",
+  "image": "window",
+  "ta": "ஜன்னல்",
+  "te": "కిటికీ",
+  "hi": "खिड़की",
+  "group": "home"
+ },
+ {
+  "word": "Key",
+  "image": "key",
+  "ta": "சாவி",
+  "te": "తాళం చెవి",
+  "hi": "चाबी",
+  "group": "home"
+ },
+ {
+  "word": "Lock",
+  "image": "lock",
+  "ta": "பூட்டு",
+  "te": "తాళం",
+  "hi": "ताला",
+  "group": "home"
  },
  {
   "word": "Umbrella",
-  "emoji": "☂️"
+  "image": "umbrella",
+  "ta": "குடை",
+  "te": "గొడుగు",
+  "hi": "छाता",
+  "group": "home"
+ },
+ {
+  "word": "Clock",
+  "image": "clock",
+  "ta": "கடிகாரம்",
+  "te": "గడియారం",
+  "hi": "घड़ी",
+  "group": "home"
+ },
+ {
+  "word": "Watch",
+  "image": "watch",
+  "ta": "கைக்கடிகாரம்",
+  "te": "చేతి గడియారం",
+  "hi": "कलाई घड़ी",
+  "group": "home"
  },
  {
   "word": "Candle",
-  "emoji": "🕯️"
+  "image": "candle",
+  "ta": "மெழுகுவர்த்தி",
+  "te": "కొవ్వొత్తి",
+  "hi": "मोमबत्ती",
+  "group": "home"
  },
  {
-  "word": "Telescope",
-  "emoji": "🔭"
+  "word": "Oil lamp",
+  "image": "oil_lamp",
+  "ta": "அகல் விளக்கு",
+  "te": "ప్రమిద",
+  "hi": "दीया",
+  "group": "home"
  },
  {
-  "word": "Microscope",
-  "emoji": "🔬"
+  "word": "Bulb",
+  "image": "bulb",
+  "ta": "மின்விளக்கு",
+  "te": "బల్బు",
+  "hi": "बल्ब",
+  "group": "home"
  },
  {
-  "word": "Magnet",
-  "emoji": "🧲"
- },
- {
-  "word": "Battery",
-  "emoji": "🔋"
- },
- {
-  "word": "Keyboard",
-  "emoji": "⌨️"
- },
- {
-  "word": "Envelope",
-  "emoji": "✉️"
- },
- {
-  "word": "Vaccine",
-  "emoji": "💉"
- },
- {
-  "word": "Ladder",
-  "emoji": "🪜"
- },
- {
-  "word": "Muscle",
-  "emoji": "💪"
- },
- {
-  "word": "Fossil",
-  "emoji": "🦴"
- },
- {
-  "word": "Satellite",
-  "emoji": "🛰️"
- },
- {
-  "word": "Atom",
-  "emoji": "⚛️"
- },
- {
-  "word": "Mirror",
-  "emoji": "🪞"
+  "word": "Broom",
+  "image": "broom",
+  "ta": "துடைப்பம்",
+  "te": "చీపురు",
+  "hi": "झाड़ू",
+  "group": "home"
  },
  {
   "word": "Bucket",
-  "emoji": "🪣"
+  "image": "bucket",
+  "ta": "வாளி",
+  "te": "బకెట్",
+  "hi": "बाल्टी",
+  "group": "home"
  },
  {
-  "word": "Towel",
-  "emoji": "🧻"
+  "word": "Soap",
+  "image": "soap",
+  "ta": "சோப்பு",
+  "te": "సబ్బు",
+  "hi": "साबुन",
+  "group": "home"
+ },
+ {
+  "word": "Toothbrush",
+  "image": "toothbrush",
+  "ta": "பல் துலக்கி",
+  "te": "టూత్‌బ్రష్",
+  "hi": "टूथब्रश",
+  "group": "home"
+ },
+ {
+  "word": "Mirror",
+  "image": "mirror",
+  "ta": "கண்ணாடி",
+  "te": "అద్దం",
+  "hi": "दर्पण",
+  "group": "home"
+ },
+ {
+  "word": "Scissors",
+  "image": "scissors",
+  "ta": "கத்தரிக்கோல்",
+  "te": "కత్తెర",
+  "hi": "कैंची",
+  "group": "home"
+ },
+ {
+  "word": "Knife",
+  "image": "knife",
+  "ta": "கத்தி",
+  "te": "కత్తి",
+  "hi": "चाकू",
+  "group": "home"
+ },
+ {
+  "word": "Spoon",
+  "image": "spoon",
+  "ta": "கரண்டி",
+  "te": "చెంచా",
+  "hi": "चम्मच",
+  "group": "home"
+ },
+ {
+  "word": "Teapot",
+  "image": "teapot",
+  "ta": "தேநீர்க் கெண்டி",
+  "te": "టీపాట్",
+  "hi": "केतली",
+  "group": "home"
+ },
+ {
+  "word": "Basket",
+  "image": "basket",
+  "ta": "கூடை",
+  "te": "బుట్ట",
+  "hi": "टोकरी",
+  "group": "home"
+ },
+ {
+  "word": "Ladder",
+  "image": "ladder",
+  "ta": "ஏணி",
+  "te": "నిచ్చెన",
+  "hi": "सीढ़ी",
+  "group": "home"
+ },
+ {
+  "word": "Hammer",
+  "image": "hammer",
+  "ta": "சுத்தியல்",
+  "te": "సుత్తి",
+  "hi": "हथौड़ा",
+  "group": "things"
+ },
+ {
+  "word": "Axe",
+  "image": "axe",
+  "ta": "கோடரி",
+  "te": "గొడ్డలి",
+  "hi": "कुल्हाड़ी",
+  "group": "things"
+ },
+ {
+  "word": "Telephone",
+  "image": "telephone",
+  "ta": "தொலைபேசி",
+  "te": "టెలిఫోన్",
+  "hi": "टेलीफ़ोन",
+  "group": "things"
+ },
+ {
+  "word": "Mobile phone",
+  "image": "mobile_phone",
+  "ta": "கைப்பேசி",
+  "te": "సెల్‌ఫోన్",
+  "hi": "मोबाइल फ़ोन",
+  "group": "things"
+ },
+ {
+  "word": "Television",
+  "image": "television",
+  "ta": "தொலைக்காட்சி",
+  "te": "టెలివిజన్",
+  "hi": "टेलीविज़न",
+  "group": "things"
+ },
+ {
+  "word": "Radio",
+  "image": "radio",
+  "ta": "வானொலி",
+  "te": "రేడియో",
+  "hi": "रेडियो",
+  "group": "things"
+ },
+ {
+  "word": "Camera",
+  "image": "camera",
+  "ta": "கேமரா",
+  "te": "కెమెరా",
+  "hi": "कैमरा",
+  "group": "things"
+ },
+ {
+  "word": "Laptop",
+  "image": "laptop",
+  "ta": "மடிக்கணினி",
+  "te": "ల్యాప్‌టాప్",
+  "hi": "लैपटॉप",
+  "group": "things"
+ },
+ {
+  "word": "Book",
+  "image": "book",
+  "ta": "புத்தகம்",
+  "te": "పుస్తకం",
+  "hi": "किताब",
+  "group": "things"
+ },
+ {
+  "word": "Pencil",
+  "image": "pencil",
+  "ta": "பென்சில்",
+  "te": "పెన్సిల్",
+  "hi": "पेंसिल",
+  "group": "things"
+ },
+ {
+  "word": "Pen",
+  "image": "pen",
+  "ta": "பேனா",
+  "te": "పెన్ను",
+  "hi": "क़लम",
+  "group": "things"
+ },
+ {
+  "word": "Envelope",
+  "image": "envelope",
+  "ta": "தபால் உறை",
+  "te": "కవరు",
+  "hi": "लिफ़ाफ़ा",
+  "group": "things"
+ },
+ {
+  "word": "Newspaper",
+  "image": "newspaper",
+  "ta": "செய்தித்தாள்",
+  "te": "వార్తాపత్రిక",
+  "hi": "अख़बार",
+  "group": "things"
+ },
+ {
+  "word": "Calendar",
+  "image": "calendar",
+  "ta": "நாட்காட்டி",
+  "te": "క్యాలెండర్",
+  "hi": "कैलेंडर",
+  "group": "things"
+ },
+ {
+  "word": "Bell",
+  "image": "bell",
+  "ta": "மணி",
+  "te": "గంట",
+  "hi": "घंटी",
+  "group": "things"
+ },
+ {
+  "word": "Spectacles",
+  "image": "spectacles",
+  "ta": "மூக்குக்கண்ணாடி",
+  "te": "కళ్లద్దాలు",
+  "hi": "चश्मा",
+  "group": "things"
+ },
+ {
+  "word": "School bag",
+  "image": "school_bag",
+  "ta": "புத்தகப் பை",
+  "te": "స్కూల్ బ్యాగ్",
+  "hi": "बस्ता",
+  "group": "things"
+ },
+ {
+  "word": "Purse",
+  "image": "purse",
+  "ta": "பணப்பை",
+  "te": "పర్సు",
+  "hi": "बटुआ",
+  "group": "things"
+ },
+ {
+  "word": "Coin",
+  "image": "coin",
+  "ta": "நாணயம்",
+  "te": "నాణెం",
+  "hi": "सिक्का",
+  "group": "things"
+ },
+ {
+  "word": "Ring",
+  "image": "ring",
+  "ta": "மோதிரம்",
+  "te": "ఉంగరం",
+  "hi": "अंगूठी",
+  "group": "things"
+ },
+ {
+  "word": "Crown",
+  "image": "crown",
+  "ta": "கிரீடம்",
+  "te": "కిరీటం",
+  "hi": "मुकुट",
+  "group": "things"
+ },
+ {
+  "word": "Kite",
+  "image": "kite",
+  "ta": "பட்டம்",
+  "te": "గాలిపటం",
+  "hi": "पतंग",
+  "group": "things"
+ },
+ {
+  "word": "Balloon",
+  "image": "balloon",
+  "ta": "பலூன்",
+  "te": "బెలూన్",
+  "hi": "गुब्बारा",
+  "group": "things"
+ },
+ {
+  "word": "Drum",
+  "image": "drum",
+  "ta": "மேளம்",
+  "te": "డప్పు",
+  "hi": "ढोल",
+  "group": "things"
+ },
+ {
+  "word": "Flute",
+  "image": "flute",
+  "ta": "புல்லாங்குழல்",
+  "te": "వేణువు",
+  "hi": "बाँसुरी",
+  "group": "things"
+ },
+ {
+  "word": "Violin",
+  "image": "violin",
+  "ta": "வயலின்",
+  "te": "వయోలిన్",
+  "hi": "वायलिन",
+  "group": "things"
+ },
+ {
+  "word": "Thread",
+  "image": "thread",
+  "ta": "நூல்",
+  "te": "దారం",
+  "hi": "धागा",
+  "group": "things"
+ },
+ {
+  "word": "Needle",
+  "image": "needle",
+  "ta": "ஊசி",
+  "te": "సూది",
+  "hi": "सुई",
+  "group": "things"
+ },
+ {
+  "word": "Magnet",
+  "image": "magnet",
+  "ta": "காந்தம்",
+  "te": "అయస్కాంతం",
+  "hi": "चुंबक",
+  "group": "things"
+ },
+ {
+  "word": "Thermometer",
+  "image": "thermometer",
+  "ta": "வெப்பமானி",
+  "te": "థర్మామీటర్",
+  "hi": "थर्मामीटर",
+  "group": "things"
+ },
+ {
+  "word": "Tablet",
+  "image": "tablet",
+  "ta": "மாத்திரை",
+  "te": "మాత్ర",
+  "hi": "गोली",
+  "group": "things"
+ },
+ {
+  "word": "Stethoscope",
+  "image": "stethoscope",
+  "ta": "ஸ்டெதஸ்கோப்",
+  "te": "స్టెతస్కోప్",
+  "hi": "स्टेथोस्कोप",
+  "group": "things"
+ },
+ {
+  "word": "Battery",
+  "image": "battery",
+  "ta": "மின்கலம்",
+  "te": "బ్యాటరీ",
+  "hi": "बैटरी",
+  "group": "things"
+ },
+ {
+  "word": "Anchor",
+  "image": "anchor",
+  "ta": "நங்கூரம்",
+  "te": "లంగరు",
+  "hi": "लंगर",
+  "group": "things"
+ },
+ {
+  "word": "Compass",
+  "image": "compass",
+  "ta": "திசைகாட்டி",
+  "te": "దిక్సూచి",
+  "hi": "कम्पास",
+  "group": "things"
+ },
+ {
+  "word": "Wheel",
+  "image": "wheel",
+  "ta": "சக்கரம்",
+  "te": "చక్రం",
+  "hi": "पहिया",
+  "group": "things"
+ },
+ {
+  "word": "Gift",
+  "image": "gift",
+  "ta": "பரிசு",
+  "te": "బహుమతి",
+  "hi": "उपहार",
+  "group": "things"
+ },
+ {
+  "word": "Sari",
+  "image": "sari",
+  "ta": "புடவை",
+  "te": "చీర",
+  "hi": "साड़ी",
+  "group": "clothes"
+ },
+ {
+  "word": "Coat",
+  "image": "coat",
+  "ta": "கோட்",
+  "te": "కోటు",
+  "hi": "कोट",
+  "group": "clothes"
+ },
+ {
+  "word": "Socks",
+  "image": "socks",
+  "ta": "காலுறை",
+  "te": "సాక్సులు",
+  "hi": "मोज़े",
+  "group": "clothes"
+ },
+ {
+  "word": "Gloves",
+  "image": "gloves",
+  "ta": "கையுறை",
+  "te": "చేతి తొడుగులు",
+  "hi": "दस्ताने",
+  "group": "clothes"
+ },
+ {
+  "word": "Cap",
+  "image": "cap",
+  "ta": "தொப்பி",
+  "te": "టోపీ",
+  "hi": "टोपी",
+  "group": "clothes"
+ },
+ {
+  "word": "Shoe",
+  "image": "shoe",
+  "ta": "காலணி",
+  "te": "బూటు",
+  "hi": "जूता",
+  "group": "clothes"
+ },
+ {
+  "word": "Slipper",
+  "image": "slipper",
+  "ta": "செருப்பு",
+  "te": "చెప్పు",
+  "hi": "चप्पल",
+  "group": "clothes"
+ },
+ {
+  "word": "Tie",
+  "image": "tie",
+  "ta": "டை",
+  "te": "టై",
+  "hi": "टाई",
+  "group": "clothes"
+ },
+ {
+  "word": "Scarf",
+  "image": "scarf",
+  "ta": "கழுத்துத் துண்டு",
+  "te": "మఫ్లర్",
+  "hi": "दुपट्टा",
+  "group": "clothes"
+ },
+ {
+  "word": "Bicycle",
+  "image": "bicycle",
+  "ta": "மிதிவண்டி",
+  "te": "సైకిల్",
+  "hi": "साइकिल",
+  "group": "transport"
+ },
+ {
+  "word": "Bus",
+  "image": "bus",
+  "ta": "பேருந்து",
+  "te": "బస్సు",
+  "hi": "बस",
+  "group": "transport"
+ },
+ {
+  "word": "Train",
+  "image": "train",
+  "ta": "ரயில்",
+  "te": "రైలు",
+  "hi": "रेलगाड़ी",
+  "group": "transport"
+ },
+ {
+  "word": "Aeroplane",
+  "image": "aeroplane",
+  "ta": "விமானம்",
+  "te": "విమానం",
+  "hi": "हवाई जहाज़",
+  "group": "transport"
+ },
+ {
+  "word": "Auto rickshaw",
+  "image": "auto_rickshaw",
+  "ta": "ஆட்டோ",
+  "te": "ఆటో",
+  "hi": "ऑटो रिक्शा",
+  "group": "transport"
+ },
+ {
+  "word": "Car",
+  "image": "car",
+  "ta": "கார்",
+  "te": "కారు",
+  "hi": "कार",
+  "group": "transport"
+ },
+ {
+  "word": "Motorbike",
+  "image": "motorbike",
+  "ta": "மோட்டார் சைக்கிள்",
+  "te": "మోటార్ సైకిల్",
+  "hi": "मोटरसाइकिल",
+  "group": "transport"
+ },
+ {
+  "word": "Ship",
+  "image": "ship",
+  "ta": "கப்பல்",
+  "te": "ఓడ",
+  "hi": "जहाज़",
+  "group": "transport"
+ },
+ {
+  "word": "Boat",
+  "image": "boat",
+  "ta": "படகு",
+  "te": "పడవ",
+  "hi": "नाव",
+  "group": "transport"
+ },
+ {
+  "word": "Tractor",
+  "image": "tractor",
+  "ta": "டிராக்டர்",
+  "te": "ట్రాక్టర్",
+  "hi": "ट्रैक्टर",
+  "group": "transport"
+ },
+ {
+  "word": "Ambulance",
+  "image": "ambulance",
+  "ta": "ஆம்புலன்ஸ்",
+  "te": "అంబులెన్స్",
+  "hi": "एम्बुलेंस",
+  "group": "transport"
+ },
+ {
+  "word": "Helicopter",
+  "image": "helicopter",
+  "ta": "ஹெலிகாப்டர்",
+  "te": "హెలికాప్టర్",
+  "hi": "हेलीकॉप्टर",
+  "group": "transport"
+ },
+ {
+  "word": "Rocket",
+  "image": "rocket",
+  "ta": "ராக்கெட்",
+  "te": "రాకెట్",
+  "hi": "रॉकेट",
+  "group": "transport"
+ },
+ {
+  "word": "Fire engine",
+  "image": "fire_engine",
+  "ta": "தீயணைப்பு வண்டி",
+  "te": "అగ్నిమాపక వాహనం",
+  "hi": "दमकल",
+  "group": "transport"
+ },
+ {
+  "word": "Sun",
+  "image": "sun",
+  "ta": "சூரியன்",
+  "te": "సూర్యుడు",
+  "hi": "सूरज",
+  "group": "nature"
+ },
+ {
+  "word": "Cloud",
+  "image": "cloud",
+  "ta": "மேகம்",
+  "te": "మేఘం",
+  "hi": "बादल",
+  "group": "nature"
+ },
+ {
+  "word": "Rainbow",
+  "image": "rainbow",
+  "ta": "வானவில்",
+  "te": "ఇంద్రధనుస్సు",
+  "hi": "इंद्रधनुष",
+  "group": "nature"
+ },
+ {
+  "word": "Fire",
+  "image": "fire",
+  "ta": "நெருப்பு",
+  "te": "నిప్పు",
+  "hi": "आग",
+  "group": "nature"
+ },
+ {
+  "word": "Mountain",
+  "image": "mountain",
+  "ta": "மலை",
+  "te": "కొండ",
+  "hi": "पहाड़",
+  "group": "nature"
+ },
+ {
+  "word": "Volcano",
+  "image": "volcano",
+  "ta": "எரிமலை",
+  "te": "అగ్నిపర్వతం",
+  "hi": "ज्वालामुखी",
+  "group": "nature"
+ },
+ {
+  "word": "Tree",
+  "image": "tree",
+  "ta": "மரம்",
+  "te": "చెట్టు",
+  "hi": "पेड़",
+  "group": "nature"
+ },
+ {
+  "word": "Palm tree",
+  "image": "palm_tree",
+  "ta": "தென்னை மரம்",
+  "te": "కొబ్బరి చెట్టు",
+  "hi": "नारियल का पेड़",
+  "group": "nature"
+ },
+ {
+  "word": "Rose",
+  "image": "rose",
+  "ta": "ரோஜா",
+  "te": "గులాబీ",
+  "hi": "गुलाब",
+  "group": "nature"
+ },
+ {
+  "word": "Lotus",
+  "image": "lotus",
+  "ta": "தாமரை",
+  "te": "తామర",
+  "hi": "कमल",
+  "group": "nature"
+ },
+ {
+  "word": "Sunflower",
+  "image": "sunflower",
+  "ta": "சூரியகாந்தி",
+  "te": "పొద్దుతిరుగుడు పువ్వు",
+  "hi": "सूरजमुखी",
+  "group": "nature"
+ },
+ {
+  "word": "Hibiscus",
+  "image": "hibiscus",
+  "ta": "செம்பருத்தி",
+  "te": "మందార",
+  "hi": "गुड़हल",
+  "group": "nature"
+ },
+ {
+  "word": "Sapling",
+  "image": "sapling",
+  "ta": "நாற்று",
+  "te": "మొలక",
+  "hi": "पौधा",
+  "group": "nature"
+ },
+ {
+  "word": "Cactus",
+  "image": "cactus",
+  "ta": "கள்ளிச்செடி",
+  "te": "బ్రహ్మజెముడు",
+  "hi": "नागफनी",
+  "group": "nature"
+ },
+ {
+  "word": "Leaf",
+  "image": "leaf",
+  "ta": "இலை",
+  "te": "ఆకు",
+  "hi": "पत्ता",
+  "group": "nature"
+ },
+ {
+  "word": "Feather",
+  "image": "feather",
+  "ta": "இறகு",
+  "te": "ఈక",
+  "hi": "पंख",
+  "group": "nature"
+ },
+ {
+  "word": "Rock",
+  "image": "rock",
+  "ta": "பாறை",
+  "te": "బండ",
+  "hi": "चट्टान",
+  "group": "nature"
+ },
+ {
+  "word": "Wood",
+  "image": "wood",
+  "ta": "மரக்கட்டை",
+  "te": "కట్టె",
+  "hi": "लकड़ी",
+  "group": "nature"
+ },
+ {
+  "word": "House",
+  "image": "house",
+  "ta": "வீடு",
+  "te": "ఇల్లు",
+  "hi": "घर",
+  "group": "places"
+ },
+ {
+  "word": "Hut",
+  "image": "hut",
+  "ta": "குடிசை",
+  "te": "గుడిసె",
+  "hi": "झोपड़ी",
+  "group": "places"
+ },
+ {
+  "word": "Temple",
+  "image": "temple",
+  "ta": "கோயில்",
+  "te": "గుడి",
+  "hi": "मंदिर",
+  "group": "places"
+ },
+ {
+  "word": "Mosque",
+  "image": "mosque",
+  "ta": "மசூதி",
+  "te": "మసీదు",
+  "hi": "मस्जिद",
+  "group": "places"
+ },
+ {
+  "word": "Church",
+  "image": "church",
+  "ta": "தேவாலயம்",
+  "te": "చర్చి",
+  "hi": "गिरजाघर",
+  "group": "places"
+ },
+ {
+  "word": "School",
+  "image": "school",
+  "ta": "பள்ளி",
+  "te": "పాఠశాల",
+  "hi": "विद्यालय",
+  "group": "places"
+ },
+ {
+  "word": "Hospital",
+  "image": "hospital",
+  "ta": "மருத்துவமனை",
+  "te": "ఆసుపత్రి",
+  "hi": "अस्पताल",
+  "group": "places"
+ },
+ {
+  "word": "Bank",
+  "image": "bank",
+  "ta": "வங்கி",
+  "te": "బ్యాంకు",
+  "hi": "बैंक",
+  "group": "places"
+ },
+ {
+  "word": "Post box",
+  "image": "post_box",
+  "ta": "தபால் பெட்டி",
+  "te": "తపాలా పెట్టె",
+  "hi": "डाक पेटी",
+  "group": "places"
+ },
+ {
+  "word": "Tent",
+  "image": "tent",
+  "ta": "கூடாரம்",
+  "te": "గుడారం",
+  "hi": "तंबू",
+  "group": "places"
+ },
+ {
+  "word": "Factory",
+  "image": "factory",
+  "ta": "தொழிற்சாலை",
+  "te": "కర్మాగారం",
+  "hi": "कारखाना",
+  "group": "places"
+ },
+ {
+  "word": "Eye",
+  "image": "eye",
+  "ta": "கண்",
+  "te": "కన్ను",
+  "hi": "आँख",
+  "group": "body"
+ },
+ {
+  "word": "Tooth",
+  "image": "tooth",
+  "ta": "பல்",
+  "te": "పన్ను",
+  "hi": "दाँत",
+  "group": "body"
+ },
+ {
+  "word": "Tongue",
+  "image": "tongue",
+  "ta": "நாக்கு",
+  "te": "నాలుక",
+  "hi": "जीभ",
+  "group": "body"
+ },
+ {
+  "word": "Mouth",
+  "image": "mouth",
+  "ta": "வாய்",
+  "te": "నోరు",
+  "hi": "मुँह",
+  "group": "body"
+ },
+ {
+  "word": "Brain",
+  "image": "brain",
+  "ta": "மூளை",
+  "te": "మెదడు",
+  "hi": "दिमाग़",
+  "group": "body"
+ },
+ {
+  "word": "Lungs",
+  "image": "lungs",
+  "ta": "நுரையீரல்",
+  "te": "ఊపిరితిత్తులు",
+  "hi": "फेफड़े",
+  "group": "body"
+ },
+ {
+  "word": "Bone",
+  "image": "bone",
+  "ta": "எலும்பு",
+  "te": "ఎముక",
+  "hi": "हड्डी",
+  "group": "body"
+ },
+ {
+  "word": "Cricket",
+  "image": "cricket",
+  "ta": "கிரிக்கெட்",
+  "te": "క్రికెట్",
+  "hi": "क्रिकेट",
+  "group": "games"
+ },
+ {
+  "word": "Football",
+  "image": "football",
+  "ta": "கால்பந்து",
+  "te": "ఫుట్‌బాల్",
+  "hi": "फ़ुटबॉल",
+  "group": "games"
+ },
+ {
+  "word": "Badminton",
+  "image": "badminton",
+  "ta": "இறகுப்பந்து",
+  "te": "బ్యాడ్మింటన్",
+  "hi": "बैडमिंटन",
+  "group": "games"
+ },
+ {
+  "word": "Chess",
+  "image": "chess",
+  "ta": "சதுரங்கம்",
+  "te": "చదరంగం",
+  "hi": "शतरंज",
+  "group": "games"
+ },
+ {
+  "word": "Trophy",
+  "image": "trophy",
+  "ta": "வெற்றிக் கோப்பை",
+  "te": "ట్రోఫీ",
+  "hi": "ट्रॉफ़ी",
+  "group": "games"
  }
 ]

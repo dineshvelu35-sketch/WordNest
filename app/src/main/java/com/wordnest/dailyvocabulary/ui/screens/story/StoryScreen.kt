@@ -53,9 +53,9 @@ class StoryViewModel(
     init {
         viewModelScope.launch {
             val story = DailyPick.pick(contentRepository.stories(), LocalDate.now().toEpochDay())
-            val all = vocabularyRepository.allWords()
+            val found = vocabularyRepository.findByWords(story?.words.orEmpty()).sortedBy { it.id }
             val ids = story?.words.orEmpty().mapNotNull { hw ->
-                all.firstOrNull { it.word.equals(hw, ignoreCase = true) }?.let { hw to it.id }
+                found.firstOrNull { it.word.equals(hw, ignoreCase = true) }?.let { hw to it.id }
             }.toMap()
             _uiState.value = StoryUiState(story, ids, isLoading = false)
         }
