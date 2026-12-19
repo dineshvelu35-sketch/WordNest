@@ -119,7 +119,16 @@ time.sleep(3)
 expect("Home shows today's words", ["Today's words"], "02_home")
 
 
-def pixel_brightness(x=540, y=1500):
+def pixel_brightness(x=None, y=None):
+    """Median brightness of the window background: points in the left margin, which no card
+    covers, so the reading does not depend on what Home shows that day."""
+    if x is None:
+        vals = sorted(one_pixel(8, yy) for yy in (500, 800, 1100, 1400, 1700, 2000))
+        return vals[len(vals) // 2]
+    return one_pixel(x, y)
+
+
+def one_pixel(x, y):
     """Average RGB of one screen pixel, read from a raw screencap (no image library needed)."""
     raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True).stdout
     if len(raw) < 16:
