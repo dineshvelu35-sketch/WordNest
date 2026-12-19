@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.ShortText
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -320,8 +322,8 @@ fun OptionRow(text: String, state: OptionState, enabled: Boolean, onClick: () ->
         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(text, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurface, modifier = Modifier.weight(1f))
             when (state) {
-                OptionState.RIGHT -> Icon(androidx.compose.material.icons.Icons.Filled.Check, contentDescription = null, tint = good)
-                OptionState.WRONG -> Icon(androidx.compose.material.icons.Icons.Filled.Close, contentDescription = null, tint = scheme.error)
+                OptionState.RIGHT -> Icon(Icons.Filled.Check, contentDescription = null, tint = good)
+                OptionState.WRONG -> Icon(Icons.Filled.Close, contentDescription = null, tint = scheme.error)
                 OptionState.IDLE -> Unit
             }
         }

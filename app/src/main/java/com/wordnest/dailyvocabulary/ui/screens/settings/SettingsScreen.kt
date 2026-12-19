@@ -1,5 +1,7 @@
 package com.wordnest.dailyvocabulary.ui.screens.settings
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column

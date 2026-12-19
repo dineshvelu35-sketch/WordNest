@@ -24,6 +24,11 @@ class VocabularyRepository(
     private val wordDao: WordDao,
     @Suppress("unused") private val wordOfDayDao: WordOfDayDao
 ) {
+    private val _curatedReady = MutableStateFlow(false)
+
+    /** True once the curated words are in the database; daily content waits for this. */
+    val curatedReady: StateFlow<Boolean> = _curatedReady.asStateFlow()
+
     private val _wordNetReady = MutableStateFlow(false)
 
     /** True once the big WordNet pool is in the database (first launch takes a few seconds). */
@@ -42,6 +47,7 @@ class VocabularyRepository(
             wordDao.upsertAll(SeedDataLoader.parseWords(json))
             prefs.edit().putString(SEED_SIGNATURE_KEY, signature).apply()
         }
+        _curatedReady.value = true
     }
 
     /** Loads the WordNet pool once per data version. Safe to call on every launch. */

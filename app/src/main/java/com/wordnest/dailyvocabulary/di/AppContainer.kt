@@ -61,7 +61,8 @@ class AppContainer(context: Context) {
     val dailyContentRepository = com.wordnest.dailyvocabulary.data.repository.DailyContentRepository(
         database = database,
         preferences = preferencesRepository,
-        progressRepository = progressRepository
+        progressRepository = progressRepository,
+        vocabularyRepository = vocabularyRepository
     )
 
     val quizRepository = QuizRepository(

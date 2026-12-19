@@ -1,6 +1,5 @@
 package com.wordnest.dailyvocabulary.ui.screens.games
 
-import com.wordnest.dailyvocabulary.data.local.entity.GameId
 import com.wordnest.dailyvocabulary.ui.components.OptionRow
 import com.wordnest.dailyvocabulary.ui.components.OptionState
 import com.wordnest.dailyvocabulary.ui.theme.WordFont

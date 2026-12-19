@@ -46,7 +46,8 @@ data class TodayContent(
 class DailyContentRepository(
     private val database: WordNestDatabase,
     private val preferences: UserPreferencesRepository,
-    private val progressRepository: ProgressRepository
+    private val progressRepository: ProgressRepository,
+    private val vocabularyRepository: VocabularyRepository
 ) {
     private val wordDao = database.wordDao()
     private val servedDao = database.servedDao()
@@ -54,6 +55,8 @@ class DailyContentRepository(
     private val mutex = Mutex()
 
     suspend fun today(date: LocalDate = LocalDate.now()): TodayContent = mutex.withLock {
+        // Never plan a day against a half-seeded database (it would look like every level is used up).
+        vocabularyRepository.curatedReady.first { it }
         val settings = preferences.settings.first()
         val iso = date.toString()
         val wanted = settings.dailyGoal.wordsPerDay
@@ -90,13 +93,17 @@ class DailyContentRepository(
     private suspend fun pickNewWords(start: EnglishLevel, count: Int): Pair<List<WordEntity>, EnglishLevel> {
         val out = ArrayList<WordEntity>(count)
         var level = start
+        // Moving up a level is only decided once the full word pool is loaded; on the very first
+        // launch (WordNet still loading) a short day simply shows fewer words.
+        val canLevelUp = vocabularyRepository.wordNetReady.value
         while (out.size < count) {
             out += wordDao.pickNewWords(listOf(VocabularyRepository.slugFor(level)), count - out.size)
                 .filter { w -> out.none { it.id == w.id } }
-            if (out.size >= count) break
+            if (out.size >= count || !canLevelUp) break
             val next = EnglishLevel.entries.getOrNull(level.ordinal + 1) ?: break
             level = next
         }
+        if (out.size < count && !canLevelUp) return out to start
         if (out.size < count) {
             // Only after every learnable word has been shown (decades at normal goals): allow repeats.
             out += wordDao.sampleWords(listOf(VocabularyRepository.slugFor(level)), count - out.size)
