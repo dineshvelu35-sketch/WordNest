@@ -2,9 +2,6 @@ package com.wordnest.dailyvocabulary.data.seed
 
 import android.content.Context
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.util.zip.GZIPInputStream
 
 /**
  * Streams the bundled WordNet pool (assets/seed/wordnet_words.tsv.gz, built by
@@ -30,8 +27,8 @@ object WordNetLoader {
         asset: String = ASSET,
         onBatch: suspend (List<WordEntity>) -> Unit
     ) {
-        context.assets.open(asset).use { raw ->
-            BufferedReader(InputStreamReader(GZIPInputStream(raw), Charsets.UTF_8)).use { reader ->
+        run {
+            SeedAssets.reader(context, asset).use { reader ->
                 val header = reader.readLine()?.split('\t') ?: return
                 val col = header.withIndex().associate { it.value to it.index }
                 val batch = ArrayList<WordEntity>(batchSize)

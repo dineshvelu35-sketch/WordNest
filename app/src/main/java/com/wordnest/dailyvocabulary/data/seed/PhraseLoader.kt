@@ -3,9 +3,6 @@ package com.wordnest.dailyvocabulary.data.seed
 import android.content.Context
 import com.wordnest.dailyvocabulary.data.local.entity.Category
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.util.zip.GZIPInputStream
 
 /**
  * Loads the idiom and phrasal-verb pool (assets/seed/phrases.tsv.gz, built by
@@ -20,8 +17,8 @@ object PhraseLoader {
     const val DATA_VERSION = 1
 
     fun readAll(context: Context): List<WordEntity> =
-        context.assets.open(ASSET).use { raw ->
-            BufferedReader(InputStreamReader(GZIPInputStream(raw), Charsets.UTF_8)).use { reader ->
+        run {
+            SeedAssets.reader(context, ASSET).use { reader ->
                 val header = reader.readLine()?.split('\t') ?: return emptyList()
                 val col = header.withIndex().associate { it.value to it.index }
                 reader.lineSequence().filter { it.isNotBlank() }.mapNotNull { parse(it.split('\t'), col) }.toList()
