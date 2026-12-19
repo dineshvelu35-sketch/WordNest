@@ -29,8 +29,9 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
 
             com.wordnest.dailyvocabulary.ui.screens.home.HomeViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.home.HomeViewModel(
-                    container.vocabularyRepository, container.progressRepository,
-                    container.gamificationRepository, container.preferencesRepository
+                    container.dailyContentRepository, container.progressRepository,
+                    container.gamificationRepository, container.preferencesRepository,
+                    container.quizRepository, container.bookmarkDao, container.pronunciationPlayer
                 )
 
             com.wordnest.dailyvocabulary.ui.screens.explore.ExploreViewModel::class.java ->
@@ -65,12 +66,6 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                     container.bookmarkDao, container.customWordDao, container.mistakeDao
                 )
 
-            com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel::class.java ->
-                com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel(
-                    container.vocabularyRepository, container.progressRepository,
-                    container.gamificationRepository, container.preferencesRepository
-                )
-
             com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel(
                     container.contentRepository, container.vocabularyRepository, container.preferencesRepository
@@ -83,7 +78,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
 
             com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel(
-                    container.contentRepository, container.vocabularyRepository
+                    container.contentRepository, container.preferencesRepository, container.pronunciationPlayer
                 )
 
             com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel::class.java ->
@@ -109,7 +104,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                     ?: throw IllegalArgumentException("Missing required nav argument \"gameId\"")
                 com.wordnest.dailyvocabulary.ui.screens.games.RoundGameViewModel(
                     gameId, container.vocabularyRepository, container.gameHighScoreDao,
-                    container.gamificationRepository, container.pronunciationPlayer
+                    container.gamificationRepository, container.pronunciationPlayer, container.preferencesRepository
                 )
             }
 
@@ -118,6 +113,7 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
 
             com.wordnest.dailyvocabulary.ui.screens.quiz.QuizViewModel::class.java ->
                 com.wordnest.dailyvocabulary.ui.screens.quiz.QuizViewModel(
+                    category = extras.createSavedStateHandle().get<String>("category"),
                     quizRepository = container.quizRepository,
                     progressRepository = container.progressRepository,
                     gamificationRepository = container.gamificationRepository,
@@ -128,11 +124,15 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
                 val collectionId = extras.createSavedStateHandle().get<Long>("collectionId")?.takeIf { it >= 0 }
                 com.wordnest.dailyvocabulary.ui.screens.flashcards.FlashcardsViewModel(
                     collectionId = collectionId,
+                    savedState = extras.createSavedStateHandle(),
                     vocabularyRepository = container.vocabularyRepository,
+                    dailyContentRepository = container.dailyContentRepository,
                     progressRepository = container.progressRepository,
                     gamificationRepository = container.gamificationRepository,
                     preferencesRepository = container.preferencesRepository,
-                    flashcardCollectionDao = container.flashcardCollectionDao
+                    flashcardCollectionDao = container.flashcardCollectionDao,
+                    bookmarkDao = container.bookmarkDao,
+                    pronunciationPlayer = container.pronunciationPlayer
                 )
             }
 

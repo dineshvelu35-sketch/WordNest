@@ -18,6 +18,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 enum class AnswerFeedback { NONE, CORRECT, INCORRECT, REVEALED }
@@ -51,7 +52,8 @@ class RoundGameViewModel(
     private val vocabularyRepository: VocabularyRepository,
     private val gameHighScoreDao: GameHighScoreDao,
     private val gamificationRepository: GamificationRepository,
-    private val pronunciationPlayer: PronunciationPlayer
+    private val pronunciationPlayer: PronunciationPlayer,
+    private val preferencesRepository: com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RoundGameUiState(gameId))
@@ -61,17 +63,41 @@ class RoundGameViewModel(
     private var advanceJob: Job? = null
 
     init {
+        load()
+    }
+
+    /** Builds a fresh set of rounds (also used by "Play again"). */
+    fun load() {
+        timerJob?.cancel()
+        advanceJob?.cancel()
+        _uiState.value = RoundGameUiState(gameId)
         viewModelScope.launch {
             val best = gameHighScoreDao.get(gameId)?.bestScore
-            val words = vocabularyRepository.allWords().map { it.toGameWord() }
+            val level = preferencesRepository.settings.first().englishLevel
             val random = Random.Default
             val rounds = when (gameId) {
-                GameId.GUESS_THE_WORD -> GameRoundFactory.build(words.filter { it.isSimpleWord }, ROUNDS, random) { w, _ -> GameRoundFactory.guessTheWord(w) }
-                GameId.MISSING_LETTERS -> GameRoundFactory.build(words.filter { it.isSimpleWord }, ROUNDS, random) { w, _ -> GameRoundFactory.missingLetters(w, random) }
-                GameId.SPELLING_BEE -> GameRoundFactory.build(words.filter { it.isSimpleWord }, ROUNDS, random) { w, _ -> GameRoundFactory.spellingBee(w) }
-                GameId.SYNONYM_CHALLENGE -> GameRoundFactory.build(words, ROUNDS, random) { w, pool -> GameRoundFactory.synonymRound(w, pool, random) }
-                GameId.ANTONYM_BATTLE -> GameRoundFactory.build(words, ROUNDS, random) { w, pool -> GameRoundFactory.antonymRound(w, pool, random) }
-                GameId.RAPID_FIRE -> GameRoundFactory.build(words, RAPID_FIRE_MAX_ROUNDS, random) { w, pool -> GameRoundFactory.rapidFire(w, pool, random) }
+                GameId.GUESS_THE_WORD -> simple(level).let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, _ -> GameRoundFactory.guessTheWord(x) } }
+                GameId.MISSING_LETTERS -> simple(level).let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, _ -> GameRoundFactory.missingLetters(x, random) } }
+                GameId.SPELLING_BEE -> simple(level).let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, _ -> GameRoundFactory.spellingBee(x) } }
+                GameId.SYNONYM_CHALLENGE -> vocabularyRepository.gameWordsWithSynonyms(level).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.synonymRound(x, pool, random) } }
+                GameId.ANTONYM_BATTLE -> vocabularyRepository.gameWordsWithAntonyms(level).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.antonymRound(x, pool, random) } }
+                GameId.RAPID_FIRE -> vocabularyRepository.gameWords(level).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, RAPID_FIRE_MAX_ROUNDS, random) { x, pool -> GameRoundFactory.rapidFire(x, pool, random) } }
+                GameId.FILL_BLANK -> vocabularyRepository.gameWordsWithExample(level).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.fillBlank(x, pool, random) } }
+                GameId.TRUE_FALSE -> vocabularyRepository.gameWords(level, 120).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.trueFalse(x, pool, random) } }
+                GameId.IDIOM_MEANING -> vocabularyRepository.sampleIdioms(120).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.idiomMeaning(x, pool, random) } }
+                GameId.PHRASAL_PARTICLE -> vocabularyRepository.samplePhrasal(160).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, _ -> GameRoundFactory.phrasalParticle(x, random) } }
+                GameId.ODD_ONE_OUT -> vocabularyRepository.gameWordsWithSynonyms(level, 260).map { it.toGameWord() }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.oddOneOut(x, pool, random) } }
+                GameId.DEFINITION_DUEL -> vocabularyRepository.gameWords(level, 160).map { it.toGameWord() }
+                    .filter { !it.word.contains(' ') }
+                    .let { w -> GameRoundFactory.build(w, ROUNDS, random) { x, pool -> GameRoundFactory.definitionDuel(x, pool, random) } }
                 else -> emptyList()
             }
             val minimum = if (gameId == GameId.RAPID_FIRE) 4 else 3
@@ -85,6 +111,9 @@ class RoundGameViewModel(
             if (rounds.size >= minimum && gameId == GameId.RAPID_FIRE) startTimer()
         }
     }
+
+    private suspend fun simple(level: com.wordnest.dailyvocabulary.data.prefs.EnglishLevel) =
+        vocabularyRepository.gameWords(level, 200).map { it.toGameWord() }.filter { it.isSimpleWord }
 
     private fun startTimer() {
         timerJob?.cancel()
@@ -187,5 +216,6 @@ internal fun WordEntity.toGameWord(): GameWord = GameWord(
     word = word,
     meaning = meaningEnglish,
     synonyms = synonymList,
-    antonyms = antonymList
+    antonyms = antonymList,
+    example = exampleSimple
 )

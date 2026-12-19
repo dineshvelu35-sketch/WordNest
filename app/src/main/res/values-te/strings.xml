@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Telugu (తెలుగు) UI strings.
-  NOTE: AI-assisted draft translations — please have a native Telugu
+  NOTE: AI-assisted draft translations - please have a native Telugu
   speaker/localizer review before shipping. Untranslated keys fall back to
   English automatically, so nothing ever renders blank or broken.
 -->
 <resources>
-    <string name="app_tagline">ప్రతిరోజూ నేర్చుకోండి. నమ్మకంగా మాట్లాడండి.</string>
+    <string name="app_tagline">రోజూ ఒక కొత్త ఇంగ్లీష్ పదం, మీ భాషలో అర్థంతో</string>
 
     <string name="onboarding_title_1">ప్రతిరోజూ కొత్త పదాలు నేర్చుకోండి</string>
     <string name="onboarding_body_1">ప్రతి ఉదయం జాగ్రత్తగా ఎంపిక చేసిన ఒక పదం మీ హోమ్ స్క్రీన్‌పై వస్తుంది.</string>
@@ -17,7 +17,7 @@
     <string name="onboarding_title_4">రోజువారీ అభ్యాసంతో ఆత్మవిశ్వాసం పెంచుకోండి</string>
     <string name="onboarding_body_4">ఫ్లాష్‌కార్డులు, గేమ్‌లు మరియు పునశ్చరణ కొత్త పదాలను మీ సొంతం చేస్తాయి.</string>
     <string name="onboarding_title_5">ఇంటర్నెట్ లేకుండా ఎక్కడైనా నేర్చుకోండి</string>
-    <string name="onboarding_body_5">WordNest మొదటి ప్రారంభం నుండే పూర్తిగా ఆఫ్‌లైన్‌లో పనిచేస్తుంది.</string>
+    <string name="onboarding_body_5">పదాలు, ఆటలు, క్విజ్‌లు ఇంటర్నెట్ లేకుండా పనిచేస్తాయి. పెద్ద పద జాబితాకు మీ భాషలో అర్థాలు రావడానికి ఒక చిన్న డౌన్‌లోడ్ చాలు.</string>
     <string name="onboarding_skip">దాటవేయి</string>
     <string name="onboarding_next">తరువాత</string>
     <string name="onboarding_get_started">ప్రారంభించండి</string>
@@ -140,7 +140,7 @@
     <string name="widget_goal_label">రోజువారీ లక్ష్యం</string>
     <string name="widget_streak_label">వరుస</string>
 
-    <string name="notif_morning_title">📚 ఈరోజు పదం – %1$s</string>
+    <string name="notif_morning_title">ఈరోజు పదం: %1$s</string>
     <string name="notif_morning_body">కేవలం 2 నిమిషాల్లో కొత్త పదం నేర్చుకుని మీ ఆంగ్లాన్ని మెరుగుపరచుకోండి!</string>
     <string name="notif_evening_title">పునశ్చరణ సమయం</string>
     <string name="notif_evening_body">ఈరోజు %1$d పదాలు పునశ్చరణ కోసం ఎదురుచూస్తున్నాయి.</string>
@@ -175,9 +175,9 @@
     <string name="category_confusing_english_words">గందరగోళపరిచే పదాలు</string>
     <string name="category_frequently_misspelled_words">తరచుగా తప్పుగా రాసే పదాలు</string>
     <string name="category_advanced_english_vocabulary">అధునాతన పదజాలం</string>
-    <string name="practice_flashcards_subtitle">రివ్యూ చేయాల్సిన పదాలను స్వైప్ చేయండి</string>
+    <string name="practice_flashcards_subtitle">ఒక్కసారికి 10 కొత్త పదాలు, మళ్లీ రావు</string>
     <string name="practice_quiz_subtitle">మీరు నేర్చుకున్న వాటి నుండి 10 ప్రశ్నలు</string>
-    <string name="practice_games_subtitle">పదాలు గుర్తుండేలా తొమ్మిది మార్గాలు</string>
+    <string name="practice_games_subtitle">స్పెల్లింగ్ నుండి జాతీయాల వరకు 16 పద ఆటలు</string>
     <string name="practice_revision_subtitle">ఈ రోజు రివిజన్ ఇంజిన్ ఎంచుకున్న పదాలు</string>
     <string name="flashcards_title">ఫ్లాష్‌కార్డ్‌లు</string>
     <string name="flashcards_progress">కార్డ్ %1$d / %2$d</string>
@@ -259,7 +259,7 @@
     <string name="settings_restore_failure">ఆ ఫైల్‌ను WordNest బ్యాకప్‌గా చదవలేకపోయాము.</string>
     <string name="settings_reset_progress_confirm_title">మొత్తం పురోగతిని రీసెట్ చేయాలా?</string>
     <string name="settings_reset_progress_confirm_body">ఇది మీ వరుస, XP, నైపుణ్య స్థాయిలు మరియు క్విజ్ చరిత్రను తొలగిస్తుంది. పదజాల డేటాబేస్ అలాగే ఉంటుంది. దీన్ని వెనక్కి తీసుకోలేరు.</string>
-    <string name="settings_privacy_policy_body">WordNest పూర్తిగా మీ పరికరంలోనే పనిచేస్తుంది. ఖాతా/లాగిన్, అనలిటిక్స్ లేదా ట్రాకింగ్ SDKలు, ప్రకటనలు లేవు; నెట్‌వర్క్ అభ్యర్థనలు కూడా లేవు. మీ పదాలు, పురోగతి, నోట్‌బుక్ ఎంట్రీలు, సెట్టింగ్‌లు ఈ యాప్ స్థానిక డేటాబేస్‌లో మాత్రమే నిల్వ అవుతాయి; మీరే ఎగుమతి చేస్తే లేదా షేర్ చేస్తే తప్ప (నా పదాలు → CSVగా ఎగుమతి, లేదా సెట్టింగ్‌లు → ఇప్పుడు బ్యాకప్ చేయండి) అవి మీ ఫోన్‌ను వదిలి వెళ్లవు.</string>
+    <string name="settings_privacy_policy_body">మీ పదాలు, పురోగతి, నోట్‌బుక్, సెట్టింగ్స్ అన్నీ ఈ ఫోన్‌లోనే ఉంటాయి. ఖాతా లేదు, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. తమిళం, తెలుగు లేదా హిందీ అనువాద ప్యాక్‌ను ఒక్కసారి డౌన్‌లోడ్ చేయడానికే ఇంటర్నెట్ వాడుతుంది. తర్వాత అనువాదం మీ ఫోన్‌లోనే జరుగుతుంది. మీరే పంచుకుంటే లేదా ఎగుమతి చేస్తేనే ఏదైనా బయటకు వెళ్తుంది.</string>
     <string name="settings_about_body">WordNest – Daily Vocabulary ప్రతిరోజూ కొంచెం కొంచెంగా ఇంగ్లీష్ పదజాలాన్ని, పూర్తిగా ఆఫ్‌లైన్‌లో పెంచుకోవడానికి సహాయపడుతుంది. ప్రస్తుత పదాల సంఖ్య, మద్దతు ఉన్న భాషలు, బిల్డ్ వివరాల కోసం README చూడండి.</string>
     <string name="settings_open_source_licenses">ఓపెన్ సోర్స్ లైసెన్సులు</string>
     <string name="settings_version">వెర్షన్ %1$s</string>
@@ -289,7 +289,7 @@
     <string name="visual_browse">బ్రౌజ్</string>
     <string name="visual_quiz">చిత్ర క్విజ్</string>
     <string name="visual_play_again">మళ్లీ ఆడండి</string>
-    <string name="share_card_tagline">ప్రతిరోజూ నేర్చుకోండి. నమ్మకంగా మాట్లాడండి.</string>
+    <string name="share_card_tagline">రోజూ ఒక కొత్త ఇంగ్లీష్ పదం, మీ భాషలో అర్థంతో</string>
     <string name="widget_goal_done">లక్ష్యం చేరుకున్నారు. అద్భుతం!</string>
     <string name="widget_goal_keep_going">కొనసాగించండి</string>
     <string name="widget_goal_description">ఈ రోజు నేర్చుకున్న పదాలను మీ రోజువారీ లక్ష్యంతో చూపిస్తుంది.</string>
@@ -299,4 +299,77 @@
         <item quantity="one">%d రోజు</item>
         <item quantity="other">%d రోజులు</item>
     </plurals>
+
+    <!-- v2: daily engine, sharing, translation, new games -->
+    <string name="home_today_words_title">ఈ రోజు పదాలు</string>
+    <string name="home_today_words_sub">మీ స్థాయికి తగిన %1$d కొత్త పదాలు</string>
+    <string name="home_settings">సెట్టింగ్స్</string>
+    <string name="home_level_up">బాగుంది! %1$s పదాలు పూర్తయ్యాయి. ఈ రోజు నుండి %2$s పదాలు.</string>
+    <string name="home_quiz_ready">మీ పదాలపై 10 కొత్త ప్రశ్నలు</string>
+    <string name="home_more_title">నేర్చుకోవడానికి మరిన్ని మార్గాలు</string>
+    <string name="home_loading_words">ఈ రోజు పదాలు సిద్ధమవుతున్నాయి</string>
+    <string name="home_swipe_hint">తర్వాతి పదానికి జరపండి</string>
+    <string name="word_listen">వినండి</string>
+    <string name="word_save">సేవ్</string>
+    <string name="word_saved">సేవ్ అయింది</string>
+    <string name="word_learned_done">నేర్చుకున్నాను</string>
+    <string name="share_card">చిత్రంగా పంచుకోండి</string>
+    <string name="share_text">అక్షరాలుగా పంచుకోండి</string>
+    <string name="share_card_failed">చిత్రం తయారవలేదు. అక్షరాలుగా పంచుకోండి.</string>
+    <string name="share_get_app_line">రోజూ ఒక కొత్త ఇంగ్లీష్ పదం నేర్చుకోండి, WordNest తో: %1$s</string>
+    <string name="share_card_footer">WordNest పొందండి: %1$s</string>
+    <string name="share_label_word">తెలుసుకోవలసిన పదం</string>
+    <string name="share_quiz_label">ఈ రోజు WordNest క్విజ్</string>
+    <string name="share_quiz_caption">సరైన జవాబులు</string>
+    <string name="share_quiz_text">ఈ రోజు WordNest ఇంగ్లీష్ క్విజ్‌లో %2$d లో %1$d సరి. మీరు దాటగలరా?</string>
+    <string name="share_meaning">అర్థం: %1$s</string>
+    <string name="share_example">ఉదాహరణ: %1$s</string>
+    <string name="translation_auto">ఆటో అనువాదం</string>
+    <string name="translation_pending">%1$s భాషా ప్యాక్ మీ ఫోన్‌లోకి వచ్చాక %1$s అర్థం కనిపిస్తుంది (సుమారు 30 MB, ఒక్కసారి మాత్రమే).</string>
+    <string name="translation_download">ఇప్పుడే డౌన్‌లోడ్</string>
+    <string name="settings_language_pack">కొత్త పదాల అర్థాలు</string>
+    <string name="settings_pack_ready">సిద్ధం. ఇంటర్నెట్ లేకుండా కూడా పనిచేస్తుంది.</string>
+    <string name="settings_pack_missing">ఇంకా డౌన్‌లోడ్ కాలేదు. తాకి డౌన్‌లోడ్ చేయండి (సుమారు 30 MB).</string>
+    <string name="settings_pack_downloading">డౌన్‌లోడ్ అవుతోంది</string>
+    <string name="settings_pack_failed">డౌన్‌లోడ్ విఫలమైంది. మళ్లీ తాకండి.</string>
+    <string name="settings_pack_not_needed">ఇంగ్లీష్‌కు అవసరం లేదు</string>
+    <string name="flashcard_knew_it">తెలుసు</string>
+    <string name="flashcard_learn_this">కొత్తది</string>
+    <string name="flashcard_new_deck">10 కొత్త పదాలు చూపించు</string>
+    <string name="flashcard_deck_done">%1$d కార్డులు పూర్తయ్యాయి. కొత్తది అని గుర్తించినవి నా పదాలలో సేవ్ అయి మళ్లీ వస్తాయి.</string>
+    <string name="flashcard_how_it_works">అర్థం చూడడానికి కార్డును తాకండి. ప్రతి కార్డు మీరు ఇంతవరకు చూడని పదం.</string>
+    <string name="flashcard_revision_title">పునశ్చరణ</string>
+    <string name="flashcard_remembered">గుర్తుంది</string>
+    <string name="flashcard_forgot">మర్చిపోయాను</string>
+    <string name="flashcard_no_revision">ఇప్పుడు పునశ్చరణకు ఏమీ లేదు.</string>
+    <string name="quiz_none_left">ఇప్పుడు కొత్త ప్రశ్నలు లేవు. రేపు రండి.</string>
+    <string name="quiz_take_category">ఈ అంశంపై క్విజ్</string>
+    <string name="quiz_daily_title">ఈ రోజు క్విజ్</string>
+    <string name="quiz_result_line">%2$d లో %1$d సరి</string>
+    <string name="quiz_meaning_in">%1$s అర్థం</string>
+    <string name="games_title">పద ఆటలు</string>
+    <string name="games_group_meaning">అర్థం తెలుసుకోండి</string>
+    <string name="games_group_spelling">సరైన స్పెల్లింగ్</string>
+    <string name="games_group_phrases">పదబంధాలు, జాతీయాలు</string>
+    <string name="games_group_puzzles">పజిల్స్, వేగం</string>
+    <string name="game_fill_blank">ఖాళీ నింపండి</string>
+    <string name="game_true_false">సరా తప్పా</string>
+    <string name="game_idiom_meaning">జాతీయం అర్థం</string>
+    <string name="game_phrasal_particle">Phrasal verb పూర్తి చేయండి</string>
+    <string name="game_odd_one_out">వేరుగా ఉన్నది ఏది</string>
+    <string name="game_definition_duel">ఏ పదం సరిపోతుంది</string>
+    <string name="game_picture_words">చిత్రం పేరు</string>
+    <string name="game_true">సరి</string>
+    <string name="game_false">తప్పు</string>
+    <string name="picture_title">చిత్ర పదాలు</string>
+    <string name="picture_hint">చిత్రాన్ని తాకితే ఇంగ్లీష్ పదం వినిపిస్తుంది, మీ భాషలో పేరు కనిపిస్తుంది.</string>
+    <string name="picture_all">అన్నీ</string>
+    <string name="picture_quiz_prompt">దీని పేరు ఏమిటి?</string>
+    <string name="progress_words_left">మీ స్థాయిలో ఇంకా %1$d కొత్త పదాలు</string>
+    <string name="explore_words_count">%1$d పదాలు</string>
+    <string name="lang_name_en">ఇంగ్లీష్</string>
+    <string name="lang_name_ta">తమిళం</string>
+    <string name="lang_name_te">తెలుగు</string>
+    <string name="lang_name_hi">హిందీ</string>
+    <string name="home_revise_count">పునశ్చరణకు %1$d పదాలు</string>
 </resources>

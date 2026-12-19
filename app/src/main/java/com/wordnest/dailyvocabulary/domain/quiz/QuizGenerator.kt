@@ -59,14 +59,29 @@ object QuizGenerator {
         return questions
     }
 
-    private fun buildQuestion(
+    /** Builds one question of [type] about [word], or null when the word lacks what it needs. */
+    fun buildFor(
         type: QuizQuestionType,
         word: WordEntity,
         pool: List<WordEntity>,
         languageCode: String,
         random: Random
+    ): QuizQuestion? = buildQuestion(type, word, pool.distinctBy { it.id }, languageCode, random)
+
+    private fun buildQuestion(
+        type: QuizQuestionType,
+        word: WordEntity,
+        pool: List<WordEntity>,
+        requestedLanguage: String,
+        random: Random
     ): QuizQuestion? {
-        val otherWords = pool.filter { it.id != word.id }
+        // Meanings are shown in the learner's language only when this word (and the wrong answers)
+        // have a hand-written translation; otherwise every option is in English, never a mix.
+        val languageCode = if (requestedLanguage != "en" && word.hasRegional(requestedLanguage)) requestedLanguage else "en"
+        val otherWords = pool.filter {
+            it.id != word.id && !it.word.equals(word.word, ignoreCase = true) &&
+                (languageCode == "en" || it.hasRegional(languageCode))
+        }
         if (otherWords.size < OPTIONS_PER_QUESTION - 1) return null
 
         return when (type) {
@@ -130,6 +145,7 @@ object QuizGenerator {
             }
 
             QuizQuestionType.FILL_IN_BLANK -> {
+                if (!word.hasExample) return null
                 val blanked = blankOutWord(word.exampleSimple, word.word) ?: return null
                 val distractors = otherWords.map { it.word }.distinct().shuffled(random).take(3)
                 if (distractors.size < 3) return null
@@ -144,6 +160,7 @@ object QuizGenerator {
             }
 
             QuizQuestionType.IDENTIFY_SPELLING -> {
+                if (word.word.contains(' ')) return null
                 val misspellings = misspellingsOf(word.word, random).take(3)
                 if (misspellings.size < 3) return null
                 mcq(
@@ -191,9 +208,11 @@ object QuizGenerator {
                 // generating plausible *misuses* of the target word, the distractor
                 // sentences are other words' correct sentences, which simply don't
                 // contain the target word — still a genuine, unambiguous discrimination task.
+                if (!word.hasExample) return null
                 val correct = word.exampleSimple
                 val distractors = otherWords.map { it.exampleSimple }
-                    .filter { it != correct }.distinct().shuffled(random).take(3)
+                    .filter { it.isNotBlank() && it != correct && !it.contains(word.word, ignoreCase = true) }
+                    .distinct().shuffled(random).take(3)
                 if (distractors.size < 3) return null
                 mcq(
                     word, type,
@@ -207,8 +226,9 @@ object QuizGenerator {
 
             QuizQuestionType.TRANSLATE_MEANING -> {
                 val targetLanguage = if (languageCode == "en") "ta" else languageCode
+                if (!word.hasRegional(targetLanguage)) return null
                 val correct = word.meaningFor(targetLanguage)
-                val distractors = otherWords.map { it.meaningFor(targetLanguage) }
+                val distractors = otherWords.filter { it.hasRegional(targetLanguage) }.map { it.meaningFor(targetLanguage) }
                     .filter { it != correct }.distinct().shuffled(random).take(3)
                 if (distractors.size < 3) return null
                 mcq(
@@ -243,7 +263,8 @@ object QuizGenerator {
             prompt = prompt,
             options = options,
             correctOptionId = correctOption.id,
-            explanation = explanation
+            explanation = explanation,
+            source = word
         )
     }
 

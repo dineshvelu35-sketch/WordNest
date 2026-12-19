@@ -13,8 +13,8 @@ android {
         applicationId = "com.wordnest.dailyvocabulary"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -103,6 +103,11 @@ dependencies {
     implementation(libs.androidx.glance.material3)
 
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
+
+    // On-device English to Tamil/Telugu/Hindi translation for words that have no hand-written
+    // translation. Each language model (about 30 MB) downloads once; translation then works offline.
+    implementation(libs.mlkit.translate)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

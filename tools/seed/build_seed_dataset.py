@@ -215,15 +215,21 @@ def validate_content(words: list[dict]) -> list[str]:
                 problems.append(f"root '{r.get('root')}': missing {k}")
     vp = content / "visual_words.json"
     if vp.exists():
+        # Picture words carry their own Tamil/Telugu/Hindi names and a bundled illustration
+        # (tools/pictures/build_pictures.py), so they no longer need to be dictionary headwords.
         seen = set()
+        pictures = ROOT / "app" / "src" / "main" / "assets" / "pictures"
+        scripts = {"ta": (0x0B80, 0x0BFF), "te": (0x0C00, 0x0C7F), "hi": (0x0900, 0x097F)}
         for v in json.loads(vp.read_text(encoding="utf-8")):
-            if v["word"].lower() not in heads:
-                problems.append(f"visual word '{v['word']}' is not in the dictionary")
             if v["word"].lower() in seen:
                 problems.append(f"visual word '{v['word']}' listed twice")
             seen.add(v["word"].lower())
-            if not v.get("emoji", "").strip():
-                problems.append(f"visual word '{v['word']}' has no emoji")
+            if not (pictures / f"{v.get('image', '')}.webp").exists():
+                problems.append(f"visual word '{v['word']}' has no picture file")
+            for lang, (lo, hi) in scripts.items():
+                text = v.get(lang, "")
+                if not any(lo <= ord(ch) <= hi for ch in text):
+                    problems.append(f"visual word '{v['word']}': {lang} name is missing or in the wrong script")
     return problems
 
 

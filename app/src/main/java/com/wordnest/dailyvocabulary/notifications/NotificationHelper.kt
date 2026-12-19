@@ -8,6 +8,7 @@ import androidx.core.app.NotificationManagerCompat
 import com.wordnest.dailyvocabulary.MainActivity
 import com.wordnest.dailyvocabulary.R
 import com.wordnest.dailyvocabulary.WordNestApp
+import kotlinx.coroutines.flow.first
 
 /** Builds and shows the one notification for a fired [ReminderType], pulling
  *  real numbers (today's Word of the Day, words due, current streak) out of
@@ -22,20 +23,26 @@ object NotificationHelper {
         var openWordId: Int? = null
         val (title, body) = when (type) {
             ReminderType.MORNING -> {
-                val word = container.vocabularyRepository.wordOfDay()
+                val word = container.dailyContentRepository.today().wordOfDay ?: return
                 openWordId = word.id
-                context.getString(R.string.notif_morning_title, word.word) to
-                    context.getString(R.string.notif_morning_body)
+                // The meaning itself is the most useful line, so the notification teaches even unopened.
+                context.getString(R.string.notif_morning_title, word.word) to word.meaningEnglish
             }
             ReminderType.EVENING -> {
                 val due = container.progressRepository.countDue()
+                if (due <= 0) return // nothing to revise: no "0 words are waiting" nudge
                 context.getString(R.string.notif_evening_title) to
                     context.getString(R.string.notif_evening_body, due)
             }
             ReminderType.QUIZ ->
                 context.getString(R.string.notif_quiz_title) to context.getString(R.string.notif_quiz_body)
             ReminderType.STREAK -> {
+                val todayIso = java.time.LocalDate.now().toString()
+                val doneToday = container.gamificationRepository.observeAllActivity().first()
+                    .any { it.dateIso == todayIso && (it.wordsLearned > 0 || it.wordsReviewed > 0) }
                 val streak = container.gamificationRepository.currentAndLongestStreak().current
+                // Only remind someone who has a streak to keep and has not studied yet today.
+                if (doneToday || streak <= 0) return
                 context.getString(R.string.notif_streak_title, streak) to
                     context.getString(R.string.notif_streak_body)
             }

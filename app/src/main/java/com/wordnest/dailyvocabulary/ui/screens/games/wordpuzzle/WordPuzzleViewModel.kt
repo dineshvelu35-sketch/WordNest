@@ -47,7 +47,7 @@ class WordPuzzleViewModel(
     init {
         viewModelScope.launch {
             val best = gameHighScoreDao.get(GameId.WORD_PUZZLE)?.bestScore
-            val candidates = vocabularyRepository.allWords()
+            val candidates = vocabularyRepository.mixedSample()
                 .map { it.toGameWord() }
                 .filter { it.isSimpleWord && it.word.length <= GRID_SIZE }
                 .shuffled()

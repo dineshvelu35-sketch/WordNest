@@ -42,7 +42,7 @@ class WordMatchViewModel(
     init {
         viewModelScope.launch {
             val bestScore = gameHighScoreDao.get(GameId.WORD_MATCH)?.bestScore
-            val pairs = vocabularyRepository.allWords().shuffled().take(PAIR_COUNT)
+            val pairs = vocabularyRepository.mixedSample().shuffled().take(PAIR_COUNT)
             _uiState.value = _uiState.value.copy(
                 words = pairs.shuffled(),
                 meanings = pairs.shuffled(),

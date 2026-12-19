@@ -26,8 +26,8 @@ import com.wordnest.dailyvocabulary.WordNestApp
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 
-private val Purple = Color(0xFF635BFF)
-private val Teal = Color(0xFF0F766E)
+private val Purple = Color(0xFF4A17B3)
+private val Teal = Color(0xFF26776D)
 private val SoftText = Color(0xFFE0DEFF)
 
 /**

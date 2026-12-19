@@ -4,14 +4,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,7 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -40,10 +41,10 @@ import com.wordnest.dailyvocabulary.ui.screens.games.GamesScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.GamesViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.RoundGameScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.RoundGameViewModel
-import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleScreen
-import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.wordmatch.WordMatchScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.wordmatch.WordMatchViewModel
+import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleScreen
+import com.wordnest.dailyvocabulary.ui.screens.games.wordpuzzle.WordPuzzleViewModel
 import com.wordnest.dailyvocabulary.ui.screens.games.wordscramble.WordScrambleScreen
 import com.wordnest.dailyvocabulary.ui.screens.games.wordscramble.WordScrambleViewModel
 import com.wordnest.dailyvocabulary.ui.screens.home.HomeScreen
@@ -68,21 +69,39 @@ private data class BottomTab(val route: String, val labelRes: Int, val icon: and
 private val BOTTOM_TABS = listOf(
     BottomTab(Destinations.HOME, R.string.nav_home, Icons.Filled.Home),
     BottomTab(Destinations.EXPLORE, R.string.nav_explore, Icons.Filled.Search),
-    BottomTab(Destinations.PRACTICE, R.string.nav_practice, Icons.Filled.PlayArrow),
+    BottomTab(Destinations.PRACTICE, R.string.nav_practice, Icons.Filled.Extension),
     BottomTab(Destinations.MY_WORDS, R.string.nav_my_words, Icons.AutoMirrored.Filled.MenuBook),
-    BottomTab(Destinations.PROGRESS, R.string.nav_progress, Icons.Filled.TrendingUp)
+    BottomTab(Destinations.PROGRESS, R.string.nav_progress, Icons.AutoMirrored.Filled.TrendingUp)
 )
 
-/** The app's root composable once onboarding is resolved one way or the
- *  other: a 5-tab bottom-nav Scaffold (section 20) wrapping a NavHost that
- *  covers every other screen. Settings is reached from Home's header rather
- *  than being a sixth tab, per section 20. */
+/**
+ * Switches bottom tabs. Home is always the root of the back stack, so:
+ *  - Home pops everything above it (this was the bug: the old code popped to the graph's start
+ *    destination, which is Onboarding on a first run and is no longer on the stack, so Home did
+ *    nothing from Explore);
+ *  - other tabs sit directly on top of Home, keeping their own scroll state.
+ */
+fun NavHostController.openTab(route: String) {
+    if (route == Destinations.HOME) {
+        if (!popBackStack(Destinations.HOME, inclusive = false)) {
+            navigate(Destinations.HOME) { popUpTo(0) { inclusive = true }; launchSingleTop = true }
+        }
+        return
+    }
+    navigate(route) {
+        popUpTo(Destinations.HOME) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun WordNestAppRoot(
     viewModelFactory: AppViewModelFactory,
     startDestination: String,
     pendingWordId: Int? = null,
-    onPendingWordConsumed: () -> Unit = {}
+    onPendingWordConsumed: () -> Unit = {},
+    onOnboardingFinished: () -> Unit = {}
 ) {
     val navController = rememberNavController()
 
@@ -98,23 +117,22 @@ fun WordNestAppRoot(
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
     val showBottomBar = BOTTOM_TABS.any { it.route == currentRoute }
+    val back: () -> Unit = { if (!navController.popBackStack()) navController.openTab(Destinations.HOME) }
 
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                     BOTTOM_TABS.forEach { tab ->
                         NavigationBarItem(
                             selected = currentRoute == tab.route,
-                            onClick = {
-                                navController.navigate(tab.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { navController.openTab(tab.route) },
                             icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(stringResource(tab.labelRes)) }
+                            label = { Text(stringResource(tab.labelRes), maxLines = 1) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                                selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
                         )
                     }
                 }
@@ -124,8 +142,6 @@ fun WordNestAppRoot(
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            // Each screen has its own Scaffold/TopAppBar, so the root Scaffold's
-            // inner padding is applied only for the bottom bar's height here.
             modifier = Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())
         ) {
             composable(Destinations.ONBOARDING) {
@@ -134,6 +150,7 @@ fun WordNestAppRoot(
                     navController.navigate(Destinations.HOME) {
                         popUpTo(Destinations.ONBOARDING) { inclusive = true }
                     }
+                    onOnboardingFinished()
                 })
             }
 
@@ -142,13 +159,11 @@ fun WordNestAppRoot(
                 HomeScreen(
                     viewModel = vm,
                     onOpenWordDetail = { navController.navigate(Destinations.wordDetail(it)) },
-                    onOpenQuiz = { navController.navigate(Destinations.QUIZ) },
+                    onOpenQuiz = { navController.navigate(Destinations.quiz()) },
                     onOpenFlashcards = { navController.navigate(Destinations.flashcards()) },
+                    onOpenRevision = { navController.navigate(Destinations.revision()) },
                     onOpenGames = { navController.navigate(Destinations.GAMES_HUB) },
-                    onOpenExplore = { navController.navigate(Destinations.EXPLORE) },
                     onOpenSettings = { navController.navigate(Destinations.SETTINGS) },
-                    onOpenLanguagePicker = { navController.navigate(Destinations.SETTINGS) },
-                    onOpenDaily5 = { navController.navigate(Destinations.DAILY5) },
                     onOpenRoots = { navController.navigate(Destinations.ROOTS) },
                     onOpenStory = { navController.navigate(Destinations.STORY) },
                     onOpenVisual = { navController.navigate(Destinations.VISUAL) }
@@ -172,7 +187,8 @@ fun WordNestAppRoot(
                 CategoryWordsScreen(
                     viewModel = vm,
                     onOpenWord = { navController.navigate(Destinations.wordDetail(it)) },
-                    onBack = { navController.popBackStack() }
+                    onOpenQuiz = { navController.navigate(Destinations.quiz(it)) },
+                    onBack = back
                 )
             }
 
@@ -181,31 +197,31 @@ fun WordNestAppRoot(
                 arguments = listOf(navArgument("wordId") { type = NavType.IntType })
             ) {
                 val vm: WordDetailViewModel = viewModel(factory = viewModelFactory)
-                WordDetailScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                WordDetailScreen(viewModel = vm, onBack = back)
             }
 
             composable(Destinations.PRACTICE) {
                 val vm: PracticeViewModel = viewModel(factory = viewModelFactory)
                 PracticeScreen(
                     viewModel = vm,
-                    onOpenQuiz = { navController.navigate(Destinations.QUIZ) },
+                    onOpenQuiz = { navController.navigate(Destinations.quiz()) },
                     onOpenFlashcards = { navController.navigate(Destinations.flashcards()) },
-                    onOpenGames = { navController.navigate(Destinations.GAMES_HUB) }
+                    onOpenRevision = { navController.navigate(Destinations.revision()) },
+                    onOpenGames = { navController.navigate(Destinations.GAMES_HUB) },
+                    onOpenGame = { navController.navigate(Destinations.game(it)) },
+                    onOpenVisual = { navController.navigate(Destinations.VISUAL) }
                 )
             }
 
             composable(Destinations.DAILY5) {
-                val vm: com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5ViewModel = viewModel(factory = viewModelFactory)
-                com.wordnest.dailyvocabulary.ui.screens.daily5.Daily5Screen(
-                    vm, onBack = { navController.popBackStack() },
-                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
-                )
+                // Old route kept for links from earlier versions: today's words now live on Home.
+                LaunchedEffect(Unit) { navController.openTab(Destinations.HOME) }
             }
 
             composable(Destinations.ROOTS) {
                 val vm: com.wordnest.dailyvocabulary.ui.screens.roots.RootsViewModel = viewModel(factory = viewModelFactory)
                 com.wordnest.dailyvocabulary.ui.screens.roots.RootsScreen(
-                    vm, onBack = { navController.popBackStack() },
+                    vm, onBack = back,
                     onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
                 )
             }
@@ -213,22 +229,19 @@ fun WordNestAppRoot(
             composable(Destinations.STORY) {
                 val vm: com.wordnest.dailyvocabulary.ui.screens.story.StoryViewModel = viewModel(factory = viewModelFactory)
                 com.wordnest.dailyvocabulary.ui.screens.story.StoryScreen(
-                    vm, onBack = { navController.popBackStack() },
+                    vm, onBack = back,
                     onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
                 )
             }
 
             composable(Destinations.VISUAL) {
                 val vm: com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabViewModel = viewModel(factory = viewModelFactory)
-                com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabScreen(
-                    vm, onBack = { navController.popBackStack() },
-                    onOpenWord = { navController.navigate(Destinations.wordDetail(it)) }
-                )
+                com.wordnest.dailyvocabulary.ui.screens.visual.VisualVocabScreen(vm, onBack = back)
             }
 
             composable(Destinations.GAMES_HUB) {
                 val vm: GamesViewModel = viewModel(factory = viewModelFactory)
-                GamesScreen(viewModel = vm, onOpenGame = { navController.navigate(Destinations.game(it)) })
+                GamesScreen(viewModel = vm, onBack = back, onOpenGame = { navController.navigate(Destinations.game(it)) })
             }
 
             composable(
@@ -238,20 +251,23 @@ fun WordNestAppRoot(
                 when (backStackEntry.arguments?.getString("gameId")) {
                     GameId.WORD_SCRAMBLE -> {
                         val vm: WordScrambleViewModel = viewModel(factory = viewModelFactory)
-                        WordScrambleScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                        WordScrambleScreen(viewModel = vm, onBack = back)
                     }
                     GameId.WORD_MATCH -> {
                         val vm: WordMatchViewModel = viewModel(factory = viewModelFactory)
-                        WordMatchScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                        WordMatchScreen(viewModel = vm, onBack = back)
                     }
                     GameId.WORD_PUZZLE -> {
                         val vm: WordPuzzleViewModel = viewModel(factory = viewModelFactory)
-                        WordPuzzleScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                        WordPuzzleScreen(viewModel = vm, onBack = back)
                     }
-                    GameId.GUESS_THE_WORD, GameId.MISSING_LETTERS, GameId.SYNONYM_CHALLENGE,
-                    GameId.ANTONYM_BATTLE, GameId.SPELLING_BEE, GameId.RAPID_FIRE -> {
+                    GameId.PICTURE_WORDS -> LaunchedEffect(Unit) {
+                        navController.popBackStack()
+                        navController.navigate(Destinations.VISUAL)
+                    }
+                    in GameId.ROUND_GAMES -> {
                         val vm: RoundGameViewModel = viewModel(factory = viewModelFactory)
-                        RoundGameScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                        RoundGameScreen(viewModel = vm, onBack = back)
                     }
                     else -> LaunchedEffect(Unit) { navController.popBackStack() }
                 }
@@ -263,16 +279,27 @@ fun WordNestAppRoot(
                     navArgument("collectionId") {
                         type = NavType.LongType
                         defaultValue = -1L
+                    },
+                    navArgument("mode") {
+                        type = NavType.StringType
+                        defaultValue = "new"
                     }
                 )
             ) {
                 val vm: FlashcardsViewModel = viewModel(factory = viewModelFactory)
-                FlashcardsScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                FlashcardsScreen(viewModel = vm, onBack = back)
             }
 
-            composable(Destinations.QUIZ) {
+            composable(
+                route = Destinations.QUIZ,
+                arguments = listOf(navArgument("category") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                })
+            ) {
                 val vm: QuizViewModel = viewModel(factory = viewModelFactory)
-                QuizScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                QuizScreen(viewModel = vm, onBack = back)
             }
 
             composable(Destinations.MY_WORDS) {
@@ -287,7 +314,7 @@ fun WordNestAppRoot(
 
             composable(Destinations.SETTINGS) {
                 val vm: SettingsViewModel = viewModel(factory = viewModelFactory)
-                SettingsScreen(viewModel = vm)
+                SettingsScreen(viewModel = vm, onBack = back)
             }
         }
     }

@@ -59,13 +59,6 @@ fun WordDetailScreen(
                     }
                 },
                 actions = {
-                    val shareContext = androidx.compose.ui.platform.LocalContext.current
-                    IconButton(
-                        enabled = word != null,
-                        onClick = { word?.let { com.wordnest.dailyvocabulary.ui.util.WordCardRenderer.share(shareContext, it, state.languageCode) } }
-                    ) {
-                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.word_share))
-                    }
                     IconButton(onClick = viewModel::toggleBookmark) {
                         Icon(
                             if (state.isBookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
@@ -92,7 +85,13 @@ fun WordDetailScreen(
                 .padding(16.dp)
         ) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Text(word.word, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    word.word,
+                    style = MaterialTheme.typography.displaySmall,
+                    fontFamily = com.wordnest.dailyvocabulary.ui.theme.WordFont,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
                 IconButton(onClick = viewModel::speakWord) {
                     Icon(Icons.Filled.VolumeUp, contentDescription = stringResource(R.string.word_play_pronunciation))
                 }
@@ -105,15 +104,32 @@ fun WordDetailScreen(
             )
 
             Spacer(Modifier.height(16.dp))
-            Text(word.meaningFor(state.languageCode), style = MaterialTheme.typography.bodyLarge)
-
-            Spacer(Modifier.height(16.dp))
-            SectionLabel(stringResource(R.string.word_example_simple))
-            Text(word.exampleSimple, style = MaterialTheme.typography.bodyMedium)
-            word.exampleTranslationFor(state.languageCode)?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+            Text(word.meaningEnglish, style = MaterialTheme.typography.bodyLarge)
+            if (state.languageCode != "en") {
+                Spacer(Modifier.height(8.dp))
+                com.wordnest.dailyvocabulary.ui.components.RegionalMeaning(word, state.languageCode)
             }
-            word.exampleProfessional?.let { professional ->
+
+            if (word.exampleSimple.isNotBlank()) {
+                Spacer(Modifier.height(16.dp))
+                SectionLabel(stringResource(R.string.word_example_simple))
+                Text(
+                    "\u201C${word.exampleSimple}\u201D",
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = com.wordnest.dailyvocabulary.ui.theme.WordFont,
+                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                    )
+                )
+                if (state.languageCode != "en") {
+                    com.wordnest.dailyvocabulary.ui.components.RegionalLine(
+                        english = word.exampleSimple,
+                        handWritten = word.exampleTranslationFor(state.languageCode),
+                        lang = state.languageCode,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+            word.exampleProfessional?.takeIf { it.isNotBlank() }?.let { professional ->
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.word_example_professional), style = MaterialTheme.typography.labelMedium)
                 Text(professional, style = MaterialTheme.typography.bodyMedium)
@@ -139,7 +155,7 @@ fun WordDetailScreen(
                 SectionLabel(stringResource(R.string.word_common_combinations))
                 ChipRow(word.commonCombinationList)
             }
-            word.mnemonic?.let { mnemonic ->
+            word.mnemonic?.takeIf { it.isNotBlank() }?.let { mnemonic ->
                 Spacer(Modifier.height(16.dp))
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
@@ -162,7 +178,13 @@ fun WordDetailScreen(
 
             Spacer(Modifier.height(20.dp))
             HorizontalDivider()
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
+            com.wordnest.dailyvocabulary.ui.components.WordShareButtons(
+                word = word,
+                lang = state.languageCode,
+                label = stringResource(R.string.share_label_word)
+            )
+            Spacer(Modifier.height(12.dp))
 
             Button(
                 onClick = viewModel::markAsLearned,

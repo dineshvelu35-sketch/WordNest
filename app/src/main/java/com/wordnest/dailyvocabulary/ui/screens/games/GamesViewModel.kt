@@ -14,12 +14,24 @@ data class GameListEntry(
     val bestScore: Int?
 )
 
-/** The nine games in a fixed display order (section 12 of the master spec). */
-val GAME_DISPLAY_ORDER = listOf(
-    GameId.WORD_SCRAMBLE, GameId.WORD_MATCH, GameId.GUESS_THE_WORD,
-    GameId.MISSING_LETTERS, GameId.WORD_PUZZLE, GameId.SYNONYM_CHALLENGE,
-    GameId.ANTONYM_BATTLE, GameId.SPELLING_BEE, GameId.RAPID_FIRE
+/** The 16 games, grouped the way the Games screen shows them. */
+val GAME_GROUPS: List<Pair<Int, List<String>>> = listOf(
+    com.wordnest.dailyvocabulary.R.string.games_group_meaning to listOf(
+        GameId.DEFINITION_DUEL, GameId.TRUE_FALSE, GameId.WORD_MATCH, GameId.SYNONYM_CHALLENGE,
+        GameId.ANTONYM_BATTLE, GameId.ODD_ONE_OUT, GameId.FILL_BLANK
+    ),
+    com.wordnest.dailyvocabulary.R.string.games_group_spelling to listOf(
+        GameId.SPELLING_BEE, GameId.MISSING_LETTERS, GameId.WORD_SCRAMBLE, GameId.GUESS_THE_WORD
+    ),
+    com.wordnest.dailyvocabulary.R.string.games_group_phrases to listOf(
+        GameId.IDIOM_MEANING, GameId.PHRASAL_PARTICLE
+    ),
+    com.wordnest.dailyvocabulary.R.string.games_group_puzzles to listOf(
+        GameId.RAPID_FIRE, GameId.WORD_PUZZLE, GameId.PICTURE_WORDS
+    )
 )
+
+val GAME_DISPLAY_ORDER: List<String> = GAME_GROUPS.flatMap { it.second }
 
 class GamesViewModel(private val gameHighScoreDao: GameHighScoreDao) : ViewModel() {
 

@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand palette (see section 18 of the spec / docs/DESIGN_TOKENS.md).
-         These XML colors back the pre-Compose splash window only; every
-         Compose screen gets its real tokens from ui/theme/Color.kt so
-         light/dark/system theme switching never depends on these. -->
-    <color name="brand_primary">#635BFF</color>
-    <color name="brand_secondary">#14B8A6</color>
-    <color name="brand_accent">#F59E0B</color>
-    <color name="brand_success">#22C55E</color>
-    <color name="brand_error">#EF4444</color>
-    <color name="brand_light_background">#F5F6FF</color>
-    <color name="brand_dark_background">#101426</color>
-    <color name="brand_dark_card">#1C2239</color>
+    <!-- Window and splash colours before Compose draws; the real palette is ui/theme/Color.kt.
+         values-night holds the dark versions, used when the app (not just the phone) is dark. -->
+    <color name="window_background">#FAF7F1</color>
+    <color name="logo_violet">#6A22D6</color>
+    <color name="logo_violet_deep">#2E0C96</color>
+    <color name="logo_violet_light">#B46CE6</color>
+    <color name="logo_page_light">#C9FBEB</color>
+    <color name="logo_page_mint">#78EAC2</color>
+    <color name="logo_page_teal">#3F8E84</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

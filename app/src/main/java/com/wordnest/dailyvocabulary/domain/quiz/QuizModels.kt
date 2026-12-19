@@ -24,5 +24,7 @@ data class QuizQuestion(
     val prompt: String,
     val options: List<QuizOption>,
     val correctOptionId: String,
-    val explanation: String
+    val explanation: String,
+    /** The word this question is about, so the screen can show its meaning in the learner's language. */
+    val source: com.wordnest.dailyvocabulary.data.local.entity.WordEntity? = null
 )

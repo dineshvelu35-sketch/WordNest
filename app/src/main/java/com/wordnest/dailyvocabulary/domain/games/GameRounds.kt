@@ -8,7 +8,8 @@ data class GameWord(
     val word: String,
     val meaning: String,
     val synonyms: List<String> = emptyList(),
-    val antonyms: List<String> = emptyList()
+    val antonyms: List<String> = emptyList(),
+    val example: String = ""
 ) {
     /** Single alphabetic word, usable for typed/spelling games. */
     val isSimpleWord: Boolean get() = word.length in 4..14 && word.all { it.isLetter() }
@@ -130,6 +131,75 @@ object GameRoundFactory {
     fun rapidFire(w: GameWord, pool: List<GameWord>, random: Random): GameRound? {
         val distractors = pool.filter { it.id != w.id }.map { it.meaning }
         return choiceRound(w, w.word, "Pick the correct meaning", w.meaning, distractors, random)
+    }
+
+    /** Fill the gap: the word's example sentence with the word blanked out, four words to choose from. */
+    fun fillBlank(w: GameWord, pool: List<GameWord>, random: Random): GameRound? {
+        val sentence = w.example.takeIf { it.isNotBlank() } ?: return null
+        val masked = maskWord(sentence, w.word)
+        if (masked == sentence) return null
+        val distractors = pool.filter { it.id != w.id && it.word.length in 3..16 }.map { it.word }
+        return choiceRound(w, masked, "", w.word, distractors, random)
+    }
+
+    /** True or false: is this the meaning of the word? Half the rounds show another word's meaning. */
+    fun trueFalse(w: GameWord, pool: List<GameWord>, random: Random, trueLabel: String = "True", falseLabel: String = "False"): GameRound? {
+        val showTrue = random.nextBoolean()
+        val shown = if (showTrue) w.meaning else pool.filter { it.id != w.id && it.meaning != w.meaning }.randomOrNull(random)?.meaning ?: return null
+        val options = listOf(trueLabel, falseLabel)
+        return GameRound(
+            wordId = w.id,
+            prompt = w.word,
+            detail = shown,
+            answer = if (showTrue) trueLabel else falseLabel,
+            options = options,
+            correctIndex = if (showTrue) 0 else 1
+        )
+    }
+
+    /** Pick the meaning of an idiom (the pool is idioms too, so the wrong answers sound plausible). */
+    fun idiomMeaning(w: GameWord, pool: List<GameWord>, random: Random): GameRound? {
+        val distractors = pool.filter { it.id != w.id && !it.word.equals(w.word, true) }.map { it.meaning }
+        return choiceRound(w, w.word, "", w.meaning, distractors, random)
+    }
+
+    private val PARTICLES = listOf("up", "down", "out", "off", "in", "on", "over", "away", "back", "through",
+        "along", "around", "about", "across", "by", "for", "after", "into", "with", "to", "at", "from", "apart", "ahead")
+
+    /** "give ___": choose the missing particle of a phrasal verb, given its meaning. */
+    fun phrasalParticle(w: GameWord, random: Random): GameRound? {
+        val parts = w.word.split(' ')
+        if (parts.size < 2) return null
+        val particle = parts.last().lowercase()
+        if (particle !in PARTICLES) return null
+        val stem = parts.dropLast(1).joinToString(" ")
+        val distractors = PARTICLES.filter { it != particle }
+        val round = choiceRound(w, "$stem ____", w.meaning, particle, distractors, random) ?: return null
+        return round.copy(answer = particle)
+    }
+
+    /** Odd one out: the word and two of its synonyms, plus one unrelated word. */
+    fun oddOneOut(w: GameWord, pool: List<GameWord>, random: Random): GameRound? {
+        val syns = w.synonyms.filter { !it.contains(' ') && !it.equals(w.word, true) }.distinctBy { it.lowercase() }
+        if (syns.size < 2) return null
+        val banned = (w.synonyms + w.antonyms + w.word).map { it.lowercase() }.toSet()
+        val odd = pool.filter { it.id != w.id && it.word.lowercase() !in banned && !it.word.contains(' ') &&
+            it.synonyms.none { s -> s.lowercase() in banned } }.randomOrNull(random)?.word ?: return null
+        val group = (listOf(w.word) + syns.shuffled(random).take(2) + odd).shuffled(random)
+        return GameRound(
+            wordId = w.id,
+            prompt = "",
+            detail = "",
+            answer = odd,
+            options = group,
+            correctIndex = group.indexOf(odd)
+        )
+    }
+
+    /** Which word fits this meaning: the definition, four headwords. */
+    fun definitionDuel(w: GameWord, pool: List<GameWord>, random: Random): GameRound? {
+        val distractors = pool.filter { it.id != w.id }.map { it.word }
+        return choiceRound(w, maskWord(w.meaning, w.word), "", w.word, distractors, random)
     }
 
     /** Builds up to [count] rounds for [gameId]-specific factory; words that cannot form a round are skipped. */

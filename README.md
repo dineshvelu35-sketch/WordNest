@@ -2,7 +2,21 @@
 
 *Learn Daily. Speak Confidently.*
 
-Fully offline English-vocabulary app for Android (Kotlin, Jetpack Compose, Material 3, Room, DataStore). Package `com.wordnest.dailyvocabulary`. No INTERNET permission, no tracking.
+English-vocabulary app for Android (Kotlin, Jetpack Compose, Material 3, Room, DataStore). Package `com.wordnest.dailyvocabulary`. No account, no ads, no tracking. The only network use is the one-time download of Google ML Kit's on-device translation pack for Tamil, Telugu or Hindi.
+
+## Version 2.0 (branch `wordnest-v2`)
+
+- **Words:** 2,540 curated words plus 51,971 Open English WordNet words (CC BY 4.0), loaded in the background on first launch. See `docs/WORDNET_IMPORT_REPORT.md`. Built by `tools/wordnet/build_wordnet.py`.
+- **Daily content that never repeats** (`data/repository/DailyContentRepository.kt`): today's words (as many as the daily goal: 1, 3, 5 or 10), one idiom, one phrasal verb and ten quiz questions. Everything shown is recorded in `served_items` and not shown as new again while unused content remains. Daily words last 13 years at 10 a day (checked by `WordPoolSizeTest`); idioms about 7.7 years and phrasal verbs about 8 years at one a day.
+- **Levels:** words follow the chosen level and the learner moves up a level automatically when a level is used up. Very common words are never daily words.
+- **Quizzes:** daily quiz and per-category quizzes, questions keyed `TYPE:wordId`, never repeated.
+- **Flashcards:** ten never-seen intermediate or advanced words per deck; "I knew it" or "New to me" (saved for revision). A separate revision deck uses Remembered / Forgot.
+- **Translation:** words without a hand-written translation get an on-device ML Kit translation (marked "Auto-translated"), cached in Room. Quiz explanations show the meaning in the chosen language.
+- **Look:** logo rebuilt from the supplied design (`tools/branding/build_logo.py`), warm paper and logo violet, Alegreya and Alegreya Sans (SIL OFL), larger default text. Signature interaction: today's words are slips you turn like pages, with a haptic tick.
+- **Sharing:** share as card or as text, WhatsApp first when installed (like SmartSip).
+- **Picture words:** 223 Fluent Emoji Flat illustrations (MIT) with Tamil, Telugu and Hindi names, grouped, spoken aloud (`tools/pictures/build_pictures.py`).
+- **Games:** 16 (new: Which word fits, True or false, Odd one out, Fill the gap, Idiom meaning, Finish the phrasal verb, Name the picture).
+- **Fixes:** Light theme no longer looks inverted on a phone in dark mode; Home works from Explore; a single Settings button replaces the bell and language icons; Settings has a back button; `USE_EXACT_ALARM` removed (Play policy); streak and revision reminders no longer fire with nothing to say.
 
 ## Status (verified, not assumed)
 
