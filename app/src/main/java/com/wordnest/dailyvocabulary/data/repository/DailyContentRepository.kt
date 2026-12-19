@@ -161,7 +161,8 @@ class DailyContentRepository(
     suspend fun categoryQuiz(category: String, languageCode: String, count: Int = 10): List<QuizQuestion> = mutex.withLock {
         val level = preferences.settings.first().englishLevel
         val iso = LocalDate.now().toString()
-        val candidates = wordDao.sampleInCategory(category, 80).filter { !it.isIdiom || category.contains("idiom") }
+        val candidates = wordDao.sampleInCategory(category, VocabularyRepository.slugFor(level), 80)
+            .filter { !it.isIdiom || category.contains("idiom") }
         val keys = chooseQuestionKeys(candidates.map { it.id }, count, "$iso-$category-${System.nanoTime()}", level, emptySet())
         servedDao.insertAll(keys.map { ServedItemEntity(ServedKind.QUESTION, it, iso) })
         buildQuestions(keys, "$iso-$category", level, languageCode, extraPool = candidates)
@@ -176,7 +177,10 @@ class DailyContentRepository(
     ): List<String> {
         if (count <= 0 || candidateIds.isEmpty()) return emptyList()
         val random = Random(seedText.hashCode())
-        val words = wordDao.getByIds(candidateIds.take(400)).associateBy { it.id }
+        // Questions are only ever about words of the learner's level (revision lists and recent
+        // days could hold words from an earlier level setting).
+        val slug = VocabularyRepository.slugFor(level)
+        val words = wordDao.getByIds(candidateIds.take(400)).filter { it.difficulty == slug }.associateBy { it.id }
         val pool = distractorPool(seedText, level) + words.values
         val chosen = ArrayList<String>()
         val usedWords = HashSet<Int>()

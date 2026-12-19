@@ -42,7 +42,31 @@ class PhrasePoolTest {
         val idioms = all.count { it["kind"] == "idiom" } + curated("isIdiom").size
         val phrasal = all.count { it["kind"] == "phrasal" } + curated("isPhrasalVerb").size
         assertTrue("only $idioms idioms", idioms >= 3_650)
-        assertTrue("only $phrasal phrasal verbs", phrasal >= 3_650)
+        assertTrue("only $phrasal phrasal verbs and verb + preposition pairs", phrasal >= 3_650)
+        val genuine = all.count { it["type"] == "phrasal verb" }
+        assertTrue("only $genuine genuine phrasal verbs", genuine >= 2_300)
+    }
+
+    /** Genuine phrasal verbs and plain verb + preposition pairs are told apart. */
+    @Test
+    fun phrasalVerbsAreSeparatedFromVerbPlusPreposition() {
+        val all = rows().filter { it["kind"] == "phrasal" }
+        val type = all.associate { it["word"]!!.lowercase() to it["type"]!! }
+        all.forEach { assertTrue("bad type for ${it["word"]}", it["type"] in setOf("phrasal verb", "verb + preposition")) }
+        // An adverb particle always makes a phrasal verb.
+        val adverbOnly = setOf("up", "down", "out", "away", "back", "apart", "aside", "together", "forward", "ahead")
+        all.filter { it["type"] == "verb + preposition" }.forEach {
+            val particles = it["word"]!!.lowercase().split(' ').drop(1)
+            assertTrue("${it["word"]} has an adverb particle", particles.none { p -> p in adverbOnly })
+        }
+        mapOf(
+            "believe in" to "verb + preposition", "apply to" to "verb + preposition",
+            "insist on" to "verb + preposition", "consist of" to "verb + preposition",
+            "take after" to "phrasal verb", "bear with" to "phrasal verb", "fall for" to "phrasal verb",
+            "go off" to "phrasal verb", "put across" to "phrasal verb"
+        ).forEach { (word, expected) ->
+            type[word]?.let { assertEquals("type of $word", expected, it) }
+        }
     }
 
     @Test

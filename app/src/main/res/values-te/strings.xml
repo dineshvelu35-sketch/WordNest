@@ -324,11 +324,11 @@
     <string name="share_meaning">అర్థం: %1$s</string>
     <string name="share_example">ఉదాహరణ: %1$s</string>
     <string name="translation_auto">ఆటో అనువాదం</string>
-    <string name="translation_pending">%1$s భాషా ప్యాక్ మీ ఫోన్‌లోకి వచ్చాక %1$s అర్థం కనిపిస్తుంది (సుమారు 30 MB, ఒక్కసారి మాత్రమే).</string>
+    <string name="translation_pending">ఈ %1$s అర్థం యాప్‌లో లేదు. మీరు చేర్చే పదాలను అనువదించడానికి ఐచ్ఛిక %1$s ప్యాక్‌ను డౌన్‌లోడ్ చేయండి (సుమారు 30 MB, ఒక్కసారి).</string>
     <string name="translation_download">ఇప్పుడే డౌన్‌లోడ్</string>
-    <string name="settings_language_pack">కొత్త పదాల అర్థాలు</string>
+    <string name="settings_language_pack">మీరు చేర్చే పదాల అర్థాలు</string>
     <string name="settings_pack_ready">సిద్ధం. ఇంటర్నెట్ లేకుండా కూడా పనిచేస్తుంది.</string>
-    <string name="settings_pack_missing">ఇంకా డౌన్‌లోడ్ కాలేదు. తాకి డౌన్‌లోడ్ చేయండి (సుమారు 30 MB).</string>
+    <string name="settings_pack_missing">ఐచ్ఛికం. యాప్‌లోని అన్ని పదాలు ఇప్పటికే అనువదించబడ్డాయి, ఇంటర్నెట్ లేకుండా పనిచేస్తాయి. మీరు చేర్చే పదాలనూ అనువదించడానికి Google ప్యాక్‌ను డౌన్‌లోడ్ చేయడానికి తాకండి (సుమారు 30 MB).</string>
     <string name="settings_pack_downloading">డౌన్‌లోడ్ అవుతోంది</string>
     <string name="settings_pack_failed">డౌన్‌లోడ్ విఫలమైంది. మళ్లీ తాకండి.</string>
     <string name="settings_pack_not_needed">ఇంగ్లీష్‌కు అవసరం లేదు</string>
@@ -374,4 +374,7 @@
     <string name="home_review_day">%1$s స్థాయిలోని అన్ని కొత్త పదాలను మీరు చూశారు. ఈరోజు పదాలు పునశ్చరణ కోసం. కొత్త పదాల కోసం సెట్టింగ్స్‌లో వేరే స్థాయిని ఎంచుకోండి.</string>
     <string name="progress_phrases_left">మీ స్థాయిలో ఇంకా చూపని %1$d జాతీయాలు, %2$d ఫ్రేసల్ క్రియలు</string>
     <string name="word_another_meaning">మరో అర్థం</string>
+    <string name="level_tag">%1$s</string>
+    <string name="home_verb_preposition_of_day">నేటి క్రియ + విభక్తి పదం</string>
+    <string name="pos_verb_preposition_note">ఇది ఫ్రేసల్ క్రియ కాదు: విభక్తి పదం క్రియను దాని కర్మతో కలుపుతుంది మాత్రమే.</string>
 </resources>

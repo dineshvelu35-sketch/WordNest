@@ -327,11 +327,11 @@
     <string name="share_meaning">பொருள்: %1$s</string>
     <string name="share_example">எடுத்துக்காட்டு: %1$s</string>
     <string name="translation_auto">தானியங்கி மொழிபெயர்ப்பு</string>
-    <string name="translation_pending">%1$s மொழித் தொகுப்பு உங்கள் போனில் வந்ததும் %1$s பொருள் தெரியும் (சுமார் 30 MB, ஒரு முறை மட்டும்).</string>
+    <string name="translation_pending">இந்த %1$s பொருள் செயலியில் இல்லை. நீங்கள் சேர்க்கும் சொற்களை மொழிபெயர்க்க விருப்ப %1$s தொகுப்பைப் பதிவிறக்கவும் (சுமார் 30 MB, ஒருமுறை).</string>
     <string name="translation_download">இப்போது பதிவிறக்கு</string>
-    <string name="settings_language_pack">புதிய சொற்களின் பொருள்</string>
+    <string name="settings_language_pack">நீங்கள் சேர்க்கும் சொற்களின் பொருள்</string>
     <string name="settings_pack_ready">தயார். இணையம் இல்லாமலும் வேலை செய்யும்.</string>
-    <string name="settings_pack_missing">இன்னும் பதிவிறக்கவில்லை. தொட்டுப் பதிவிறக்குங்கள் (சுமார் 30 MB).</string>
+    <string name="settings_pack_missing">விருப்பத்தேர்வு. செயலியின் எல்லா சொற்களும் ஏற்கனவே மொழிபெயர்க்கப்பட்டு இணையம் இல்லாமலும் வேலை செய்யும். நீங்கள் சேர்க்கும் சொற்களையும் மொழிபெயர்க்க Google தொகுப்பைப் பதிவிறக்கத் தொடவும் (சுமார் 30 MB).</string>
     <string name="settings_pack_downloading">பதிவிறக்கம் நடக்கிறது</string>
     <string name="settings_pack_failed">பதிவிறக்கம் தோல்வி. மீண்டும் தொடுங்கள்.</string>
     <string name="settings_pack_not_needed">ஆங்கிலத்துக்குத் தேவையில்லை</string>
@@ -377,4 +377,7 @@
     <string name="home_review_day">%1$s நிலையின் எல்லா புதிய சொற்களையும் பார்த்துவிட்டீர்கள். இன்றைய சொற்கள் மீள்பார்வைக்கானவை. புதிய சொற்களுக்கு அமைப்புகளில் வேறு நிலையைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="progress_phrases_left">உங்கள் நிலையில் இன்னும் காட்டப்படாதவை: %1$d மரபுத்தொடர்கள், %2$d வினைச்சொல் தொடர்கள்</string>
     <string name="word_another_meaning">மற்றொரு பொருள்</string>
+    <string name="level_tag">%1$s</string>
+    <string name="home_verb_preposition_of_day">இன்றைய வினை + முன்னிடைச்சொல்</string>
+    <string name="pos_verb_preposition_note">இது ஃப்ரேசல் வினை அல்ல: முன்னிடைச்சொல் வினையை அதன் செயப்படுபொருளுடன் இணைக்கிறது மட்டுமே.</string>
 </resources>

@@ -15,6 +15,13 @@ class LevelPolicyTest {
     }
 
     @Test
+    fun pictureGamesOnlyForBeginners() {
+        assertEquals(true, LevelPolicy.offersPictureGames(EnglishLevel.BEGINNER))
+        assertEquals(false, LevelPolicy.offersPictureGames(EnglishLevel.INTERMEDIATE))
+        assertEquals(false, LevelPolicy.offersPictureGames(EnglishLevel.ADVANCED))
+    }
+
+    @Test
     fun phrasesStartWithTheChosenLevelAndCoverAllThree() {
         EnglishLevel.entries.forEach { level ->
             val order = LevelPolicy.phraseLevelOrder(level)

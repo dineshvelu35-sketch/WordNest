@@ -97,7 +97,8 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(settings.themeMode) { applyAppNightMode(settings.themeMode) }
             // Picking Tamil, Telugu or Hindi (onboarding or Settings) fetches that translation pack once.
             LaunchedEffect(settings.languageCode) {
-                if (settings.languageCode != "en") container.translationRepository.ensurePack(settings.languageCode)
+                // Translations are bundled with the app: copy the chosen language in, no download.
+                if (settings.languageCode != "en") container.translationRepository.ensureBundled(settings.languageCode)
             }
             LaunchedEffect(dark) { styleSystemBars(dark) }
 

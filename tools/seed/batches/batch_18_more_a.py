@@ -87,7 +87,7 @@ ROWS = [
 ("Lay off", "/leɪ ɒf/", "phrasal verb", "To end a worker's job because there is not enough work.",
  "வேலை குறைவாக இருப்பதால் ஒரு தொழிலாளியின் பணியை முடித்து அனுப்புவது.", "పని తక్కువగా ఉండటంతో ఒక కార్మికుడి ఉద్యోగాన్ని ముగించడం.", "काम की कमी के कारण किसी कर्मचारी की नौकरी समाप्त करना।",
  "The factory had to lay off fifty workers.", "The firm laid off staff to cut costs.", "dismiss|discharge", "hire|recruit", "advanced", "phrasal_verbs", "GMAT"),
-("Lead to", "/liːd tuː/", "phrasal verb", "To cause something as a result.",
+("Lead to", "/liːd tuː/", "verb + preposition", "To cause something as a result.",
  "ஒன்றை விளைவாக ஏற்படுத்துவது.", "ఒకదాన్ని ఫలితంగా కలిగించడం.", "परिणाम के रूप में किसी बात का कारण बनना।",
  "Hard work leads to success.", "Poor planning can lead to serious delays.", "cause|result in|produce", "prevent", "intermediate", "phrasal_verbs", "IELTS"),
 ("Leave out", "/liːv aʊt/", "phrasal verb", "To not include someone or something.",

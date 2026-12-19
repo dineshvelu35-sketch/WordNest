@@ -162,7 +162,9 @@ fun HomeScreen(
             item {
                 WordSlip(
                     word = phrasal,
-                    label = stringResource(R.string.home_phrasal_verb_of_day),
+                    label = stringResource(
+                        if (phrasal.isVerbPreposition) R.string.home_verb_preposition_of_day else R.string.home_phrasal_verb_of_day
+                    ),
                     languageCode = state.languageCode,
                     isSaved = phrasal.id in state.savedIds,
                     isLearned = phrasal.id in state.learnedIds,
