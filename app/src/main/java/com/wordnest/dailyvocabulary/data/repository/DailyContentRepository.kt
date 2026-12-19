@@ -13,7 +13,6 @@ import com.wordnest.dailyvocabulary.domain.quiz.QuizGenerator
 import com.wordnest.dailyvocabulary.domain.quiz.QuizQuestion
 import com.wordnest.dailyvocabulary.domain.quiz.QuizQuestionType
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
@@ -59,6 +58,9 @@ class DailyContentRepository(
     private val planDao = database.dailyPlanDao()
     private val mutex = Mutex()
 
+    /** True once idioms and phrasal verbs can be picked; Home refreshes when it turns true. */
+    val phrasesReady get() = vocabularyRepository.phrasesReady
+
     suspend fun today(date: LocalDate = LocalDate.now()): TodayContent = mutex.withLock {
         // Never plan a day against a half-seeded database (it would look like every level is used up).
         vocabularyRepository.curatedReady.first { it }
@@ -95,11 +97,17 @@ class DailyContentRepository(
         val words = ids.mapNotNull { byId[it] }
         val reviewIds = planDao.items(iso, PlanSlot.REVIEW).mapNotNull { it.itemKey.toIntOrNull() }.toSet()
 
-        // Idioms and phrasal verbs wait briefly for their pool on the very first launch.
-        withTimeoutOrNull(PHRASE_WAIT_MS) { vocabularyRepository.phrasesReady.first { it } }
+        // Idioms and phrasal verbs are only picked once their pool is loaded (a second or two after
+        // the very first launch); until then the day simply has none, and Home refreshes when the
+        // pool is ready (see phrasesReady). Nothing here waits while holding the lock.
         val order = VocabularyRepository.phraseLevelOrder(level)
-        val idiom = plannedOrPick(iso, PlanSlot.IDIOM, ServedKind.IDIOM) { wordDao.pickNewIdiom(order[0], order[1], order[2]) }
-        val phrasal = plannedOrPick(iso, PlanSlot.PHRASAL, ServedKind.PHRASAL) { wordDao.pickNewPhrasal(order[0], order[1], order[2]) }
+        val canPick = vocabularyRepository.phrasesReady.value
+        val idiom = plannedOrPick(iso, PlanSlot.IDIOM, ServedKind.IDIOM) {
+            if (canPick) wordDao.pickNewIdiom(order[0], order[1], order[2]) else null
+        }
+        val phrasal = plannedOrPick(iso, PlanSlot.PHRASAL, ServedKind.PHRASAL) {
+            if (canPick) wordDao.pickNewPhrasal(order[0], order[1], order[2]) else null
+        }
 
         TodayContent(date, words, idiom, phrasal, level, reviewCount = words.count { it.id in reviewIds })
     }
@@ -245,6 +253,5 @@ class DailyContentRepository(
 
     private companion object {
         const val POOL_MOD = 61
-        const val PHRASE_WAIT_MS = 8_000L
     }
 }

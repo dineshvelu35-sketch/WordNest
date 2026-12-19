@@ -356,6 +356,8 @@ def persistence_regression():
 
 persistence_regression()
 
+print("---- WordNest log ----")
+print(adb("logcat", "-d", "-s", "WordNest:*")[-4000:])
 log = adb("logcat", "-d", "-b", "crash") + "".join(
     l + "\n" for l in adb("logcat", "-d", "*:E").splitlines() if PKG in l and "FATAL" in l)
 step("no app crash in logcat", PKG not in log, log[:600])

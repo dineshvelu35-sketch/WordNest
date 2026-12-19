@@ -75,6 +75,11 @@ class HomeViewModel(
             )
         }.onEach { _uiState.value = it }.launchIn(viewModelScope)
 
+        // On the very first launch the idiom pool loads a moment after Home opens.
+        dailyContentRepository.phrasesReady
+            .onEach { ready -> if (ready) refresh() }
+            .launchIn(viewModelScope)
+
         // Changing the daily goal (3, 5 or 10 words) updates today's words straight away.
         preferencesRepository.settings
             .onEach { refresh() }
