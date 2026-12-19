@@ -19,7 +19,8 @@ def wait_card_two():
 
 
 def adb(*a, check=False):
-    return subprocess.run(["adb", *a], capture_output=True, text=True, check=check).stdout
+    out = subprocess.run(["adb", *a], capture_output=True, check=check).stdout
+    return out.decode("utf-8", errors="replace")
 
 
 def dump():
