@@ -18,8 +18,19 @@ object WordNetLoader {
     /** Bump when the asset changes so installed apps reload it. */
     const val DATA_VERSION = 1
 
-    suspend fun forEachBatch(context: Context, batchSize: Int = 1000, onBatch: suspend (List<WordEntity>) -> Unit) {
-        context.assets.open(ASSET).use { raw ->
+    /** The hand-picked Wiktionary words use the same file layout (see tools/wiktionary). */
+    const val WIKTIONARY_ASSET = "seed/wiktionary_words.tsv.gz"
+
+    /** Bump when the Wiktionary asset changes. */
+    const val WIKTIONARY_DATA_VERSION = 1
+
+    suspend fun forEachBatch(
+        context: Context,
+        batchSize: Int = 1000,
+        asset: String = ASSET,
+        onBatch: suspend (List<WordEntity>) -> Unit
+    ) {
+        context.assets.open(asset).use { raw ->
             BufferedReader(InputStreamReader(GZIPInputStream(raw), Charsets.UTF_8)).use { reader ->
                 val header = reader.readLine()?.split('\t') ?: return
                 val col = header.withIndex().associate { it.value to it.index }

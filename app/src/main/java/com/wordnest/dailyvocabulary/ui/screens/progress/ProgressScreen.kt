@@ -93,6 +93,15 @@ private fun StatGrid(state: ProgressUiState) {
             StatTile(stringResource(R.string.progress_quizzes_completed), "${state.quizzesCompleted}", Modifier.weight(1f))
             StatTile(stringResource(R.string.progress_accuracy), "${state.quizAccuracyPercent}%", Modifier.weight(1f))
         }
+        state.wordsLeft?.let { left ->
+            Text(
+                stringResource(R.string.progress_words_left, left) + "\n" +
+                    stringResource(R.string.progress_phrases_left, state.idiomsLeft, state.phrasalLeft),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
     }
 }
 

@@ -22,6 +22,10 @@ interface ServedDao {
     @Query("SELECT EXISTS(SELECT 1 FROM served_items WHERE kind = :kind AND itemKey = :key)")
     suspend fun isServed(kind: String, key: String): Boolean
 
+    /** Marks words as seen again today, so the next revision day takes the ones after them. */
+    @Query("UPDATE served_items SET servedDate = :date WHERE kind = :kind AND itemKey IN (:keys)")
+    suspend fun touch(kind: String, keys: List<String>, date: String)
+
     @Query("DELETE FROM served_items")
     suspend fun clearAll()
 }

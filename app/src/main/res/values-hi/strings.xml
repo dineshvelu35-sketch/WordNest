@@ -304,7 +304,6 @@
     <string name="home_today_words_title">आज के शब्द</string>
     <string name="home_today_words_sub">आपके स्तर के लिए %1$d नए शब्द</string>
     <string name="home_settings">सेटिंग्स</string>
-    <string name="home_level_up">शाबाश! आपने %1$s शब्द पूरे कर लिए। आज से आपके शब्द %2$s हैं।</string>
     <string name="home_quiz_ready">आपके शब्दों पर 10 नए सवाल</string>
     <string name="home_more_title">सीखने के और तरीके</string>
     <string name="home_loading_words">आज के शब्द तैयार हो रहे हैं</string>
@@ -372,4 +371,7 @@
     <string name="lang_name_te">तेलुगु</string>
     <string name="lang_name_hi">हिंदी</string>
     <string name="home_revise_count">दोहराने के लिए %1$d शब्द</string>
+    <string name="home_review_day">आपने %1$s स्तर के सभी नए शब्द देख लिए हैं। आज के शब्द दोहराने के लिए हैं। नए शब्दों के लिए सेटिंग्स में दूसरा स्तर चुनें।</string>
+    <string name="progress_phrases_left">आपके स्तर पर अभी न दिखाए गए %1$d मुहावरे और %2$d फ्रेज़ल वर्ब</string>
+    <string name="word_another_meaning">दूसरा अर्थ</string>
 </resources>

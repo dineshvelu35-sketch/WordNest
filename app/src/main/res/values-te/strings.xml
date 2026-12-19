@@ -304,7 +304,6 @@
     <string name="home_today_words_title">ఈ రోజు పదాలు</string>
     <string name="home_today_words_sub">మీ స్థాయికి తగిన %1$d కొత్త పదాలు</string>
     <string name="home_settings">సెట్టింగ్స్</string>
-    <string name="home_level_up">బాగుంది! %1$s పదాలు పూర్తయ్యాయి. ఈ రోజు నుండి %2$s పదాలు.</string>
     <string name="home_quiz_ready">మీ పదాలపై 10 కొత్త ప్రశ్నలు</string>
     <string name="home_more_title">నేర్చుకోవడానికి మరిన్ని మార్గాలు</string>
     <string name="home_loading_words">ఈ రోజు పదాలు సిద్ధమవుతున్నాయి</string>
@@ -372,4 +371,7 @@
     <string name="lang_name_te">తెలుగు</string>
     <string name="lang_name_hi">హిందీ</string>
     <string name="home_revise_count">పునశ్చరణకు %1$d పదాలు</string>
+    <string name="home_review_day">%1$s స్థాయిలోని అన్ని కొత్త పదాలను మీరు చూశారు. ఈరోజు పదాలు పునశ్చరణ కోసం. కొత్త పదాల కోసం సెట్టింగ్స్‌లో వేరే స్థాయిని ఎంచుకోండి.</string>
+    <string name="progress_phrases_left">మీ స్థాయిలో ఇంకా చూపని %1$d జాతీయాలు, %2$d ఫ్రేసల్ క్రియలు</string>
+    <string name="word_another_meaning">మరో అర్థం</string>
 </resources>

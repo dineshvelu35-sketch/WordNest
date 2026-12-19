@@ -41,11 +41,12 @@ interface WordDao {
     @Query(
         """
         SELECT * FROM words
-        WHERE word LIKE '%' || :query || '%'
+        WHERE (word LIKE '%' || :query || '%'
            OR meaningEnglish LIKE '%' || :query || '%'
            OR meaningTamil LIKE '%' || :query || '%'
            OR meaningTelugu LIKE '%' || :query || '%'
-           OR meaningHindi LIKE '%' || :query || '%'
+           OR meaningHindi LIKE '%' || :query || '%')
+          AND difficulty != 'retired'
         ORDER BY (LOWER(word) = LOWER(:query)) DESC, (word LIKE :query || '%') DESC, (id >= 100000) ASC, word ASC
         LIMIT 100
         """
@@ -53,10 +54,10 @@ interface WordDao {
     suspend fun search(query: String): List<WordEntity>
 
     /** Curated words first, then WordNet words; capped so a big category stays light on memory. */
-    @Query("SELECT * FROM words WHERE category = :category AND difficulty != 'familiar' ORDER BY (id >= 100000) ASC, word ASC LIMIT 400")
+    @Query("SELECT * FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired') ORDER BY (id >= 100000) ASC, word ASC LIMIT 400")
     fun observeByCategory(category: String): Flow<List<WordEntity>>
 
-    @Query("SELECT COUNT(*) FROM words WHERE category = :category AND difficulty != 'familiar'")
+    @Query("SELECT COUNT(*) FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired')")
     suspend fun countInCategory(category: String): Int
 
     @Query("SELECT * FROM words WHERE difficulty = :difficulty ORDER BY word ASC")
@@ -71,7 +72,7 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE id NOT IN (:excludedIds) ORDER BY RANDOM() LIMIT 1")
     suspend fun randomExcluding(excludedIds: List<Int>): WordEntity?
 
-    @Query("SELECT * FROM words ORDER BY RANDOM() LIMIT 1")
+    @Query("SELECT * FROM words WHERE difficulty NOT IN ('familiar', 'retired') ORDER BY RANDOM() LIMIT 1")
     suspend fun random(): WordEntity?
 
     @Query("SELECT * FROM words ORDER BY RANDOM() LIMIT :count")
@@ -107,36 +108,76 @@ interface WordDao {
     suspend fun countNewWords(levels: List<String>): Int
 
     /**
-     * Next idiom never shown before: the learner's level first, curated entries first, and a
-     * phrase whose other meaning was already shown goes to the back of the queue.
+     * Next idiom never shown before. The learner's own level comes first ([l1]); only when every
+     * idiom of that level has been shown do the nearest levels follow ([l2], then [l3]), so a
+     * phrase is never repeated. The level setting itself is never changed. Curated entries go
+     * first, and an expression whose text was already shown (for example an old WordNet copy of
+     * the same idiom) is never offered again.
      */
     @Query(
         """
         SELECT * FROM words w
-        WHERE w.isIdiom = 1
+        WHERE w.isIdiom = 1 AND w.difficulty IN (:l1, :l2, :l3) AND (w.id < 100000 OR w.id >= 200000)
           AND CAST(w.id AS TEXT) NOT IN (SELECT itemKey FROM served_items WHERE kind = 'IDIOM')
-        ORDER BY
-          (LOWER(w.word) IN (SELECT LOWER(x.word) FROM words x JOIN served_items s
-                ON s.kind = 'IDIOM' AND s.itemKey = CAST(x.id AS TEXT))) ASC,
-          (w.difficulty = :level) DESC, (w.id >= 100000) ASC, RANDOM()
+          AND LOWER(w.word) NOT IN (SELECT LOWER(x.word) FROM words x JOIN served_items s
+                ON s.kind = 'IDIOM' AND s.itemKey = CAST(x.id AS TEXT))
+        ORDER BY (CASE w.difficulty WHEN :l1 THEN 0 WHEN :l2 THEN 1 ELSE 2 END), (w.id >= 100000) ASC, RANDOM()
         LIMIT 1
         """
     )
-    suspend fun pickNewIdiom(level: String): WordEntity?
+    suspend fun pickNewIdiom(l1: String, l2: String, l3: String): WordEntity?
 
     @Query(
         """
         SELECT * FROM words w
-        WHERE w.isPhrasalVerb = 1
+        WHERE w.isPhrasalVerb = 1 AND w.difficulty IN (:l1, :l2, :l3) AND (w.id < 100000 OR w.id >= 200000)
           AND CAST(w.id AS TEXT) NOT IN (SELECT itemKey FROM served_items WHERE kind = 'PHRASAL')
-        ORDER BY
-          (LOWER(w.word) IN (SELECT LOWER(x.word) FROM words x JOIN served_items s
-                ON s.kind = 'PHRASAL' AND s.itemKey = CAST(x.id AS TEXT))) ASC,
-          (w.difficulty = :level) DESC, (w.id >= 100000) ASC, RANDOM()
+          AND LOWER(w.word) NOT IN (SELECT LOWER(x.word) FROM words x JOIN served_items s
+                ON s.kind = 'PHRASAL' AND s.itemKey = CAST(x.id AS TEXT))
+        ORDER BY (CASE w.difficulty WHEN :l1 THEN 0 WHEN :l2 THEN 1 ELSE 2 END), (w.id >= 100000) ASC, RANDOM()
         LIMIT 1
         """
     )
-    suspend fun pickNewPhrasal(level: String): WordEntity?
+    suspend fun pickNewPhrasal(l1: String, l2: String, l3: String): WordEntity?
+
+    /** Idioms (or phrasal verbs) of [level] not shown yet, for the Progress screen. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM words w
+        WHERE w.difficulty = :level AND ((:idioms = 1 AND w.isIdiom = 1) OR (:idioms = 0 AND w.isPhrasalVerb = 1))
+          AND CAST(w.id AS TEXT) NOT IN (SELECT itemKey FROM served_items WHERE kind = :kind)
+        """
+    )
+    suspend fun countNewPhrases(level: String, idioms: Int, kind: String): Int
+
+    /**
+     * Revision words for when every word of the learner's level has been shown: the words of
+     * that same level seen longest ago come back first. The level is never changed.
+     */
+    @Query(
+        """
+        SELECT w.* FROM words w JOIN served_items s ON s.kind = 'WORD' AND s.itemKey = CAST(w.id AS TEXT)
+        WHERE w.difficulty = :level AND w.isIdiom = 0 AND w.isPhrasalVerb = 0 AND w.id NOT IN (:excludeIds)
+        ORDER BY s.servedDate ASC, w.id ASC
+        LIMIT :count
+        """
+    )
+    suspend fun oldestSeenWords(level: String, count: Int, excludeIds: List<Int>): List<WordEntity>
+
+    /** Hides the old WordNet idiom and phrasal-verb rows once the phrase pool has replaced them. */
+    @Query(
+        """
+        UPDATE words SET difficulty = 'retired', isIdiom = 0, isPhrasalVerb = 0
+        WHERE id >= 100000 AND id < 200000 AND (isIdiom = 1 OR isPhrasalVerb = 1)
+        """
+    )
+    suspend fun retireWordNetPhrases(): Int
+
+    @Query("SELECT COUNT(*) FROM words WHERE id >= 200000 AND id < 300000")
+    suspend fun countPhrasePool(): Int
+
+    @Query("SELECT COUNT(*) FROM words WHERE id >= 300000")
+    suspend fun countWiktionary(): Int
 
     /** A fixed, date-dependent slice of [levels] used as wrong answers, so a quiz rebuilt later
      *  the same day gets the same options. */
@@ -187,26 +228,26 @@ interface WordDao {
     )
     suspend fun sampleWithExample(levels: List<String>, count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE isIdiom = 1 ORDER BY (id >= 100000) ASC, RANDOM() LIMIT :count")
+    @Query("SELECT * FROM words WHERE isIdiom = 1 AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count")
     suspend fun sampleIdioms(count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE isPhrasalVerb = 1 ORDER BY (id >= 100000) ASC, RANDOM() LIMIT :count")
+    @Query("SELECT * FROM words WHERE isPhrasalVerb = 1 AND (id < 100000 OR id >= 200000) ORDER BY RANDOM() LIMIT :count")
     suspend fun samplePhrasal(count: Int): List<WordEntity>
 
-    @Query("SELECT * FROM words WHERE category = :category AND difficulty != 'familiar' ORDER BY RANDOM() LIMIT :count")
+    @Query("SELECT * FROM words WHERE category = :category AND difficulty NOT IN ('familiar', 'retired') ORDER BY RANDOM() LIMIT :count")
     suspend fun sampleInCategory(category: String, count: Int): List<WordEntity>
 
     /** Light projection for features that scan every headword (Word Root Explorer). */
-    @Query("SELECT id, word FROM words WHERE isIdiom = 0 AND isPhrasalVerb = 0 AND difficulty != 'familiar'")
+    @Query("SELECT id, word FROM words WHERE isIdiom = 0 AND isPhrasalVerb = 0 AND difficulty NOT IN ('familiar', 'retired')")
     suspend fun allHeads(): List<WordHead>
 
     @Query("SELECT * FROM words WHERE LOWER(word) IN (:lowerWords)")
     suspend fun findByWords(lowerWords: List<String>): List<WordEntity>
 
-    @Query("SELECT COUNT(*) FROM words WHERE id >= 100000")
+    @Query("SELECT COUNT(*) FROM words WHERE id >= 100000 AND id < 200000")
     suspend fun countWordNet(): Int
 
-    @Query("SELECT category AS category, COUNT(*) AS total FROM words WHERE difficulty != 'familiar' GROUP BY category")
+    @Query("SELECT category AS category, COUNT(*) AS total FROM words WHERE difficulty NOT IN ('familiar', 'retired') GROUP BY category")
     suspend fun countsByCategory(): List<CategoryCount>
 }
 

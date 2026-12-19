@@ -32,7 +32,11 @@ class WordNestApp : Application() {
             val settings = container.preferencesRepository.settings.first()
             ReminderScheduler.syncAll(this@WordNestApp, settings.notifications)
             // The big WordNet pool loads after the curated words, so the app is usable at once.
+            // Idioms and phrasal verbs are small and load first, so the first day already has them.
+            runCatching { container.vocabularyRepository.ensurePhrasesSeeded(this@WordNestApp) }
             runCatching { container.vocabularyRepository.ensureWordNetSeeded(this@WordNestApp) }
+            runCatching { container.vocabularyRepository.retireOldPhrases() }
+            runCatching { container.vocabularyRepository.ensureWiktionarySeeded(this@WordNestApp) }
         }
         applicationScope.launch {
             val lang = container.preferencesRepository.settings.first().languageCode

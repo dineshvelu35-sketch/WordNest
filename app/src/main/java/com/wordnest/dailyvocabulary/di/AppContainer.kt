@@ -8,6 +8,7 @@ import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
 import com.wordnest.dailyvocabulary.data.repository.QuizRepository
 import com.wordnest.dailyvocabulary.data.repository.VocabularyRepository
 import com.wordnest.dailyvocabulary.tts.PronunciationPlayer
+import kotlinx.coroutines.flow.first
 
 /**
  * Hand-rolled dependency container (no Hilt/Dagger) — deliberate, given this
@@ -25,7 +26,8 @@ class AppContainer(context: Context) {
 
     val vocabularyRepository = VocabularyRepository(
         wordDao = database.wordDao(),
-        wordOfDayDao = database.wordOfDayDao()
+        wordOfDayDao = database.wordOfDayDao(),
+        currentLevel = { preferencesRepository.settings.first().englishLevel }
     )
 
     val contentRepository = com.wordnest.dailyvocabulary.data.content.ContentRepository(appContext)

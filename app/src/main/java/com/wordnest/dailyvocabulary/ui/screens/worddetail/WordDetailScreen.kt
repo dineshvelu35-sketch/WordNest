@@ -109,6 +109,19 @@ fun WordDetailScreen(
                 Spacer(Modifier.height(8.dp))
                 com.wordnest.dailyvocabulary.ui.components.RegionalMeaning(word, state.languageCode)
             }
+            word.meaningAlt?.takeIf { it.isNotBlank() }?.let { alt ->
+                Spacer(Modifier.height(12.dp))
+                SectionLabel(stringResource(R.string.word_another_meaning))
+                Text(alt, style = MaterialTheme.typography.bodyLarge)
+                if (state.languageCode != "en") {
+                    com.wordnest.dailyvocabulary.ui.components.RegionalLine(
+                        english = alt,
+                        handWritten = null,
+                        lang = state.languageCode,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
 
             if (word.exampleSimple.isNotBlank()) {
                 Spacer(Modifier.height(16.dp))

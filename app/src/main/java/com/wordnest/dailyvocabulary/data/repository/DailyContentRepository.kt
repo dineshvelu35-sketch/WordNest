@@ -13,19 +13,21 @@ import com.wordnest.dailyvocabulary.domain.quiz.QuizGenerator
 import com.wordnest.dailyvocabulary.domain.quiz.QuizQuestion
 import com.wordnest.dailyvocabulary.domain.quiz.QuizQuestionType
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
 import kotlin.random.Random
 
-/** What one day shows. [leveledUpTo] is set on the day the learner finished a level. */
+/** What one day shows. [reviewCount] words are revision words: every new word of the learner's
+ *  level has already been shown, and the level is never changed automatically. */
 data class TodayContent(
     val date: LocalDate,
     val words: List<WordEntity>,
     val idiom: WordEntity?,
     val phrasal: WordEntity?,
     val level: EnglishLevel,
-    val leveledUpTo: EnglishLevel?
+    val reviewCount: Int = 0
 ) {
     val wordOfDay: WordEntity? get() = words.firstOrNull()
 }
@@ -36,8 +38,11 @@ data class TodayContent(
  *
  *  - Nothing shown as new is ever shown as new again while unused content is left (the
  *    served_items table). With about 48,000 learnable words this lasts 13 years at 10 words a day.
- *  - Words come from the learner's level. When a level runs out the learner moves up a level
- *    automatically (beginner, then intermediate, then advanced).
+ *  - Words come from the learner's level only, and the level is only ever changed by the learner
+ *    in Settings. When every word of the level has been shown, the words seen longest ago come
+ *    back as revision (marked on Home) instead of switching level.
+ *  - Idioms and phrasal verbs take the learner's level first, then the nearest level, so none
+ *    repeats for over ten years (see VocabularyRepository.phraseLevelOrder).
  *  - Very common "familiar" words never appear as new words.
  *  - A day's choice is stored in daily_plan, so it stays the same all day.
  *  - Quiz questions are keyed "TYPE:wordId" and never repeat either; they revise the words of
@@ -60,55 +65,43 @@ class DailyContentRepository(
         val settings = preferences.settings.first()
         val iso = date.toString()
         val wanted = settings.dailyGoal.wordsPerDay
-        var level = settings.englishLevel
-        var leveledUp: EnglishLevel? = null
+        val level = settings.englishLevel
+        val slug = VocabularyRepository.slugFor(level)
 
         val planned = planDao.items(iso, PlanSlot.WORDS).mapNotNull { it.itemKey.toIntOrNull() }.toMutableList()
         if (planned.size < wanted) {
-            val (picked, finalLevel) = pickNewWords(level, wanted - planned.size)
-            if (finalLevel != level) {
-                preferences.setEnglishLevel(finalLevel)
-                leveledUp = finalLevel
-                level = finalLevel
-            }
+            val fresh = wordDao.pickNewWords(listOf(slug), wanted - planned.size)
+            // Revision words only once the whole pool is loaded: on the very first launch
+            // (WordNet still loading) a short day simply shows fewer words.
+            val review = if (fresh.size < wanted - planned.size && vocabularyRepository.wordNetReady.value) {
+                wordDao.oldestSeenWords(slug, wanted - planned.size - fresh.size, planned + fresh.map { it.id } + listOf(-1))
+            } else emptyList()
+            val picked = fresh + review
             database.withTransaction {
                 planDao.insertAll(picked.mapIndexed { i, w ->
                     DailyPlanEntity(iso, PlanSlot.WORDS, planned.size + i, w.id.toString())
                 })
-                servedDao.insertAll(picked.map { ServedItemEntity(ServedKind.WORD, it.id.toString(), iso) })
+                servedDao.insertAll(fresh.map { ServedItemEntity(ServedKind.WORD, it.id.toString(), iso) })
+                if (review.isNotEmpty()) {
+                    val reviewedBefore = planDao.items(iso, PlanSlot.REVIEW).size
+                    planDao.insertAll(review.mapIndexed { i, w -> DailyPlanEntity(iso, PlanSlot.REVIEW, reviewedBefore + i, w.id.toString()) })
+                    servedDao.touch(ServedKind.WORD, review.map { it.id.toString() }, iso)
+                }
             }
             planned += picked.map { it.id }
         }
         val ids = planned.take(wanted)
         val byId = wordDao.getByIds(ids).associateBy { it.id }
         val words = ids.mapNotNull { byId[it] }
+        val reviewIds = planDao.items(iso, PlanSlot.REVIEW).mapNotNull { it.itemKey.toIntOrNull() }.toSet()
 
-        val idiom = plannedOrPick(iso, PlanSlot.IDIOM, ServedKind.IDIOM) { wordDao.pickNewIdiom(VocabularyRepository.slugFor(level)) }
-        val phrasal = plannedOrPick(iso, PlanSlot.PHRASAL, ServedKind.PHRASAL) { wordDao.pickNewPhrasal(VocabularyRepository.slugFor(level)) }
+        // Idioms and phrasal verbs wait briefly for their pool on the very first launch.
+        withTimeoutOrNull(PHRASE_WAIT_MS) { vocabularyRepository.phrasesReady.first { it } }
+        val order = VocabularyRepository.phraseLevelOrder(level)
+        val idiom = plannedOrPick(iso, PlanSlot.IDIOM, ServedKind.IDIOM) { wordDao.pickNewIdiom(order[0], order[1], order[2]) }
+        val phrasal = plannedOrPick(iso, PlanSlot.PHRASAL, ServedKind.PHRASAL) { wordDao.pickNewPhrasal(order[0], order[1], order[2]) }
 
-        TodayContent(date, words, idiom, phrasal, level, leveledUp)
-    }
-
-    /** Picks [count] never-shown words, moving up a level when the current one is used up. */
-    private suspend fun pickNewWords(start: EnglishLevel, count: Int): Pair<List<WordEntity>, EnglishLevel> {
-        val out = ArrayList<WordEntity>(count)
-        var level = start
-        // Moving up a level is only decided once the full word pool is loaded; on the very first
-        // launch (WordNet still loading) a short day simply shows fewer words.
-        val canLevelUp = vocabularyRepository.wordNetReady.value
-        while (out.size < count) {
-            out += wordDao.pickNewWords(listOf(VocabularyRepository.slugFor(level)), count - out.size)
-                .filter { w -> out.none { it.id == w.id } }
-            if (out.size >= count || !canLevelUp) break
-            val next = EnglishLevel.entries.getOrNull(level.ordinal + 1) ?: break
-            level = next
-        }
-        if (out.size < count && !canLevelUp) return out to start
-        if (out.size < count) {
-            // Only after every learnable word has been shown (decades at normal goals): allow repeats.
-            out += wordDao.sampleWords(listOf(VocabularyRepository.slugFor(level)), count - out.size)
-        }
-        return out to level
+        TodayContent(date, words, idiom, phrasal, level, reviewCount = words.count { it.id in reviewIds })
     }
 
     private suspend fun plannedOrPick(
@@ -223,9 +216,11 @@ class DailyContentRepository(
         return wordDao.stableSlice(VocabularyRepository.levelsAround(level), POOL_MOD, bucket, 160)
     }
 
-    /** Fresh intermediate and advanced words for the flashcard deck, never shown before. */
+    /** Fresh words of the learner's own level for the flashcard deck, never shown before
+     *  (very common "familiar" words are never included). */
     suspend fun newFlashcardWords(count: Int = 10): List<WordEntity> = mutex.withLock {
-        wordDao.pickNewWords(listOf("intermediate", "advanced"), count)
+        val level = preferences.settings.first().englishLevel
+        wordDao.pickNewWords(listOf(VocabularyRepository.slugFor(level)), count)
     }
 
     /** Called once a flashcard has been seen, so it never comes back as a new word. */
@@ -237,6 +232,12 @@ class DailyContentRepository(
     /** How many never-shown words are left at [level] (shown in Progress). */
     suspend fun wordsLeft(level: EnglishLevel): Int = wordDao.countNewWords(listOf(VocabularyRepository.slugFor(level)))
 
+    /** Idioms and phrasal verbs of [level] not shown yet (Progress screen). */
+    suspend fun phrasesLeft(level: EnglishLevel): Pair<Int, Int> {
+        val slug = VocabularyRepository.slugFor(level)
+        return wordDao.countNewPhrases(slug, 1, ServedKind.IDIOM) to wordDao.countNewPhrases(slug, 0, ServedKind.PHRASAL)
+    }
+
     suspend fun resetHistory() {
         servedDao.clearAll()
         planDao.clearAll()
@@ -244,5 +245,6 @@ class DailyContentRepository(
 
     private companion object {
         const val POOL_MOD = 61
+        const val PHRASE_WAIT_MS = 8_000L
     }
 }
