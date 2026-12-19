@@ -274,7 +274,16 @@ expect("Games hub lists games", ["Which word fits"], "13_games_hub")
 GAMES = ("Which word fits", "True or false", "Word Match", "Synonym Challenge", "Antonym Battle", "Odd one out",
          "Fill the gap", "Spelling Bee", "Missing Letters", "Word Scramble", "Guess the Word", "Idiom meaning",
          "Finish the phrasal verb", "Rapid Fire", "Word Puzzle", "Name the picture")
+def on_games_hub():
+    seen = texts()
+    return any(g in seen for g in GAMES) and not any(t.startswith("Question ") for t in seen)
+
+
 for i, game in enumerate(GAMES):
+    if not on_games_hub():
+        # A back press too many (for example one that only closed the keyboard) left the hub.
+        go_home()
+        tap("Word Games", scroll=8, exact=True)
     if tap(game, scroll=8, exact=True):
         time.sleep(2.5)
         seen = texts()
