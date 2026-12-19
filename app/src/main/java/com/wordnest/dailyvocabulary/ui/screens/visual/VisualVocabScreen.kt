@@ -140,12 +140,13 @@ class VisualVocabViewModel(
 @Composable
 fun PictureImage(name: String, size: Dp, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val bitmap by produceState<ImageBitmap?>(initialValue = null, name) {
-        value = withContext(Dispatchers.IO) {
+    val bitmap by produceState<ImageBitmap?>(null, name) {
+        val loaded = withContext(Dispatchers.IO) {
             runCatching {
                 context.assets.open("pictures/$name.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
             }.getOrNull()
         }
+        this.value = loaded
     }
     bitmap?.let { Image(it, contentDescription = null, modifier = modifier.size(size)) }
         ?: Spacer(modifier.size(size))

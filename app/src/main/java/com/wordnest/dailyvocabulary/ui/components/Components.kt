@@ -140,8 +140,9 @@ fun rememberRegional(sourceEnglish: String, handWritten: String?, lang: String):
     val translator = LocalAppContainer.current.translationRepository
     val states by translator.states.collectAsState()
     val ready = states[lang] == LanguagePackState.READY
-    val translated by produceState<String?>(initialValue = null, sourceEnglish, lang, ready) {
-        value = translator.translate(sourceEnglish, lang)
+    val translated by produceState<String?>(null, sourceEnglish, lang, ready) {
+        val result = translator.translate(sourceEnglish, lang)
+        this.value = result
     }
     return RegionalText(translated, true)
 }

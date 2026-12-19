@@ -294,10 +294,20 @@ def datastore_text():
 def persistence_regression():
     """Regression: onboarding shows once; learned words, XP and settings survive every kind of restart."""
     go_home()
+
+    def learned_today():
+        for t in texts():
+            m = re.match(r"(\d+) of \d+ words today", t)
+            if m:
+                return int(m.group(1))
+        return -1
+
+    start_count = learned_today()
     step("mark word of the day as learned", tap("Mark as learned", scroll=0))
-    time.sleep(1)
+    time.sleep(1.5)
+    learned = learned_today()
     before = texts()
-    step("learned count shows 1", any(t.startswith("1 of") for t in before), f"visible={before[:20]}")
+    step("learned count goes up by one", learned == start_count + 1, f"before={start_count} after={learned} visible={before[:20]}")
     stored = datastore_text()
     step("DataStore has onboarding_complete", "onboarding_complete" in stored, repr(stored[:200]))
     restarts = {
@@ -311,7 +321,7 @@ def persistence_regression():
         launch()
         shot(f"30_after_{name.split()[0]}")
         step(f"after {name}: Home opens directly (no onboarding)", on_home_without_onboarding(), f"visible={texts()[:15]}")
-        step(f"after {name}: learned progress kept", wait_for(lambda: any(t.startswith("1 of") for t in texts())), f"visible={texts()[:30]}")
+        step(f"after {name}: learned progress kept", wait_for(lambda: learned_today() == learned), f"visible={texts()[:30]}")
     # Device restart.
     adb("reboot")
     time.sleep(20)
@@ -325,7 +335,7 @@ def persistence_regression():
     launch()
     shot("31_after_device_restart")
     step("after device restart: Home opens directly", on_home_without_onboarding(), f"visible={texts()[:15]}")
-    step("after device restart: learned progress kept", any(t.startswith("1 of") for t in texts()))
+    step("after device restart: learned progress kept", wait_for(lambda: learned_today() == learned))
     # Settings persistence: change language, restart, check the stored value and that onboarding stays away.
     go_home()
     tap("Settings", scroll=0, exact=True)
