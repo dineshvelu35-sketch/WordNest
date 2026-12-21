@@ -39,6 +39,12 @@ import com.wordnest.dailyvocabulary.R
 import com.wordnest.dailyvocabulary.data.prefs.DailyGoal
 import com.wordnest.dailyvocabulary.data.prefs.EnglishLevel
 import com.wordnest.dailyvocabulary.data.prefs.ThemeMode
+import com.wordnest.dailyvocabulary.notifications.ReminderType
+import com.wordnest.dailyvocabulary.ui.util.AppLinks
+import com.wordnest.dailyvocabulary.ui.util.ShareActions
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,6 +57,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
     val settings by viewModel.settings.collectAsState()
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+    var timeFor by remember { mutableStateOf<ReminderType?>(null) }
     var dialog by remember { mutableStateOf(SettingsDialog.NONE) }
     var restoreMessage by remember { mutableStateOf("") }
 
@@ -146,33 +153,31 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
             }
 
             item {
-                SwitchRow(
+                SectionTitle(stringResource(R.string.settings_section_reminders))
+                val n = settings.notifications
+                ReminderRow(
                     title = stringResource(R.string.settings_notif_morning),
-                    checked = settings.notifications.morningEnabled,
-                    onCheckedChange = {
-                        viewModel.setMorningReminder(
-                            it, settings.notifications.morningHour, settings.notifications.morningMinute
-                        )
-                    }
+                    hour = n.morningHour, minute = n.morningMinute, checked = n.morningEnabled,
+                    onCheckedChange = { viewModel.setMorningReminder(it, n.morningHour, n.morningMinute) },
+                    onPickTime = { timeFor = ReminderType.MORNING }
                 )
-                SwitchRow(
+                ReminderRow(
                     title = stringResource(R.string.settings_notif_evening),
-                    checked = settings.notifications.eveningEnabled,
-                    onCheckedChange = {
-                        viewModel.setEveningReminder(
-                            it, settings.notifications.eveningHour, settings.notifications.eveningMinute
-                        )
-                    }
+                    hour = n.eveningHour, minute = n.eveningMinute, checked = n.eveningEnabled,
+                    onCheckedChange = { viewModel.setEveningReminder(it, n.eveningHour, n.eveningMinute) },
+                    onPickTime = { timeFor = ReminderType.EVENING }
                 )
-                SwitchRow(
+                ReminderRow(
                     title = stringResource(R.string.settings_notif_quiz),
-                    checked = settings.notifications.quizReminderEnabled,
-                    onCheckedChange = viewModel::setQuizReminderEnabled
+                    hour = n.quizHour, minute = n.quizMinute, checked = n.quizReminderEnabled,
+                    onCheckedChange = viewModel::setQuizReminderEnabled,
+                    onPickTime = { timeFor = ReminderType.QUIZ }
                 )
-                SwitchRow(
+                ReminderRow(
                     title = stringResource(R.string.settings_notif_streak),
-                    checked = settings.notifications.streakReminderEnabled,
-                    onCheckedChange = viewModel::setStreakReminderEnabled
+                    hour = n.streakHour, minute = n.streakMinute, checked = n.streakReminderEnabled,
+                    onCheckedChange = viewModel::setStreakReminderEnabled,
+                    onPickTime = { timeFor = ReminderType.STREAK }
                 )
                 HorizontalDivider()
             }
@@ -210,6 +215,23 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
                     title = stringResource(R.string.settings_reset_progress),
                     value = null,
                     onClick = { dialog = SettingsDialog.RESET_CONFIRM }
+                )
+                HorizontalDivider()
+            }
+
+            item {
+                SectionTitle(stringResource(R.string.settings_section_more))
+                SettingsRow(
+                    title = stringResource(R.string.settings_refer_friend),
+                    value = null,
+                    onClick = {
+                        ShareActions.shareText(context, context.getString(R.string.refer_text, AppLinks.getAppUrl))
+                    }
+                )
+                SettingsRow(
+                    title = stringResource(R.string.settings_explore_more),
+                    value = null,
+                    onClick = { AppLinks.openMoreApps(context) }
                 )
                 HorizontalDivider()
             }
@@ -290,19 +312,95 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
         )
         SettingsDialog.NONE -> Unit
     }
+
+    timeFor?.let { type ->
+        val n = settings.notifications
+        val (hour, minute) = ReminderType.hourAndMinute(type, n)
+        ReminderTimeDialog(
+            hour = hour,
+            minute = minute,
+            onConfirm = { h, m -> viewModel.setReminderTime(type, h, m); timeFor = null },
+            onDismiss = { timeFor = null }
+        )
+    }
 }
 
 @Composable
-private fun SettingsRow(title: String, value: String?, onClick: () -> Unit) {
+private fun SettingsRow(title: String, value: String?, onClick: () -> Unit, subtitle: String? = null) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         Row(
             Modifier.fillMaxWidth().padding(16.dp),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            value?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge)
+                subtitle?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            value?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 12.dp)) }
         }
     }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+    )
+}
+
+/** 12-hour clock text, e.g. "7:00 AM". */
+private fun clockText(hour: Int, minute: Int): String =
+    "%d:%02d %s".format(if (hour % 12 == 0) 12 else hour % 12, minute, if (hour < 12) "AM" else "PM")
+
+/** One reminder: tap the row to change its time, use the switch to turn it on or off. */
+@Composable
+private fun ReminderRow(
+    title: String,
+    hour: Int,
+    minute: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    onPickTime: () -> Unit
+) {
+    Row(
+        Modifier.fillMaxWidth()
+            .clickable(onClick = onPickTime)
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                clockText(hour, minute),
+                style = MaterialTheme.typography.titleMedium,
+                color = if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReminderTimeDialog(hour: Int, minute: Int, onConfirm: (Int, Int) -> Unit, onDismiss: () -> Unit) {
+    val state = rememberTimePickerState(initialHour = hour, initialMinute = minute, is24Hour = false)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { com.wordnest.dailyvocabulary.ui.theme.KeepOwnColours(); Text(stringResource(R.string.settings_reminder_time)) },
+        text = { TimePicker(state = state) },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(state.hour, state.minute) }) { Text(stringResource(R.string.action_done)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        }
+    )
 }
 
 @Composable

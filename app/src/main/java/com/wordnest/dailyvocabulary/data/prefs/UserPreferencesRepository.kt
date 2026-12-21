@@ -28,7 +28,11 @@ data class NotificationSettings(
     val eveningHour: Int = 20,
     val eveningMinute: Int = 0,
     val quizReminderEnabled: Boolean = false,
-    val streakReminderEnabled: Boolean = false
+    val quizHour: Int = 12,
+    val quizMinute: Int = 30,
+    val streakReminderEnabled: Boolean = false,
+    val streakHour: Int = 21,
+    val streakMinute: Int = 0
 )
 
 data class UserSettings(
@@ -65,6 +69,10 @@ class UserPreferencesRepository(private val context: Context) {
         val EVENING_MINUTE = intPreferencesKey("evening_minute")
         val QUIZ_REMINDER_ENABLED = booleanPreferencesKey("quiz_reminder_enabled")
         val STREAK_REMINDER_ENABLED = booleanPreferencesKey("streak_reminder_enabled")
+        val QUIZ_HOUR = intPreferencesKey("quiz_hour")
+        val QUIZ_MINUTE = intPreferencesKey("quiz_minute")
+        val STREAK_HOUR = intPreferencesKey("streak_hour")
+        val STREAK_MINUTE = intPreferencesKey("streak_minute")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { prefs ->
@@ -86,7 +94,11 @@ class UserPreferencesRepository(private val context: Context) {
                 eveningHour = prefs[Keys.EVENING_HOUR] ?: 20,
                 eveningMinute = prefs[Keys.EVENING_MINUTE] ?: 0,
                 quizReminderEnabled = prefs[Keys.QUIZ_REMINDER_ENABLED] ?: false,
-                streakReminderEnabled = prefs[Keys.STREAK_REMINDER_ENABLED] ?: false
+                quizHour = prefs[Keys.QUIZ_HOUR] ?: 12,
+                quizMinute = prefs[Keys.QUIZ_MINUTE] ?: 30,
+                streakReminderEnabled = prefs[Keys.STREAK_REMINDER_ENABLED] ?: false,
+                streakHour = prefs[Keys.STREAK_HOUR] ?: 21,
+                streakMinute = prefs[Keys.STREAK_MINUTE] ?: 0
             )
         )
     }
@@ -141,6 +153,14 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setStreakReminderEnabled(enabled: Boolean) {
         context.dataStore.edit { it[Keys.STREAK_REMINDER_ENABLED] = enabled }
+    }
+
+    suspend fun setQuizReminderTime(hour: Int, minute: Int) {
+        context.dataStore.edit { it[Keys.QUIZ_HOUR] = hour; it[Keys.QUIZ_MINUTE] = minute }
+    }
+
+    suspend fun setStreakReminderTime(hour: Int, minute: Int) {
+        context.dataStore.edit { it[Keys.STREAK_HOUR] = hour; it[Keys.STREAK_MINUTE] = minute }
     }
 
     suspend fun resetAll() {

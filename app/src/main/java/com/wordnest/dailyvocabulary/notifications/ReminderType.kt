@@ -26,8 +26,8 @@ enum class ReminderType(val channelId: String, val requestCode: Int) {
         fun hourAndMinute(type: ReminderType, settings: NotificationSettings): Pair<Int, Int> = when (type) {
             MORNING -> settings.morningHour to settings.morningMinute
             EVENING -> settings.eveningHour to settings.eveningMinute
-            QUIZ -> 12 to 30
-            STREAK -> 21 to 0
+            QUIZ -> settings.quizHour to settings.quizMinute
+            STREAK -> settings.streakHour to settings.streakMinute
         }
     }
 }
