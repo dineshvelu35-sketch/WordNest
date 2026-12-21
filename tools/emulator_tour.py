@@ -169,8 +169,13 @@ if BASE_APK and os.path.exists(BASE_APK):
     before_count = learned_count()
     before_words = [t for t in texts() if t not in ("Mark as learned",)][:12]
     print("update test, before:", before_count, before_words, flush=True)
-    out = subprocess.run(["adb", "install", "-r", NEW_APK], capture_output=True).stdout.decode("utf-8", "replace")
-    step("update test: new APK installs over the old one", "Success" in out, out[-200:])
+    r = subprocess.run(["adb", "install", "-r", NEW_APK], capture_output=True)
+    out = (r.stdout + r.stderr).decode("utf-8", "replace")
+    step("update test: new APK installs over the old one", "Success" in out, out[-300:])
+    if "Success" not in out:
+        # Never carry on with the old build installed: the rest of the tour must test this APK.
+        adb("uninstall", PKG)
+        adb("install", NEW_APK)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(10)
     seen = texts()

@@ -13,3 +13,7 @@ local.properties
 *.keystore
 __pycache__/
 *.pyc
+
+# Public debug key shared by CI builds (password "android"), only so one debug build can be
+# installed over another in the update test. Release builds are never signed with it.
+!ci/debug.keystore
