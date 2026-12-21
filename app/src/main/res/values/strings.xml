@@ -329,7 +329,6 @@
     <string name="word_save">Save</string>
     <string name="word_saved">Saved</string>
     <string name="word_learned_done">Learned</string>
-    <string name="share_whatsapp">WhatsApp</string>
     <string name="share_card">Share as card</string>
     <string name="share_text">Share as text</string>
     <string name="share_card_failed">Couldn\'t make the card. Try sharing as text.</string>

@@ -167,8 +167,7 @@ private fun QuizResults(state: QuizUiState, onBack: () -> Unit) {
 
         val shareText = stringResource(R.string.share_quiz_text, state.correctCount, state.questions.size) +
             "\n\n" + stringResource(R.string.share_get_app_line, AppLinks.getAppUrl)
-        val whatsApp = remember { ShareActions.whatsAppPackage(context) }
-        fun card(pkg: String?) {
+        fun card() {
             val uri = ShareCardRenderer.renderScore(
                 context,
                 ShareCardRenderer.ScoreCard(
@@ -180,11 +179,10 @@ private fun QuizResults(state: QuizUiState, onBack: () -> Unit) {
                 )
             )
             if (uri == null) Toast.makeText(context, context.getString(R.string.share_card_failed), Toast.LENGTH_SHORT).show()
-            else ShareActions.shareImage(context, uri, shareText, pkg)
+            else ShareActions.shareImage(context, uri)
         }
         ShareButtons(
-            onWhatsApp = whatsApp?.let { pkg -> { card(pkg) } },
-            onCard = { card(null) },
+            onCard = { card() },
             onText = { ShareActions.shareText(context, shareText) }
         )
         Spacer(Modifier.height(16.dp))

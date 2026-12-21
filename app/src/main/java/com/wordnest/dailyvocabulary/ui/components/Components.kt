@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.ShortText
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -217,19 +216,12 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier, trailing: @Composa
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sharing (SmartSip-style: card or text, WhatsApp first)
+// Sharing: as a picture card or as text, through the phone's share sheet
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-fun ShareButtons(onWhatsApp: (() -> Unit)?, onCard: () -> Unit, onText: () -> Unit, modifier: Modifier = Modifier) {
+fun ShareButtons(onCard: () -> Unit, onText: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (onWhatsApp != null) {
-            OutlinedButton(onClick = onWhatsApp, modifier = Modifier.weight(1f)) {
-                Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.share_whatsapp), maxLines = 1)
-            }
-        }
         OutlinedButton(onClick = onCard, modifier = Modifier.weight(1f)) {
             Icon(Icons.Filled.Image, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
@@ -248,9 +240,8 @@ fun ShareButtons(onWhatsApp: (() -> Unit)?, onCard: () -> Unit, onText: () -> Un
 fun WordShareButtons(word: WordEntity, lang: String, label: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val regional = rememberRegional(word.meaningEnglish, word.regionalMeaning(lang), lang)
-    val whatsApp = remember { ShareActions.whatsAppPackage(context) }
     val text = remember(word.id, lang, regional.text, label) { wordShareText(context, word, lang, label, regional.text) }
-    fun card(pkg: String?) {
+    fun card() {
         val uri = ShareCardRenderer.renderWord(
             context,
             ShareCardRenderer.WordCard(
@@ -268,12 +259,11 @@ fun WordShareButtons(word: WordEntity, lang: String, label: String, modifier: Mo
         if (uri == null) {
             Toast.makeText(context, context.getString(R.string.share_card_failed), Toast.LENGTH_SHORT).show()
         } else {
-            ShareActions.shareImage(context, uri, text, pkg)
+            ShareActions.shareImage(context, uri)
         }
     }
     ShareButtons(
-        onWhatsApp = whatsApp?.let { pkg -> { card(pkg) } },
-        onCard = { card(null) },
+        onCard = { card() },
         onText = { ShareActions.shareText(context, text) },
         modifier = modifier
     )
