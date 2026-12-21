@@ -218,6 +218,10 @@ step("offline: full vocabulary database loaded", all(int(got.get(k, -1)) == v fo
 def pixel_brightness(x=None, y=None):
     """Median brightness of the window background: points in the left margin, which no card
     covers, so the reading does not depend on what Home shows that day."""
+    # A system "isn't responding" dialog dims the whole screen by 60% (246 reads as 98); dump()
+    # dismisses it, so read the screen through dump() first.
+    seen = [t for t, _, _ in dump()]
+    print("  brightness read on:", seen[:8], flush=True)
     if x is None:
         vals = sorted(one_pixel(8, yy) for yy in (500, 800, 1100, 1400, 1700, 2000))
         return vals[len(vals) // 2]
