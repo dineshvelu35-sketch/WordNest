@@ -9,7 +9,7 @@
 | CMUdict | Pronunciations | BSD-style (CMUdict-LICENSE.txt) | https://github.com/cmusphinx/cmudict |
 | Microsoft Fluent Emoji (Flat) | Picture words | MIT (FluentEmoji-MIT.txt) | https://github.com/microsoft/fluentui-emoji |
 | Alegreya, Alegreya Sans, Noto Sans | Fonts | SIL OFL 1.1 (*-OFL.txt) | Google Fonts |
-| Machine-translation model (see docs/TRANSLATIONS_REPORT.md) | Bundled Tamil, Telugu, Hindi meanings | MIT | IndicTrans2 (AI4Bharat) or M2M100 (Meta, facebook/m2m100_418M) |
+| MADLAD-400 3B (Google), CTranslate2 conversion santhosh/madlad400-3b-ct2 | Bundled Tamil, Telugu, Hindi meanings (machine translation, see docs/TRANSLATIONS_REPORT.md) | Apache 2.0 | https://huggingface.co/google/madlad400-3b-mt |
 | Google ML Kit Translate | Optional, on-device, for words the learner adds | Google ML Kit terms | https://developers.google.com/ml-kit/language/translation |
 
 **Changes:** WordNet and Wiktionary entries were filtered (level, sensitive words, duplicates) and

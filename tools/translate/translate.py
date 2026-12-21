@@ -2,8 +2,9 @@
 (.github/workflows/translate.yml).
 
 Engine: IndicTrans2 (AI4Bharat, MIT, ai4bharat/indictrans2-en-indic-dist-200M) when HF_TOKEN is
-set (that model is gated on Hugging Face); otherwise M2M100 (Meta, MIT, facebook/m2m100_418M),
-which needs no account. The engine used is written next to the output (<out>.engine).
+set (that model is gated on Hugging Face); otherwise MADLAD-400 3B (Google, Apache 2.0, as the
+CTranslate2 conversion santhosh/madlad400-3b-ct2), which needs no account and covers Tamil, Telugu
+and Hindi. The engine used is written next to the output (<out>.engine).
 
 Strings already translated in app/src/main/assets/translations/<lang>.tsv.gz are skipped, so a
 run after a content change only translates what is new.
@@ -22,7 +23,7 @@ sys.path.insert(0, HERE)
 from extract_strings import strings  # noqa: E402
 
 MODEL = "ai4bharat/indictrans2-en-indic-dist-200M"
-FALLBACK_MODEL = "facebook/m2m100_418M"
+FALLBACK_MODEL = "santhosh/madlad400-3b-ct2"
 CODES = {"ta": "tam_Taml", "te": "tel_Telu", "hi": "hin_Deva"}
 
 
@@ -66,7 +67,7 @@ def main():
     if token:
         translate_batch, engine = indictrans2(args, token)
     else:
-        translate_batch, engine = m2m100(args)
+        translate_batch, engine = madlad(args)
     with open(args.out + ".engine", "w") as f:
         f.write(engine + "\n")
     print("engine:", engine, flush=True)
@@ -109,20 +110,23 @@ def indictrans2(args, token):
     return run, "IndicTrans2 (" + MODEL + ")"
 
 
-def m2m100(args):
-    import torch
-    from transformers import M2M100ForConditionalGeneration, M2M100Tokenizer
-    tok = M2M100Tokenizer.from_pretrained(FALLBACK_MODEL)
-    tok.src_lang = "en"
-    model = M2M100ForConditionalGeneration.from_pretrained(FALLBACK_MODEL).eval()
-    bos = tok.get_lang_id(args.lang)
+def madlad(args):
+    import ctranslate2
+    from huggingface_hub import snapshot_download
+    from sentencepiece import SentencePieceProcessor
+    path = snapshot_download(FALLBACK_MODEL)
+    sp = SentencePieceProcessor()
+    sp.load(f"{path}/sentencepiece.model")
+    translator = ctranslate2.Translator(path, device="cpu", compute_type="int8",
+                                       intra_threads=os.cpu_count() or 4)
+    tag = f"<2{args.lang}>"
 
     def run(chunk):
-        enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=256)
-        with torch.no_grad():
-            gen = model.generate(**enc, forced_bos_token_id=bos, num_beams=args.beams, max_length=256)
-        return tok.batch_decode(gen, skip_special_tokens=True)
-    return run, "M2M100 (" + FALLBACK_MODEL + ")"
+        tokens = [sp.encode(f"{tag} {text}", out_type=str) for text in chunk]
+        res = translator.translate_batch(tokens, beam_size=args.beams, max_decoding_length=256,
+                                         repetition_penalty=1.2)
+        return [sp.decode(r.hypotheses[0]) for r in res]
+    return run, "MADLAD-400 3B (google/madlad400-3b-mt via " + FALLBACK_MODEL + ")"
 
 
 if __name__ == "__main__":
