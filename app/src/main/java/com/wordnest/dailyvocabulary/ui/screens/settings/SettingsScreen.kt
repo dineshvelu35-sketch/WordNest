@@ -224,7 +224,6 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
                 SettingsRow(
                     title = stringResource(R.string.settings_refer_friend),
                     value = null,
-                    subtitle = stringResource(R.string.settings_refer_friend_sub),
                     onClick = {
                         ShareActions.shareText(context, context.getString(R.string.refer_text, AppLinks.getAppUrl))
                     }
@@ -232,7 +231,6 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
                 SettingsRow(
                     title = stringResource(R.string.settings_explore_more),
                     value = null,
-                    subtitle = stringResource(R.string.settings_explore_more_sub),
                     onClick = { AppLinks.openMoreApps(context) }
                 )
                 HorizontalDivider()

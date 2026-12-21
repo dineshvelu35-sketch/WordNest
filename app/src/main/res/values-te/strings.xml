@@ -381,9 +381,7 @@
     <string name="settings_section_more">మరిన్ని</string>
     <string name="settings_reminder_time">రిమైండర్ సమయం</string>
     <string name="settings_refer_friend">స్నేహితుడికి సూచించండి</string>
-    <string name="settings_refer_friend_sub">WordNestను స్నేహితుడికి పంపండి</string>
     <string name="settings_explore_more">మరిన్ని యాప్‌లు చూడండి</string>
-    <string name="settings_explore_more_sub">Super Apps for India ఉచిత యాప్‌లు</string>
     <string name="refer_text">WordNestతో రోజుకో కొత్త ఇంగ్లీష్ పదం నేర్చుకోండి. తెలుగు, తమిళం, హిందీలో అర్థాలు. ఇంటర్నెట్ లేకుండా పనిచేస్తుంది. ఉచితం: %1$s</string>
     <string name="open_link_failed">లింక్ తెరవలేకపోయాం.</string>
 </resources>

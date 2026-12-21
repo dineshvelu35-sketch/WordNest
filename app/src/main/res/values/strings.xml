@@ -423,9 +423,7 @@
     <string name="settings_section_more">More</string>
     <string name="settings_reminder_time">Reminder time</string>
     <string name="settings_refer_friend">Refer a friend</string>
-    <string name="settings_refer_friend_sub">Send WordNest to a friend</string>
     <string name="settings_explore_more">Explore more apps</string>
-    <string name="settings_explore_more_sub">Free apps from Super Apps for India</string>
     <string name="refer_text">Learn a new English word every day with WordNest. Meanings in Tamil, Telugu and Hindi. Works without internet. Free: %1$s</string>
     <string name="open_link_failed">Couldn\'t open the link.</string>
 </resources>

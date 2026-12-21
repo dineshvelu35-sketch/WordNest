@@ -384,9 +384,7 @@
     <string name="settings_section_more">மேலும்</string>
     <string name="settings_reminder_time">நினைவூட்டல் நேரம்</string>
     <string name="settings_refer_friend">நண்பருக்குப் பரிந்துரைக்கவும்</string>
-    <string name="settings_refer_friend_sub">WordNest-ஐ நண்பருக்கு அனுப்புங்கள்</string>
     <string name="settings_explore_more">மேலும் செயலிகளைப் பாருங்கள்</string>
-    <string name="settings_explore_more_sub">Super Apps for India வழங்கும் இலவச செயலிகள்</string>
     <string name="refer_text">WordNest-இல் தினமும் ஒரு புதிய ஆங்கிலச் சொல் கற்றுக்கொள்ளுங்கள். தமிழ், தெலுங்கு, இந்தியில் பொருள். இணையம் இல்லாமலும் இயங்கும். இலவசம்: %1$s</string>
     <string name="open_link_failed">இணைப்பைத் திறக்க முடியவில்லை.</string>
 </resources>
