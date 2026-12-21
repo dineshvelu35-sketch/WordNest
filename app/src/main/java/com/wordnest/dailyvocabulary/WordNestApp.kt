@@ -40,6 +40,7 @@ class WordNestApp : Application() {
             logged("wordnet") { container.vocabularyRepository.ensureWordNetSeeded(this@WordNestApp) }
             logged("retire") { container.vocabularyRepository.retireOldPhrases() }
             logged("wiktionary") { container.vocabularyRepository.ensureWiktionarySeeded(this@WordNestApp) }
+            runCatching { Log.i(TAG, "seed counts ${container.vocabularyRepository.seedCounts()}") }
         }
         applicationScope.launch {
             val lang = container.preferencesRepository.settings.first().languageCode

@@ -77,10 +77,14 @@ class FlashcardsViewModel(
     fun loadDeck() {
         viewModelScope.launch {
             _uiState.value = FlashcardsUiState(mode = mode)
-            val languageCode = preferencesRepository.settings.first().languageCode
+            val settings = preferencesRepository.settings.first()
+            val languageCode = settings.languageCode
+            val slug = VocabularyRepository.slugFor(settings.englishLevel)
             val deck = when (mode) {
                 FlashcardMode.COLLECTION -> flashcardCollectionDao.observeWordsInCollection(collectionId!!).first()
-                FlashcardMode.REVISION -> vocabularyRepository.getByIds(progressRepository.dueForRevision(limit = 20).map { it.wordId })
+                // Revision cards stay within the chosen level, like every other deck.
+                FlashcardMode.REVISION -> vocabularyRepository.getByIds(progressRepository.dueForRevision(limit = 80).map { it.wordId })
+                    .filter { it.difficulty == slug }.take(20)
                 FlashcardMode.NEW_WORDS -> dailyContentRepository.newFlashcardWords(DECK_SIZE)
             }
             _uiState.value = _uiState.value.copy(

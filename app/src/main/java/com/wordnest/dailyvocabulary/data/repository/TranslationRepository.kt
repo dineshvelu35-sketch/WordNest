@@ -8,6 +8,7 @@ import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.Translator
 import com.google.mlkit.nl.translate.TranslatorOptions
 import android.content.Context
+import android.util.Log
 import com.wordnest.dailyvocabulary.data.local.dao.TranslationDao
 import com.wordnest.dailyvocabulary.data.local.entity.TranslationEntity
 import com.wordnest.dailyvocabulary.data.seed.SeedAssets
@@ -53,7 +54,10 @@ class TranslationRepository(private val dao: TranslationDao, private val context
             bundleScope.async {
                 val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 val key = "bundle_version_$lang"
-                if (prefs.getInt(key, 0) == BUNDLE_VERSION && dao.count(lang) > 0) return@async
+                if (prefs.getInt(key, 0) == BUNDLE_VERSION && dao.count(lang) > 0) {
+                    Log.i("WordNest", "translations $lang rows=${dao.count(lang)} (already loaded)")
+                    return@async
+                }
                 val loaded = runCatching {
                     SeedAssets.reader(context, "translations/$lang.tsv.gz").use { reader ->
                         reader.readLine() // header
@@ -72,6 +76,7 @@ class TranslationRepository(private val dao: TranslationDao, private val context
                     }
                 }.isSuccess
                 if (loaded) prefs.edit().putInt(key, BUNDLE_VERSION).apply()
+                Log.i("WordNest", "translations $lang rows=${dao.count(lang)} bundled=$loaded")
             }
         }.await()
     }

@@ -127,7 +127,13 @@ class VocabularyRepository(
 
     suspend fun countsByCategory(): List<CategoryCount> = wordDao.countsByCategory()
 
-    suspend fun randomWord(): WordEntity? = wordDao.random()
+    /** A random word of the learner's level (Explore). */
+    suspend fun randomWord(): WordEntity? = wordDao.random(slugFor(currentLevel()))
+
+    /** Row counts for the start-up log (lets the airplane-mode test check the full load). */
+    suspend fun seedCounts(): String =
+        "words=${wordDao.countAll()} wordnet=${wordDao.countWordNet()} phrases=${wordDao.countPhrasePool()} " +
+            "wiktionary=${wordDao.countWiktionary()}"
 
     /** Words for games at the learner's level only. */
     suspend fun gameWords(level: EnglishLevel, count: Int = 300): List<WordEntity> =

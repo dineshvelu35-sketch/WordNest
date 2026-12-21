@@ -438,30 +438,37 @@ def main():
         # meaning shown to the writer was already right.
         prio = {"supplement": 0, "wordnet": 1, "midas": 2}
         meaning = example = None
+        msrc = esrc = None
         sup = next((sn for sn in c["senses"] if sn[0] == "supplement"), None)
         if sup:
             example = next((e for e in sup[2] if good_example(e, name, authored=True)), None)
-            meaning = sup[1] if sup[1] and good_meaning(sup[1], name) else next(
-                (m for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9)) if good_meaning(m, name)), None)
+            esrc = "supplement"
+            if sup[1] and good_meaning(sup[1], name):
+                meaning, msrc = sup[1], "supplement"
+            else:
+                meaning, msrc = next(((m, src) for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9))
+                                      if good_meaning(m, name)), (None, None))
         else:
             for src, m, exs in sorted(c["senses"], key=lambda sn: prio.get(sn[0], 9)):
                 if not (m and good_meaning(m, name)):
                     continue
                 ex = next((e for e in exs if good_example(e, name)), None)
                 if ex:
-                    meaning, example = m, ex
+                    meaning, example, msrc, esrc = m, ex, src, src
                     break
             if meaning is None:
-                meaning = next((m for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9)) if good_meaning(m, name)), None)
+                meaning, msrc = next(((m, src) for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9))
+                                      if good_meaning(m, name)), (None, None))
         # A second, different meaning helps learners when the first is narrow.
-        extra = [m for s, m in c["meanings"] if m != meaning and good_meaning(m, name)]
+        extra = [(m, s) for s, m in c["meanings"] if m != meaning and good_meaning(m, name)]
         words = [w for w in re.findall(r"[a-z]+", k) if w not in PARTICLES and len(w) > 2]
         word_counts = [count.get(w, 0) for w in words] or [count.get(k.split()[0], 0)]
         common = math.log10(1 + min(word_counts))
         score = (3 if "list" in c["sources"] else 0) + (2 if "wordnet" in c["sources"] else 0) + \
             (1 if "midas" in c["sources"] else 0) + common + (1.5 if "supplement" in c["sources"] else 0)
-        row = {"name": display(name), "key": k, "meaning": meaning, "meaning2": extra[0] if extra else "",
-               "example": example, "score": score, "sources": sorted(c["sources"])}
+        row = {"name": display(name), "key": k, "meaning": meaning, "meaning2": extra[0][0] if extra else "",
+               "example": example, "score": score, "sources": sorted(c["sources"]),
+               "msrc": msrc, "esrc": esrc, "m2src": extra[0][1] if extra else None}
         if meaning and example:
             rows[kind].append(row)
         else:
@@ -504,6 +511,11 @@ def main():
             third = len(rows[kind]) / 3
             level = "beginner" if i < third else ("intermediate" if i < 2 * third else "advanced")
             out_rows.append((ids[(kind, r["key"])], kind, r, level, i + 1))
+    # Where each shipped meaning and example came from (for the licence notes).
+    with open(os.path.join(HERE, "..", "..", "docs", "PHRASES_SOURCES.tsv"), "w", encoding="utf-8") as f:
+        f.write("id\tword\tmeaning_source\texample_source\tmeaning2_source\n")
+        for i, kind, r, level, pos in sorted(out_rows):
+            f.write(f"{i}\t{r['name']}\t{r['msrc']}\t{r['esrc']}\t{r['m2src'] or ''}\n")
     with open(IDS_FILE, "w", encoding="utf-8") as f:
         for (kind, key), i in sorted(ids.items(), key=lambda x: x[1]):
             f.write(f"{kind}\t{key}\t{i}\n")

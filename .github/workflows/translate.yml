@@ -3,9 +3,9 @@
 # be reviewed in the pull request like any other change.
 #
 # Runs only when a pushed commit message contains [translate], or by hand from the Actions tab.
-# Needs the repository secret HF_TOKEN: a Hugging Face token from an account that has accepted the
-# conditions on https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M (the model is free
-# and MIT licensed, but gated).
+# Engine: IndicTrans2 (MIT) when the repository secret HF_TOKEN is set (that model is gated on
+# Hugging Face: https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M); otherwise M2M100
+# (Meta, MIT, facebook/m2m100_418M), which needs no account.
 name: Translate content (IndicTrans2)
 
 on:
@@ -32,15 +32,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the Hugging Face token
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          if [ -z "$HF_TOKEN" ]; then
-            echo "::error::Add the repository secret HF_TOKEN (see the comment at the top of this file)."
-            exit 1
-          fi
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -50,12 +41,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "transformers==4.46.3" sentencepiece sacremoses
-          pip install IndicTransToolkit || pip install "git+https://github.com/VarunGumma/IndicTransToolkit"
+          pip install IndicTransToolkit || pip install "git+https://github.com/VarunGumma/IndicTransToolkit" || echo "IndicTransToolkit not installed (only needed with HF_TOKEN)"
 
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-indictrans2-en-indic-dist-200M
+          key: hf-translate-models-v1
 
       - name: Translate
         env:
@@ -65,7 +56,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: tr-${{ matrix.lang }}-${{ matrix.shard }}
-          path: ${{ matrix.lang }}-${{ matrix.shard }}.tsv
+          path: |
+            ${{ matrix.lang }}-${{ matrix.shard }}.tsv
+            ${{ matrix.lang }}-${{ matrix.shard }}.tsv.engine
           retention-days: 7
 
   commit:
@@ -99,5 +92,5 @@ jobs:
             echo "Nothing new to commit."
             exit 0
           fi
-          git commit -m "Bundled Tamil, Telugu and Hindi translations (IndicTrans2)"
+          git commit -m "Bundled Tamil, Telugu and Hindi translations"
           git push origin HEAD:${{ github.ref_name }}

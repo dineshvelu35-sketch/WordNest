@@ -72,8 +72,11 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE id NOT IN (:excludedIds) ORDER BY RANDOM() LIMIT 1")
     suspend fun randomExcluding(excludedIds: List<Int>): WordEntity?
 
-    @Query("SELECT * FROM words WHERE difficulty NOT IN ('familiar', 'retired') ORDER BY RANDOM() LIMIT 1")
-    suspend fun random(): WordEntity?
+    @Query("SELECT * FROM words WHERE difficulty = :level ORDER BY RANDOM() LIMIT 1")
+    suspend fun random(level: String): WordEntity?
+
+    @Query("SELECT COUNT(*) FROM words")
+    suspend fun countAll(): Int
 
     @Query("SELECT * FROM words ORDER BY RANDOM() LIMIT :count")
     suspend fun randomSample(count: Int): List<WordEntity>

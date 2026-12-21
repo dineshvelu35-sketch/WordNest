@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 tools/seed/build_seed_dataset.py
           git diff --exit-code app/src/main/assets/seed/seed_words.json
+          python3 -I tools/phrases/validate_phrases.py
 
       - uses: actions/setup-java@v4
         with:
