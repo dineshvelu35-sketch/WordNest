@@ -8,6 +8,7 @@ import argparse
 import glob
 import gzip
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,17 @@ from extract_strings import strings  # noqa: E402
 from translate import CODES, existing  # noqa: E402
 
 NAMES = {"ta": "Tamil", "te": "Telugu", "hi": "Hindi"}
+
+
+def usable(src, tr):
+    """Drops broken machine output: left mostly in English, far too long, or repeating itself."""
+    letters = re.findall(r"[^\W\d_]", tr)
+    latin = sum(1 for c in letters if c.isascii())
+    if not letters or latin > 0.3 * len(letters):
+        return False
+    if len(tr) > 4 * len(src) + 40:
+        return False
+    return not re.search(r"(\S{3,}(?:\s+\S+){0,3})(?:\s+\1){2,}", tr)
 
 
 def main():
@@ -40,7 +52,7 @@ def main():
                     src, _, tr = line.rstrip("\n").partition("\t")
                     if src and tr:
                         merged[src] = tr
-        keep = [(s, merged[s]) for s in wanted if s in merged]
+        keep = [(s, merged[s]) for s in wanted if s in merged and usable(s, merged[s])]
         with gzip.open(os.path.join(out_dir, f"{lang}.tsv.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
             f.write("source\ttranslated\n")
             for s, t in keep:
