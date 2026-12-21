@@ -71,6 +71,8 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // The app draws its own Light and Dark themes; never let the phone invert them.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.decorView.isForceDarkAllowed = false
         splashScreen.setKeepOnScreenCondition { startDestinationState.value == null }
         readOpenWordExtra(intent)
 

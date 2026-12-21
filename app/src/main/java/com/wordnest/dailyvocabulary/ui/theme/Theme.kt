@@ -81,16 +81,16 @@ private val WordNestDarkColors = darkColorScheme(
     onError = Color(0xFF690005),
     errorContainer = Color(0xFF93000A),
     onErrorContainer = Color(0xFFFFDAD6),
-    outline = Color(0xFF5C5180),
+    outline = Color(0xFF4A4A4F),
     outlineVariant = NightLine,
     scrim = Color.Black,
     surfaceBright = NightRaised,
     surfaceDim = Night,
-    surfaceContainerLowest = Color(0xFF0D0720),
+    surfaceContainerLowest = Color(0xFF0A0A0A),
     surfaceContainerLow = NightCard,
     surfaceContainer = NightCard,
     surfaceContainerHigh = NightRaised,
-    surfaceContainerHighest = Color(0xFF30245A)
+    surfaceContainerHighest = Color(0xFF2A2A2D)
 )
 
 /** True when the app (not the phone) is currently dark. Screens and the logo read this. */
@@ -126,10 +126,28 @@ fun WordNestTheme(
         LocalReducedAnimations provides reducedAnimations,
         LocalIsDark provides dark
     ) {
+        KeepOwnColours()
         MaterialTheme(
             colorScheme = colorSchemeFor(dark),
             typography = remember(languageCode) { wordNestTypography(languageCode) },
             content = content
         )
+    }
+}
+
+/**
+ * Stops a phone's own "dark mode for all apps" from colour-inverting this window. Some phones
+ * (several Android skins) darken any app that looks light, which turned WordNest's Light theme
+ * brown and muddy. Called for the main window and inside every dialog, since each dialog is a
+ * window of its own.
+ */
+@Composable
+fun KeepOwnColours() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.SideEffect {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            view.isForceDarkAllowed = false
+            view.rootView.isForceDarkAllowed = false
+        }
     }
 }
