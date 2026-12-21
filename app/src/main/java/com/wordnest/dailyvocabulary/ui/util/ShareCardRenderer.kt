@@ -24,6 +24,16 @@ object AppLinks {
     private const val PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.wordnest.dailyvocabulary"
     private const val RELEASES_URL = "https://github.com/dineshvelu35-sketch/WordNest/releases"
     val getAppUrl: String get() = if (PLAY_STORE_LIVE) PLAY_STORE_URL else RELEASES_URL
+
+    /** Our other apps on Google Play (developer page "Super Apps for India"). */
+    private const val MORE_APPS_URL = "https://play.google.com/store/apps/developer?id=Super+Apps+for+India"
+
+    fun openMoreApps(context: Context) {
+        val view = Intent(Intent.ACTION_VIEW, Uri.parse(MORE_APPS_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(view) }.onFailure {
+            android.widget.Toast.makeText(context, context.getString(R.string.open_link_failed), android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
 }
 
 /**

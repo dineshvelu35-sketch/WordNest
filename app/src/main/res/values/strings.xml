@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">WordNest</string>
-    <string name="app_tagline">A new English word every day, with its meaning in your language</string>
+    <string name="app_tagline">A new English word every day, in your language</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_title_1">Learn new words every day</string>
-    <string name="onboarding_body_1">A fresh, carefully chosen word lands on your home screen every morning.</string>
-    <string name="onboarding_title_2">Understand English in your own language</string>
-    <string name="onboarding_body_2">Every meaning is explained in Tamil, Telugu or Hindi alongside English.</string>
-    <string name="onboarding_title_3">Improve vocabulary through fun quizzes</string>
-    <string name="onboarding_body_3">Ten quick questions a day keep what you learn from slipping away.</string>
-    <string name="onboarding_title_4">Build confidence through daily practice</string>
-    <string name="onboarding_body_4">Flashcards, games and spaced revision turn new words into words you own.</string>
-    <string name="onboarding_title_5">Learn anywhere without internet</string>
-    <string name="onboarding_body_5">Words, games and quizzes work without internet. Meanings in your language for the big word list need one small download.</string>
+    <string name="onboarding_title_1">A new word every day</string>
+    <string name="onboarding_body_1">On your home screen every morning.</string>
+    <string name="onboarding_title_2">Meanings in your language</string>
+    <string name="onboarding_body_2">Every word in English and in Tamil, Telugu or Hindi.</string>
+    <string name="onboarding_title_3">A short quiz every day</string>
+    <string name="onboarding_body_3">Ten questions help you remember.</string>
+    <string name="onboarding_title_4">Practise with cards and games</string>
+    <string name="onboarding_body_4">Flashcards and games help words stick.</string>
+    <string name="onboarding_title_5">Works without internet</string>
+    <string name="onboarding_body_5">All words and meanings are on your phone. No download needed.</string>
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_get_started">Get started</string>
@@ -28,7 +28,7 @@
     <string name="onboarding_goal_recommended">5 words a day · Recommended</string>
     <string name="onboarding_goal_intensive">10 words a day · Intensive</string>
     <string name="onboarding_choose_reminder_time">When should we remind you?</string>
-    <string name="onboarding_reminder_time_hint">Default is 7:00 AM, your time</string>
+    <string name="onboarding_reminder_time_hint">You can change this in Settings.</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
@@ -39,9 +39,9 @@
     <string name="nav_settings">Settings</string>
 
     <!-- Home -->
-    <string name="home_greeting_morning">Good morning, learner</string>
-    <string name="home_greeting_afternoon">Good afternoon, learner</string>
-    <string name="home_greeting_evening">Good evening, learner</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
     <string name="home_word_of_day">Word of the Day</string>
     <string name="home_streak_days">%1$d day streak</string>
     <string name="home_xp_total">%1$d XP</string>
@@ -79,7 +79,7 @@
     <string name="word_not_found">This word couldn\'t be found.</string>
     <string name="word_play_pronunciation">Play pronunciation</string>
     <string name="word_play_slow">Play slowly</string>
-    <string name="word_no_offline_voice">No offline voice is installed for this language, so playback isn\'t available right now - the phonetic spelling above is still accurate.</string>
+    <string name="word_no_offline_voice">No voice for this language on your phone. Use the pronunciation above.</string>
 
     <!-- Dictionary / Explore -->
     <string name="explore_search_hint">Search English, Tamil, Telugu or Hindi…</string>
@@ -118,7 +118,7 @@
     <string name="practice_flashcards_subtitle">Ten new words at a time, never repeated</string>
     <string name="practice_quiz_subtitle">10 questions from what you\'ve learned</string>
     <string name="practice_games_subtitle">16 word games, from spelling to idioms</string>
-    <string name="practice_revision_subtitle">Words the spaced-repetition engine picked for today</string>
+    <string name="practice_revision_subtitle">Words due for revision today</string>
 
     <!-- Flashcards -->
     <string name="flashcard_tap_to_flip">Tap to flip</string>
@@ -129,7 +129,7 @@
     <string name="flashcard_session_complete">Session complete</string>
     <string name="flashcards_title">Flashcards</string>
     <string name="flashcards_progress">Card %1$d of %2$d</string>
-    <string name="flashcards_session_summary">You reviewed %1$d card(s). Nicely done!</string>
+    <string name="flashcards_session_summary">You reviewed %1$d cards.</string>
     <string name="flashcard_create_collection">Create collection</string>
 
     <!-- Quiz -->
@@ -145,12 +145,12 @@
     <string name="quiz_practice_mode">Practice mode</string>
     <string name="quiz_timed_mode">Timed challenge</string>
     <string name="quiz_type_choose_meaning">Choose the correct meaning</string>
-    <string name="quiz_type_identify_word">Identify the word from its meaning</string>
+    <string name="quiz_type_identify_word">Find the word from its meaning</string>
     <string name="quiz_type_synonym">Find the synonym</string>
     <string name="quiz_type_antonym">Find the antonym</string>
     <string name="quiz_type_fill_blank">Fill in the blank</string>
-    <string name="quiz_type_spelling">Identify the correct spelling</string>
-    <string name="quiz_type_match">Match the word with its meaning</string>
+    <string name="quiz_type_spelling">Pick the right spelling</string>
+    <string name="quiz_type_match">Match words to meanings</string>
     <string name="quiz_type_part_of_speech">Identify the part of speech</string>
     <string name="quiz_type_sentence">Choose the correct sentence</string>
     <string name="quiz_type_translate">Translate the meaning</string>
@@ -165,7 +165,7 @@
     <string name="game_antonym_battle">Antonym Battle</string>
     <string name="game_spelling_bee">Spelling Bee</string>
     <string name="game_rapid_fire">Rapid Fire</string>
-    <string name="game_not_enough_words">Not enough suitable words are available for this game yet. Learn or add more words and try again.</string>
+    <string name="game_not_enough_words">Not enough words for this game yet. Learn a few more first.</string>
     <string name="game_show_answer">Show answer</string>
     <string name="game_answer_was">The answer was: %1$s</string>
     <string name="game_time_left">Time: %1$ds</string>
@@ -173,7 +173,7 @@
     <string name="game_replay">Play the word again</string>
     <string name="game_type_answer">Type your answer</string>
     <string name="game_correct_count">%1$d correct</string>
-    <string name="game_puzzle_instructions">Tap the first and last letter of a word to select it. Words run across, down or diagonally, and may be backwards.</string>
+    <string name="game_puzzle_instructions">Tap a word\'s first and last letter. Words run across, down, diagonally or backwards.</string>
     <string name="game_puzzle_miss">That is not one of the words. Try again.</string>
     <string name="game_puzzle_found">Found %1$d of %2$d</string>
     <string name="game_give_up">Give up</string>
@@ -234,23 +234,23 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_system">System default</string>
     <string name="settings_notifications">Notifications</string>
-    <string name="settings_notif_morning">Morning vocabulary reminder</string>
-    <string name="settings_notif_evening">Evening revision reminder</string>
-    <string name="settings_notif_quiz">Daily quiz reminder</string>
-    <string name="settings_notif_streak">Streak reminder</string>
+    <string name="settings_notif_morning">Morning word</string>
+    <string name="settings_notif_evening">Evening revision</string>
+    <string name="settings_notif_quiz">Daily quiz</string>
+    <string name="settings_notif_streak">Streak</string>
     <string name="settings_reduced_animations">Reduce animations</string>
     <string name="settings_font_size">Font size</string>
     <string name="settings_backup_restore">Backup and restore</string>
     <string name="settings_backup">Back up now</string>
     <string name="settings_restore">Restore from backup</string>
-    <string name="settings_restore_success">Backup restored successfully.</string>
-    <string name="settings_restore_failure">That file couldn\'t be read as a WordNest backup.</string>
+    <string name="settings_restore_success">Backup restored.</string>
+    <string name="settings_restore_failure">This file isn\'t a WordNest backup.</string>
     <string name="settings_reset_progress">Reset progress</string>
     <string name="settings_reset_progress_confirm_title">Reset all progress?</string>
-    <string name="settings_reset_progress_confirm_body">This clears your streak, XP, mastery levels and quiz history. Your vocabulary database stays installed. This can\'t be undone.</string>
+    <string name="settings_reset_progress_confirm_body">Clears your streak, XP, mastery and quiz history. Your words stay. This can\'t be undone.</string>
     <string name="settings_privacy_policy">Privacy policy</string>
-    <string name="settings_privacy_policy_body">WordNest keeps your words, progress, notebook and settings on this phone. There is no account, no ads and no analytics. The app uses the internet only to download Google\'s free translation pack for Tamil, Telugu or Hindi, once per language. After that, translations happen on your phone. Nothing else leaves your phone unless you share or export it yourself.</string>
-    <string name="settings_about_body">WordNest – Daily Vocabulary helps you build English vocabulary a little every day, entirely offline. See the project\'s README for the current word count, supported languages and build details.</string>
+    <string name="settings_privacy_policy_body">Your words, progress and settings stay on this phone. No account, no ads, no tracking. Internet is used only if you download Google\'s translation pack for words you add. Nothing leaves your phone unless you share or export it.</string>
+    <string name="settings_about_body">A few new English words every day, without internet.</string>
     <string name="settings_open_source_licenses">Open-source licenses</string>
     <string name="settings_about">About WordNest</string>
     <string name="settings_version">Version %1$s</string>
@@ -278,16 +278,16 @@
     <string name="notif_channel_quiz_name">Daily quiz</string>
     <string name="notif_channel_quiz_desc">A reminder to take today\'s quiz.</string>
     <string name="notif_channel_streak_name">Streak reminder</string>
-    <string name="notif_channel_streak_desc">A late-day nudge so you don\'t lose your streak.</string>
+    <string name="notif_channel_streak_desc">An evening reminder to keep your streak.</string>
     <string name="notif_morning_title">Word of the Day: %1$s</string>
-    <string name="notif_morning_body">Learn a new word and improve your English in just 2 minutes!</string>
+    <string name="notif_morning_body">Your new word is ready. It takes 2 minutes.</string>
     <string name="notif_evening_title">Time for a quick revision</string>
     <string name="notif_evening_body">%1$d words are waiting for review today.</string>
     <string name="notif_quiz_title">Today\'s quiz is ready</string>
-    <string name="notif_quiz_body">Ten questions, two minutes, real progress.</string>
+    <string name="notif_quiz_body">10 questions, 2 minutes.</string>
     <string name="notif_streak_title">Keep your %1$d-day streak alive</string>
     <string name="notif_streak_body">Learn just one word before the day ends.</string>
-    <string name="notif_exact_unavailable">Exact-time delivery isn\'t available on this device, so reminders may arrive a few minutes after the selected time.</string>
+    <string name="notif_exact_unavailable">Reminders may arrive a few minutes late on this phone.</string>
 
     <!-- Learning features -->
     <string name="home_daily5">Daily 5 Words</string>
@@ -298,14 +298,14 @@
     <string name="daily5_progress">%1$d of %2$d learned today</string>
     <string name="daily5_mark_all">Mark all as learned</string>
     <string name="roots_title">Word Root Explorer</string>
-    <string name="roots_intro">Learn one root and unlock many words. Tap a word to open it.</string>
+    <string name="roots_intro">Learn one root, know many words. Tap a word to open it.</string>
     <string name="story_title">Daily Mini Story</string>
     <string name="story_words">Words in this story</string>
     <string name="visual_title">Visual Vocabulary</string>
     <string name="visual_browse">Browse</string>
     <string name="visual_quiz">Picture quiz</string>
     <string name="visual_play_again">Play again</string>
-    <string name="share_card_tagline">A new English word every day, with its meaning in your language</string>
+    <string name="share_card_tagline">A new English word every day, in your language</string>
     <string name="widget_goal_done">Goal reached. Great work!</string>
     <string name="widget_goal_keep_going">Keep going</string>
     <string name="widget_goal_description">Shows words learned today against your daily goal.</string>
@@ -331,21 +331,21 @@
     <string name="word_learned_done">Learned</string>
     <string name="share_card">Share as card</string>
     <string name="share_text">Share as text</string>
-    <string name="share_card_failed">Couldn\'t make the card. Try sharing as text.</string>
+    <string name="share_card_failed">Couldn\'t make the card. Share as text instead.</string>
     <string name="share_get_app_line">Learn a new English word every day with WordNest: %1$s</string>
     <string name="share_card_footer">Get WordNest: %1$s</string>
     <string name="share_label_word">A word worth knowing</string>
     <string name="share_quiz_label">Today\'s WordNest quiz</string>
     <string name="share_quiz_caption">correct answers</string>
-    <string name="share_quiz_text">I got %1$d out of %2$d in today\'s WordNest English quiz. Can you beat me?</string>
+    <string name="share_quiz_text">I scored %1$d/%2$d in today\'s WordNest quiz. Can you beat me?</string>
     <string name="share_meaning">Meaning: %1$s</string>
     <string name="share_example">Example: %1$s</string>
     <string name="translation_auto">Auto-translated</string>
-    <string name="translation_pending">This %1$s meaning is not in the app. Download the optional %1$s pack (about 30 MB, one time) to translate words you add.</string>
+    <string name="translation_pending">No %1$s meaning yet. Download the %1$s pack (30 MB, once) to translate words you add.</string>
     <string name="translation_download">Download now</string>
     <string name="settings_language_pack">Meanings for words you add</string>
     <string name="settings_pack_ready">Ready. Works without internet.</string>
-    <string name="settings_pack_missing">Optional. All app words are already translated and work offline. Tap to download Google\'s pack (about 30 MB) to also translate words you add yourself.</string>
+    <string name="settings_pack_missing">Optional. Built-in words already work offline. Tap to download (30 MB) for words you add.</string>
     <string name="settings_pack_downloading">Downloading</string>
     <string name="settings_pack_failed">Download failed. Tap to try again.</string>
     <string name="settings_pack_not_needed">Not needed for English</string>
@@ -353,8 +353,8 @@
     <string name="flashcard_knew_it">I knew it</string>
     <string name="flashcard_learn_this">New to me</string>
     <string name="flashcard_new_deck">Show 10 new words</string>
-    <string name="flashcard_deck_done">All %1$d cards done. Words marked New to me are saved in My Words and come back for revision.</string>
-    <string name="flashcard_how_it_works">Tap the card to see the meaning. Every card is a word you have not seen in WordNest before.</string>
+    <string name="flashcard_deck_done">All %1$d cards done. New words are saved in My Words for revision.</string>
+    <string name="flashcard_how_it_works">Tap the card to see the meaning. Each card is a new word.</string>
     <string name="flashcard_revision_title">Revision</string>
     <string name="flashcard_remembered">Remembered</string>
     <string name="flashcard_forgot">Forgot</string>
@@ -413,10 +413,19 @@
     <string name="lang_name_te">Telugu</string>
     <string name="lang_name_hi">Hindi</string>
     <string name="home_revise_count">%1$d words to revise</string>
-    <string name="home_review_day">You have seen every new %1$s word. Today\'s words are revision. To get new words, choose another level in Settings.</string>
-    <string name="progress_phrases_left">%1$d idioms and %2$d phrasal verbs not shown yet at your level</string>
+    <string name="home_review_day">No new %1$s words left. Today is revision. For new words, change your level in Settings.</string>
+    <string name="progress_phrases_left">%1$d idioms and %2$d phrasal verbs left at your level</string>
     <string name="word_another_meaning">Another meaning</string>
     <string name="level_tag">%1$s level</string>
     <string name="home_verb_preposition_of_day">Verb + Preposition of the Day</string>
-    <string name="pos_verb_preposition_note">Not a phrasal verb: the preposition only joins the verb to its object.</string>
+    <string name="pos_verb_preposition_note">Not a phrasal verb. It is a verb followed by a preposition.</string>
+    <string name="settings_section_reminders">Reminders</string>
+    <string name="settings_section_more">More</string>
+    <string name="settings_reminder_time">Reminder time</string>
+    <string name="settings_refer_friend">Refer a friend</string>
+    <string name="settings_refer_friend_sub">Send WordNest to a friend</string>
+    <string name="settings_explore_more">Explore more apps</string>
+    <string name="settings_explore_more_sub">Free apps from Super Apps for India</string>
+    <string name="refer_text">Learn a new English word every day with WordNest. Meanings in Tamil, Telugu and Hindi. Works without internet. Free: %1$s</string>
+    <string name="open_link_failed">Couldn\'t open the link.</string>
 </resources>

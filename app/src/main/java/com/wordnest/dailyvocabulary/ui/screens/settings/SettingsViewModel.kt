@@ -14,6 +14,7 @@ import com.wordnest.dailyvocabulary.data.prefs.UserSettings
 import com.wordnest.dailyvocabulary.data.repository.GamificationRepository
 import com.wordnest.dailyvocabulary.data.repository.ProgressRepository
 import com.wordnest.dailyvocabulary.notifications.ReminderScheduler
+import com.wordnest.dailyvocabulary.notifications.ReminderType
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -58,6 +59,23 @@ class SettingsViewModel(
 
     fun setStreakReminderEnabled(enabled: Boolean) = runInScope {
         preferencesRepository.setStreakReminderEnabled(enabled)
+        resyncReminders()
+    }
+
+    /** New time for one reminder. Picking a time also turns that reminder on. */
+    fun setReminderTime(type: ReminderType, hour: Int, minute: Int) = runInScope {
+        when (type) {
+            ReminderType.MORNING -> preferencesRepository.setMorningReminder(true, hour, minute)
+            ReminderType.EVENING -> preferencesRepository.setEveningReminder(true, hour, minute)
+            ReminderType.QUIZ -> {
+                preferencesRepository.setQuizReminderTime(hour, minute)
+                preferencesRepository.setQuizReminderEnabled(true)
+            }
+            ReminderType.STREAK -> {
+                preferencesRepository.setStreakReminderTime(hour, minute)
+                preferencesRepository.setStreakReminderEnabled(true)
+            }
+        }
         resyncReminders()
     }
 
