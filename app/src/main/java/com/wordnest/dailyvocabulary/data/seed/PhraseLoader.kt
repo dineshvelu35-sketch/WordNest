@@ -15,7 +15,7 @@ object PhraseLoader {
     const val ASSET = "seed/phrases.tsv.gz"
 
     /** Bump when the asset changes so installed apps reload it. */
-    const val DATA_VERSION = 3
+    const val DATA_VERSION = 4
 
     fun readAll(context: Context): List<WordEntity> =
         run {

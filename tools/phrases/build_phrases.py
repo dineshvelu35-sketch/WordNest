@@ -17,7 +17,10 @@ expression, an example of 5 to 24 words that contains the expression (allowing i
 with a capital, ends with . ! or ?, has no archaic words, quotation marks or brackets, and no
 vulgar, sexual, slur or drug content anywhere.
 
-Run:  python3 tools/phrases/build_phrases.py --oewn ../english-wordnet --midas ../MIDAS \
+MIDAS (HYU-NLP) is no longer used: its repository has no licence and some of its examples are
+quotations from news articles, so none of its text can ship in the app.
+
+Run:  python3 tools/phrases/build_phrases.py --oewn ../english-wordnet \
           --wewc-phrasal ../generated-english-phrasal-verbs --wewc-idioms ../generated-english-idioms \
           --freq en_full.txt [--needs out_dir]
 """
@@ -316,7 +319,7 @@ def read_supplement(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--oewn", required=True)
-    ap.add_argument("--midas", required=True)
+    ap.add_argument("--midas", help=argparse.SUPPRESS)  # ignored, see the header
     ap.add_argument("--wewc-phrasal", required=True)
     ap.add_argument("--wewc-idioms", required=True)
     ap.add_argument("--freq", required=True)
@@ -327,7 +330,7 @@ def main():
     rank, count = load_freq(args.freq)
     COMMON.update(w for w, r in rank.items() if r <= 60000)
     verbs, wn_multi = load_wordnet(args.oewn)
-    midas = json.load(open(os.path.join(args.midas, "data", "EN_Idioms.json"), encoding="utf-8"))
+    midas = []
     wewc_ph = json.load(open(os.path.join(args.wewc_phrasal, "phrasal.verbs.build.json"), encoding="utf-8"))
     wewc_id = json.load(open(os.path.join(args.wewc_idioms, "idioms.build.json"), encoding="utf-8"))
     sup_ph = read_supplement(os.path.join(HERE, "supplement_phrasal.tsv"))

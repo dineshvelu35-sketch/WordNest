@@ -7,8 +7,7 @@ import java.io.File
 import java.util.zip.GZIPInputStream
 
 /**
- * Guards the idiom and phrasal-verb promise: at least 3,650 different idioms and 3,650 different
- * phrasal verbs (ten years of one a day), each with a meaning and an example sentence that uses
+ * Guards the idiom and phrasal-verb promise: each with a meaning and an example sentence that uses
  * it, no duplicates, and ids in their own range so user history keeps pointing at the right row.
  */
 class PhrasePoolTest {
@@ -36,15 +35,27 @@ class PhrasePoolTest {
         .split(' ').filter { it.isNotBlank() && it !in PLACEHOLDERS }
         .joinToString(" ") { if (it == "round") "around" else it }
 
+    /** Pool sizes after MIDAS text was removed (no licence): only content with a clear licence ships. */
     @Test
-    fun atLeastTenYearsOfIdiomsAndPhrasalVerbs() {
+    fun poolSizes() {
         val all = rows()
         val idioms = all.count { it["kind"] == "idiom" } + curated("isIdiom").size
         val phrasal = all.count { it["kind"] == "phrasal" } + curated("isPhrasalVerb").size
-        assertTrue("only $idioms idioms", idioms >= 3_650)
-        assertTrue("only $phrasal phrasal verbs and verb + preposition pairs", phrasal >= 3_650)
+        assertTrue("only $idioms idioms", idioms >= 600)
+        assertTrue("only $phrasal phrasal verbs and verb + preposition pairs", phrasal >= 3_300)
         val genuine = all.count { it["type"] == "phrasal verb" }
-        assertTrue("only $genuine genuine phrasal verbs", genuine >= 2_300)
+        assertTrue("only $genuine genuine phrasal verbs", genuine >= 2_000)
+    }
+
+    /** Every shipped meaning and example comes from WordNet (CC BY 4.0) or was written for WordNest. */
+    @Test
+    fun onlyLicensedSources() {
+        val f = listOf("../docs/PHRASES_SOURCES.tsv", "docs/PHRASES_SOURCES.tsv").map(::File).first { it.exists() }
+        val allowed = setOf("wordnet", "supplement", "")
+        f.readLines().drop(1).filter { it.isNotBlank() }.forEach { line ->
+            val c = line.split('\t')
+            (2..4).forEach { i -> assertTrue("source ${c.getOrNull(i)} in: $line", c.getOrElse(i) { "" } in allowed) }
+        }
     }
 
     /** Genuine phrasal verbs and plain verb + preposition pairs are told apart. */
