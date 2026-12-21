@@ -34,7 +34,6 @@ import os
 import re
 import sys
 
-import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -265,6 +264,7 @@ def safe_expression(expr):
 
 def load_yaml(path):
     with open(path, encoding="utf-8") as f:
+        import yaml  # only needed to build; the validator imports this file without it
         return yaml.load(f, Loader=yaml.CSafeLoader)
 
 
