@@ -282,8 +282,12 @@ tap("Cancel", scroll=0, exact=True)
 time.sleep(1)
 step("Settings: Refer a friend opens the share sheet", tap("Refer a friend", scroll=4))
 time.sleep(2)
-adb("shell", "input", "keyevent", "4")  # close the share sheet
-time.sleep(1)
+# Close the share sheet. It can open late, so keep pressing Back until Settings is visible again.
+for _ in range(4):
+    if "Refer a friend" in texts():
+        break
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(2)
 expect("Settings lists Explore more apps", ["Explore more apps"], "20c_settings_more")
 step("Settings has a back button", tap("Back", scroll=0, exact=True))
 expect("Back returns to Home", ["Today's words"])
