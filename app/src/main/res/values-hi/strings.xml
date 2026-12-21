@@ -324,11 +324,11 @@
     <string name="share_meaning">अर्थ: %1$s</string>
     <string name="share_example">उदाहरण: %1$s</string>
     <string name="translation_auto">स्वचालित अनुवाद</string>
-    <string name="translation_pending">%1$s भाषा पैक आपके फ़ोन में आते ही %1$s अर्थ दिखेगा (लगभग 30 MB, सिर्फ़ एक बार)।</string>
+    <string name="translation_pending">यह %1$s अर्थ ऐप में नहीं है। अपने जोड़े शब्दों के अनुवाद के लिए वैकल्पिक %1$s पैक डाउनलोड करें (लगभग 30 MB, एक बार)।</string>
     <string name="translation_download">अभी डाउनलोड करें</string>
-    <string name="settings_language_pack">नए शब्दों के अर्थ</string>
+    <string name="settings_language_pack">आपके जोड़े शब्दों के अर्थ</string>
     <string name="settings_pack_ready">तैयार। बिना इंटरनेट भी चलता है।</string>
-    <string name="settings_pack_missing">अभी डाउनलोड नहीं हुआ। छूकर डाउनलोड करें (लगभग 30 MB)।</string>
+    <string name="settings_pack_missing">वैकल्पिक। ऐप के सभी शब्द पहले से अनुवादित हैं और बिना इंटरनेट चलते हैं। अपने जोड़े शब्दों का भी अनुवाद करने के लिए Google पैक डाउनलोड करने हेतु छुएँ (लगभग 30 MB)।</string>
     <string name="settings_pack_downloading">डाउनलोड हो रहा है</string>
     <string name="settings_pack_failed">डाउनलोड नहीं हुआ। फिर से छुएँ।</string>
     <string name="settings_pack_not_needed">अंग्रेज़ी के लिए ज़रूरी नहीं</string>
@@ -374,4 +374,7 @@
     <string name="home_review_day">आपने %1$s स्तर के सभी नए शब्द देख लिए हैं। आज के शब्द दोहराने के लिए हैं। नए शब्दों के लिए सेटिंग्स में दूसरा स्तर चुनें।</string>
     <string name="progress_phrases_left">आपके स्तर पर अभी न दिखाए गए %1$d मुहावरे और %2$d फ्रेज़ल वर्ब</string>
     <string name="word_another_meaning">दूसरा अर्थ</string>
+    <string name="level_tag">%1$s स्तर</string>
+    <string name="home_verb_preposition_of_day">आज का क्रिया + पूर्वसर्ग</string>
+    <string name="pos_verb_preposition_note">यह फ्रेज़ल वर्ब नहीं है: पूर्वसर्ग केवल क्रिया को उसके कर्म से जोड़ता है।</string>
 </resources>

@@ -19,10 +19,28 @@ def wait_card_two():
 
 
 def adb(*a, check=False):
-    return subprocess.run(["adb", *a], capture_output=True, text=True, check=check).stdout
+    out = subprocess.run(["adb", *a], capture_output=True, check=check).stdout
+    return out.decode("utf-8", errors="replace")
 
 
 def dump():
+    nodes = _dump()
+    # A slow CI emulator sometimes shows "Pixel Launcher isn't responding" over everything.
+    # That is the emulator's own launcher, not WordNest: tap Wait and read the screen again.
+    for _ in range(3):
+        if not any("isn't responding" in t for t, _, _ in nodes):
+            break
+        wait = [(x, y) for t, x, y in nodes if t == "Wait"]
+        if wait:
+            adb("shell", "input", "tap", str(wait[0][0]), str(wait[0][1]))
+        else:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+        nodes = _dump()
+    return nodes
+
+
+def _dump():
     for _ in range(3):
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         xml = adb("exec-out", "cat", "/sdcard/ui.xml")
@@ -83,45 +101,127 @@ def expect(name, needles, shot_name=None):
     return ok
 
 
-adb("logcat", "-c")
-adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
-adb("shell", "am", "force-stop", PKG)
-adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-time.sleep(6)
-shot("01_first_launch")
-print("first launch texts:", texts()[:25], flush=True)
+NEW_APK = os.environ.get("APK", "apk/app-debug.apk")
+BASE_APK = os.environ.get("BASE_APK", "")  # the APK from main, for the update test
 
-# Onboarding: dismiss the permission dialog, then press the forward button on every page; when a page does
-# not change (a choice is required first), pick an option and try again. Never press Back here (it would exit).
-prev = None
-for _ in range(30):
-    seen = texts()
-    if "Explore" in seen and "Practice" in seen:
-        break
-    if "WordNest" in seen and "Gmail" in seen:  # fell back to the launcher: reopen the app
-        adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-        time.sleep(4)
-        continue
-    if tap("Allow", scroll=0, exact=True):
-        continue
-    stalled = seen == prev
-    prev = seen
-    labels = ("Get started", "Next", "Continue", "Finish", "Done")
-    if stalled:
-        labels = ("Beginner", "5 words a day", "English") + labels
-    for label in labels:
-        if tap(label, scroll=0):
+
+def onboard():
+    """Dismiss the permission dialog, then press the forward button on every page; when a page does
+    not change (a choice is required first), pick an option and try again. Never press Back here."""
+    adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(6)
+    prev = None
+    for _ in range(30):
+        seen = texts()
+        if "Explore" in seen and "Practice" in seen:
             break
-    else:
-        tap("Skip", scroll=0)
-step("onboarding completes to Home", "Explore" in texts() and "Practice" in texts())
+        if "WordNest" in seen and "Gmail" in seen:  # fell back to the launcher: reopen the app
+            adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+            time.sleep(4)
+            continue
+        if tap("Allow", scroll=0, exact=True):
+            continue
+        stalled = seen == prev
+        prev = seen
+        labels = ("Get started", "Next", "Continue", "Finish", "Done")
+        if stalled:
+            labels = ("Beginner", "5 words a day", "English") + labels
+        for label in labels:
+            if tap(label, scroll=0):
+                break
+        else:
+            tap("Skip", scroll=0)
+    return "Explore" in texts() and "Practice" in texts()
+
+
+def learned_count():
+    for t in texts():
+        m = re.match(r"(\d+) of \d+ words today", t)
+        if m:
+            return int(m.group(1))
+    return -1
+
+
+def log_line(prefix, seconds=120):
+    """Waits for a WordNest log line starting with prefix and returns it."""
+    end = time.time() + seconds
+    while time.time() < end:
+        for line in adb("logcat", "-d", "-s", "WordNest:*").splitlines():
+            if prefix in line:
+                return line
+        time.sleep(3)
+    return ""
+
+
+# ---- Airplane mode: everything below runs with no network at all ----
+step("airplane mode is on", adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == "1")
+
+# ---- Update test: install the APK from main, make some progress, install this APK over it ----
+if BASE_APK and os.path.exists(BASE_APK):
+    adb("uninstall", PKG)
+    adb("install", BASE_APK)
+    step("update test: old version onboarded", onboard())
+    time.sleep(4)
+    tap("Mark as learned", scroll=0)
+    time.sleep(2)
+    before_count = learned_count()
+    before_words = [t for t in texts() if t not in ("Mark as learned",)][:12]
+    print("update test, before:", before_count, before_words, flush=True)
+    r = subprocess.run(["adb", "install", "-r", NEW_APK], capture_output=True)
+    out = (r.stdout + r.stderr).decode("utf-8", "replace")
+    step("update test: new APK installs over the old one", "Success" in out, out[-300:])
+    if "Success" not in out:
+        # Never carry on with the old build installed: the rest of the tour must test this APK.
+        adb("uninstall", PKG)
+        adb("install", NEW_APK)
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(10)
+    seen = texts()
+    step("update test: no onboarding after the update", "Explore" in seen and "Skip" not in seen, f"visible={seen[:15]}")
+    after_count = learned_count()
+    step("update test: learned progress kept", before_count >= 1 and after_count == before_count,
+         f"before={before_count} after={after_count}")
+    word = next((t for t in before_words if re.fullmatch(r"[A-Z][a-z]+( [a-z]+)*", t) and t not in ("Explore", "Practice", "Settings", "WordNest")), None)
+    step("update test: today's words kept", word is not None and word in texts(), f"word={word} visible={texts()[:15]}")
+    adb("shell", "pm", "clear", PKG)  # start the fresh-install tour from empty data
+else:
+    print("no BASE_APK: update test skipped", flush=True)
+
+adb("logcat", "-c")
+step("onboarding completes to Home", onboard())
+shot("01_first_launch")
 time.sleep(3)
 expect("Home shows today's words", ["Today's words"], "02_home")
+
+# ---- The whole vocabulary database loads offline (fresh install, airplane mode) ----
+def asset_rows(name):
+    import gzip
+    with gzip.open(f"app/src/main/assets/seed/{name}", "rt", encoding="utf-8") as f:
+        return sum(1 for line in f if line.strip()) - 1
+
+
+import json
+expected = {
+    "wordnet": asset_rows("wordnet_words.tsv.gz"),
+    "phrases": asset_rows("phrases.tsv.gz"),
+    "wiktionary": asset_rows("wiktionary_words.tsv.gz"),
+}
+expected["words"] = len(json.load(open("app/src/main/assets/seed/seed_words.json"))) + sum(expected.values())
+line = log_line("seed counts", seconds=240)
+got = dict(re.findall(r"(\w+)=(\d+)", line.split("seed counts", 1)[-1]))
+step("offline: full vocabulary database loaded", all(int(got.get(k, -1)) == v for k, v in expected.items()),
+     f"expected={expected} got={got}")
 
 
 def pixel_brightness(x=None, y=None):
     """Median brightness of the window background: points in the left margin, which no card
     covers, so the reading does not depend on what Home shows that day."""
+    # A system "isn't responding" dialog dims the whole screen by 60% (246 reads as 98); dump()
+    # dismisses it, so read the screen through dump() first.
+    seen = [t for t, _, _ in dump()]
+    print("  brightness read on:", seen[:8], flush=True)
     if x is None:
         vals = sorted(one_pixel(8, yy) for yy in (500, 800, 1100, 1400, 1700, 2000))
         return vals[len(vals) // 2]
@@ -256,7 +356,16 @@ expect("Games hub lists games", ["Which word fits"], "13_games_hub")
 GAMES = ("Which word fits", "True or false", "Word Match", "Synonym Challenge", "Antonym Battle", "Odd one out",
          "Fill the gap", "Spelling Bee", "Missing Letters", "Word Scramble", "Guess the Word", "Idiom meaning",
          "Finish the phrasal verb", "Rapid Fire", "Word Puzzle", "Name the picture")
+def on_games_hub():
+    seen = texts()
+    return any(g in seen for g in GAMES) and not any(t.startswith("Question ") for t in seen)
+
+
 for i, game in enumerate(GAMES):
+    if not on_games_hub():
+        # A back press too many (for example one that only closed the keyboard) left the hub.
+        go_home()
+        tap("Word Games", scroll=8, exact=True)
     if tap(game, scroll=8, exact=True):
         time.sleep(2.5)
         seen = texts()
@@ -359,6 +468,13 @@ def persistence_regression():
     launch()
     shot("32_tamil_after_restart")
     seen = texts()
+    import gzip
+    ta_file = "app/src/main/assets/translations/ta.tsv.gz"
+    ta_rows = sum(1 for _ in gzip.open(ta_file, "rt", encoding="utf-8")) - 1 if os.path.exists(ta_file) else 0
+    tl = log_line("translations ta rows=", seconds=120)
+    m = re.search(r"rows=(\d+)", tl)
+    step("offline: Tamil translations bundled and loaded", ta_rows > 0 and m is not None and int(m.group(1)) >= ta_rows,
+         f"bundled={ta_rows} log={tl[-120:]}")
     step("Tamil language persisted and no onboarding", "Skip" not in seen and "Next" not in seen and re.search(r"language_code[^a-z]{0,6}ta(?![a-z])", datastore_text()) is not None,
          f"visible={seen[:15]}")
 

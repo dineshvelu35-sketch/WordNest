@@ -25,6 +25,8 @@ jobs:
         run: |
           python3 tools/seed/build_seed_dataset.py
           git diff --exit-code app/src/main/assets/seed/seed_words.json
+          python3 -m pip install --quiet pyyaml
+          python3 -I tools/phrases/validate_phrases.py
 
       - uses: actions/setup-java@v4
         with:
@@ -35,6 +37,11 @@ jobs:
 
       - name: Accept Android SDK licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Use the shared CI debug key
+        # Debug builds from every CI run (this branch and main) are signed with the same public debug
+        # key, so the emulator can install a new build over an old one and check that data survives.
+        run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
 
       - name: Unit tests
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest
@@ -55,6 +62,18 @@ jobs:
 
       - name: Build debug APK (installable, shares the real application id)
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Build the APK from main, for the update test
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          git worktree add /tmp/base FETCH_HEAD
+          cd /tmp/base && ./gradlew --no-daemon assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/base-apk" && cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/base-apk/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordNest-base-apk
+          path: base-apk/app-debug.apk
 
       - name: Build release AAB (unsigned; sign with your upload key before Play upload)
         run: ./gradlew --no-daemon bundleRelease
@@ -107,13 +126,17 @@ jobs:
     # printing every step with the texts it saw (the log is the evidence) and saving screenshots.
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: WordNest-debug-apk
           path: apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: WordNest-base-apk
+          path: base-apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -128,9 +151,12 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: |
+            adb shell cmd connectivity airplane-mode enable
+            adb shell svc wifi disable
+            adb shell svc data disable
             adb install -r apk/app-debug.apk
             adb shell pm list packages | grep wordnest
-            OUT=screenshots python3 tools/emulator_tour.py | tee emulator_tour.log
+            BASE_APK=$(ls base-apk/*.apk 2>/dev/null | head -1) OUT=screenshots python3 tools/emulator_tour.py > emulator_tour.log 2>&1; rc=$?; cat emulator_tour.log; exit $rc
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,99 @@
+# Translates the app's English meanings and examples into Tamil, Telugu and Hindi with IndicTrans2
+# and commits the result (app/src/main/assets/translations/*.tsv.gz) to the same branch, so it can
+# be reviewed in the pull request like any other change.
+#
+# Runs only when a pushed commit message contains [translate], or by hand from the Actions tab.
+# Engine: IndicTrans2 (MIT) when the repository secret HF_TOKEN is set (that model is gated on
+# Hugging Face: https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M); otherwise
+# MADLAD-400 3B (Google, Apache 2.0, santhosh/madlad400-3b-ct2), which needs no account.
+name: Translate content (IndicTrans2)
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[translate]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ta, te, hi]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install IndicTrans2 dependencies (CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers==4.46.3" sentencepiece sacremoses ctranslate2 huggingface_hub
+          pip install IndicTransToolkit || pip install "git+https://github.com/VarunGumma/IndicTransToolkit" || echo "IndicTransToolkit not installed (only needed with HF_TOKEN)"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-translate-models-v2
+
+      - name: Translate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python tools/translate/translate.py --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --beams 2 --shards 10 --out ${{ matrix.lang }}-${{ matrix.shard }}.tsv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tr-${{ matrix.lang }}-${{ matrix.shard }}
+          path: |
+            ${{ matrix.lang }}-${{ matrix.shard }}.tsv
+            ${{ matrix.lang }}-${{ matrix.shard }}.tsv.engine
+          retention-days: 7
+
+  commit:
+    needs: translate
+    # Commit whatever finished, even if a shard failed; the report lists anything missing.
+    if: always() && needs.translate.result != 'skipped' && needs.translate.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: tr-*
+          path: shards
+
+      - name: Merge shards into the bundled translation files
+        run: python3 -I tools/translate/merge.py --shards-dir shards
+
+      - name: Commit the translations to this branch
+        run: |
+          git config user.name "WordNest translation bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/translations docs/TRANSLATIONS_REPORT.md
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "Bundled Tamil, Telugu and Hindi translations"
+          git push origin HEAD:${{ github.ref_name }}

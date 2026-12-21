@@ -73,6 +73,7 @@ class AppContainer(context: Context) {
     )
 
     val translationRepository = com.wordnest.dailyvocabulary.data.repository.TranslationRepository(
-        database.translationDao()
+        database.translationDao(),
+        context
     )
 }

@@ -200,7 +200,12 @@ private fun Browse(state: VisualUiState, vm: VisualVocabViewModel) {
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(stringResource(R.string.picture_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column {
+                // Picture words are everyday beginner nouns; say so plainly.
+                com.wordnest.dailyvocabulary.ui.components.LevelTag("beginner")
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.picture_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         items(state.shown, key = { it.word }) { item ->
             val selected = state.selectedWord == item.word

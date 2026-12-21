@@ -1,8 +1,8 @@
 package com.wordnest.dailyvocabulary.ui.util
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -183,45 +183,39 @@ object ShareCardRenderer {
     }
 }
 
-/** Share sheet helpers. WhatsApp goes straight to WhatsApp when it is installed. */
+/** Share sheet helpers: the phone's own share sheet, so the person picks any app. */
 object ShareActions {
-    private const val WHATSAPP = "com.whatsapp"
-    private const val WHATSAPP_BUSINESS = "com.whatsapp.w4b"
 
-    fun whatsAppPackage(context: Context): String? = listOf(WHATSAPP, WHATSAPP_BUSINESS).firstOrNull {
-        runCatching { context.packageManager.getPackageInfo(it, 0) }.isSuccess
-    }
-
-    fun shareText(context: Context, text: String, packageName: String? = null) {
+    fun shareText(context: Context, text: String) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
-            packageName?.let { setPackage(it) }
         }
-        launch(context, send, packageName == null)
+        launch(context, send)
     }
 
-    fun shareImage(context: Context, uri: Uri, caption: String?, packageName: String? = null) {
+    /**
+     * Shares the picture card on its own. No caption text is attached: several apps send only the
+     * text when both are present, which made "Share as card" look like "Share as text". The image
+     * is also put in ClipData so the chosen app is allowed to read it and the share sheet can show
+     * a preview.
+     */
+    fun shareImage(context: Context, uri: Uri) {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
-            caption?.let { putExtra(Intent.EXTRA_TEXT, it) }
+            clipData = ClipData.newRawUri(null, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            packageName?.let { setPackage(it) }
         }
-        launch(context, send, packageName == null)
+        launch(context, send)
     }
 
-    private fun launch(context: Context, intent: Intent, chooser: Boolean) {
-        val toStart = if (chooser) Intent.createChooser(intent, null) else intent
-        toStart.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        runCatching { context.startActivity(toStart) }.onFailure {
-            if (!chooser) runCatching {
-                context.startActivity(Intent.createChooser(intent.setPackage(null), null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
+    private fun launch(context: Context, intent: Intent) {
+        val chooser = Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (intent.clipData != null) {
+            chooser.clipData = intent.clipData
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
+        runCatching { context.startActivity(chooser) }
     }
-
-    @Suppress("unused")
-    private fun isInstalled(pm: PackageManager, pkg: String) = runCatching { pm.getPackageInfo(pkg, 0) }.isSuccess
 }

@@ -177,7 +177,7 @@ private fun AddCustomWordDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.my_words_add_custom)) },
+        title = { com.wordnest.dailyvocabulary.ui.theme.KeepOwnColours(); Text(stringResource(R.string.my_words_add_custom)) },
         text = {
             Column {
                 OutlinedTextField(

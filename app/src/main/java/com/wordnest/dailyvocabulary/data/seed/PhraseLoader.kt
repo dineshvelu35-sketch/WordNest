@@ -2,6 +2,7 @@ package com.wordnest.dailyvocabulary.data.seed
 
 import android.content.Context
 import com.wordnest.dailyvocabulary.data.local.entity.Category
+import com.wordnest.dailyvocabulary.data.local.entity.POS_PHRASAL_VERB
 import com.wordnest.dailyvocabulary.data.local.entity.WordEntity
 
 /**
@@ -14,7 +15,7 @@ object PhraseLoader {
     const val ASSET = "seed/phrases.tsv.gz"
 
     /** Bump when the asset changes so installed apps reload it. */
-    const val DATA_VERSION = 1
+    const val DATA_VERSION = 4
 
     fun readAll(context: Context): List<WordEntity> =
         run {
@@ -36,7 +37,8 @@ object PhraseLoader {
             id = id,
             word = word,
             ipa = "",
-            partOfSpeech = if (idiom) "idiom" else "phrasal verb",
+            // "phrasal verb" or "verb + preposition" (see tools/phrases/build_phrases.py)
+            partOfSpeech = if (idiom) "idiom" else get("type").ifBlank { POS_PHRASAL_VERB },
             meaningEnglish = meaning,
             meaningTamil = "",
             meaningTelugu = "",

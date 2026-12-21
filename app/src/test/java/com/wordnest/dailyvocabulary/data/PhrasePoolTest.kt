@@ -7,8 +7,7 @@ import java.io.File
 import java.util.zip.GZIPInputStream
 
 /**
- * Guards the idiom and phrasal-verb promise: at least 3,650 different idioms and 3,650 different
- * phrasal verbs (ten years of one a day), each with a meaning and an example sentence that uses
+ * Guards the idiom and phrasal-verb promise: each with a meaning and an example sentence that uses
  * it, no duplicates, and ids in their own range so user history keeps pointing at the right row.
  */
 class PhrasePoolTest {
@@ -36,13 +35,49 @@ class PhrasePoolTest {
         .split(' ').filter { it.isNotBlank() && it !in PLACEHOLDERS }
         .joinToString(" ") { if (it == "round") "around" else it }
 
+    /** Pool sizes after MIDAS text was removed (no licence): only content with a clear licence ships. */
     @Test
-    fun atLeastTenYearsOfIdiomsAndPhrasalVerbs() {
+    fun poolSizes() {
         val all = rows()
         val idioms = all.count { it["kind"] == "idiom" } + curated("isIdiom").size
         val phrasal = all.count { it["kind"] == "phrasal" } + curated("isPhrasalVerb").size
-        assertTrue("only $idioms idioms", idioms >= 3_650)
-        assertTrue("only $phrasal phrasal verbs", phrasal >= 3_650)
+        assertTrue("only $idioms idioms", idioms >= 600)
+        assertTrue("only $phrasal phrasal verbs and verb + preposition pairs", phrasal >= 3_300)
+        val genuine = all.count { it["type"] == "phrasal verb" }
+        assertTrue("only $genuine genuine phrasal verbs", genuine >= 2_000)
+    }
+
+    /** Every shipped meaning and example comes from WordNet (CC BY 4.0) or was written for WordNest. */
+    @Test
+    fun onlyLicensedSources() {
+        val f = listOf("../docs/PHRASES_SOURCES.tsv", "docs/PHRASES_SOURCES.tsv").map(::File).first { it.exists() }
+        val allowed = setOf("wordnet", "supplement", "")
+        f.readLines().drop(1).filter { it.isNotBlank() }.forEach { line ->
+            val c = line.split('\t')
+            (2..4).forEach { i -> assertTrue("source ${c.getOrNull(i)} in: $line", c.getOrElse(i) { "" } in allowed) }
+        }
+    }
+
+    /** Genuine phrasal verbs and plain verb + preposition pairs are told apart. */
+    @Test
+    fun phrasalVerbsAreSeparatedFromVerbPlusPreposition() {
+        val all = rows().filter { it["kind"] == "phrasal" }
+        val type = all.associate { it["word"]!!.lowercase() to it["type"]!! }
+        all.forEach { assertTrue("bad type for ${it["word"]}", it["type"] in setOf("phrasal verb", "verb + preposition")) }
+        // An adverb particle always makes a phrasal verb.
+        val adverbOnly = setOf("up", "down", "out", "away", "back", "apart", "aside", "together", "forward", "ahead")
+        all.filter { it["type"] == "verb + preposition" }.forEach {
+            val particles = it["word"]!!.lowercase().split(' ').drop(1)
+            assertTrue("${it["word"]} has an adverb particle", particles.none { p -> p in adverbOnly })
+        }
+        mapOf(
+            "believe in" to "verb + preposition", "apply to" to "verb + preposition",
+            "insist on" to "verb + preposition", "consist of" to "verb + preposition",
+            "take after" to "phrasal verb", "bear with" to "phrasal verb", "fall for" to "phrasal verb",
+            "go off" to "phrasal verb", "put across" to "phrasal verb"
+        ).forEach { (word, expected) ->
+            type[word]?.let { assertEquals("type of $word", expected, it) }
+        }
     }
 
     @Test

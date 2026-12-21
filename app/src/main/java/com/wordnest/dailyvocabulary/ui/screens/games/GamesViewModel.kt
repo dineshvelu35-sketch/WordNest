@@ -4,9 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.wordnest.dailyvocabulary.data.local.dao.GameHighScoreDao
 import com.wordnest.dailyvocabulary.data.local.entity.GameId
+import com.wordnest.dailyvocabulary.data.prefs.EnglishLevel
+import com.wordnest.dailyvocabulary.data.prefs.UserPreferencesRepository
+import com.wordnest.dailyvocabulary.domain.level.LevelPolicy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 data class GameListEntry(
@@ -33,16 +37,25 @@ val GAME_GROUPS: List<Pair<Int, List<String>>> = listOf(
 
 val GAME_DISPLAY_ORDER: List<String> = GAME_GROUPS.flatMap { it.second }
 
-class GamesViewModel(private val gameHighScoreDao: GameHighScoreDao) : ViewModel() {
+/** Picture words are everyday beginner nouns (apple, bus, dog), so the picture game is only
+ *  offered at the Beginner level: games never mix levels. */
+fun gamesForLevel(level: EnglishLevel): List<String> =
+    if (LevelPolicy.offersPictureGames(level)) GAME_DISPLAY_ORDER else GAME_DISPLAY_ORDER - GameId.PICTURE_WORDS
+
+class GamesViewModel(
+    private val gameHighScoreDao: GameHighScoreDao,
+    private val preferences: UserPreferencesRepository
+) : ViewModel() {
 
     private val _games = MutableStateFlow(
-        GAME_DISPLAY_ORDER.map { GameListEntry(it, bestScore = null) }
+        emptyList<GameListEntry>()
     )
     val games: StateFlow<List<GameListEntry>> = _games.asStateFlow()
 
     init {
         viewModelScope.launch {
-            val updated = GAME_DISPLAY_ORDER.map { id ->
+            val level = preferences.settings.first().englishLevel
+            val updated = gamesForLevel(level).map { id ->
                 GameListEntry(id, gameHighScoreDao.get(id)?.bestScore)
             }
             _games.value = updated

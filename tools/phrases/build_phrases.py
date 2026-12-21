@@ -17,7 +17,10 @@ expression, an example of 5 to 24 words that contains the expression (allowing i
 with a capital, ends with . ! or ?, has no archaic words, quotation marks or brackets, and no
 vulgar, sexual, slur or drug content anywhere.
 
-Run:  python3 tools/phrases/build_phrases.py --oewn ../english-wordnet --midas ../MIDAS \
+MIDAS (HYU-NLP) is no longer used: its repository has no licence and some of its examples are
+quotations from news articles, so none of its text can ship in the app.
+
+Run:  python3 tools/phrases/build_phrases.py --oewn ../english-wordnet \
           --wewc-phrasal ../generated-english-phrasal-verbs --wewc-idioms ../generated-english-idioms \
           --freq en_full.txt [--needs out_dir]
 """
@@ -31,7 +34,6 @@ import os
 import re
 import sys
 
-import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -43,6 +45,13 @@ OUT_REPORT = os.path.join(REPO, "docs/PHRASES_REPORT.md")
 CURATED = os.path.join(REPO, "app/src/main/assets/seed/seed_words.json")
 IDS_FILE = os.path.join(HERE, "phrase_ids.tsv")  # expression key -> permanent id (never reuse, never change)
 FIRST_ID = 200000
+
+# Words that can only be prepositions, never adverb particles.
+PURE_PREPOSITIONS = {
+    "for", "with", "at", "of", "from", "to", "into", "onto", "upon", "against", "towards", "toward",
+    "without", "after", "among", "between", "like", "as", "within", "before", "beside", "below",
+    "above", "beyond", "near", "until",
+}
 
 PARTICLES = {
     "up", "down", "out", "off", "in", "on", "over", "away", "back", "through", "along", "around",
@@ -255,6 +264,7 @@ def safe_expression(expr):
 
 def load_yaml(path):
     with open(path, encoding="utf-8") as f:
+        import yaml  # only needed to build; the validator imports this file without it
         return yaml.load(f, Loader=yaml.CSafeLoader)
 
 
@@ -309,7 +319,7 @@ def read_supplement(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--oewn", required=True)
-    ap.add_argument("--midas", required=True)
+    ap.add_argument("--midas", help=argparse.SUPPRESS)  # ignored, see the header
     ap.add_argument("--wewc-phrasal", required=True)
     ap.add_argument("--wewc-idioms", required=True)
     ap.add_argument("--freq", required=True)
@@ -320,7 +330,7 @@ def main():
     rank, count = load_freq(args.freq)
     COMMON.update(w for w, r in rank.items() if r <= 60000)
     verbs, wn_multi = load_wordnet(args.oewn)
-    midas = json.load(open(os.path.join(args.midas, "data", "EN_Idioms.json"), encoding="utf-8"))
+    midas = []
     wewc_ph = json.load(open(os.path.join(args.wewc_phrasal, "phrasal.verbs.build.json"), encoding="utf-8"))
     wewc_id = json.load(open(os.path.join(args.wewc_idioms, "idioms.build.json"), encoding="utf-8"))
     sup_ph = read_supplement(os.path.join(HERE, "supplement_phrasal.tsv"))
@@ -431,30 +441,37 @@ def main():
         # meaning shown to the writer was already right.
         prio = {"supplement": 0, "wordnet": 1, "midas": 2}
         meaning = example = None
+        msrc = esrc = None
         sup = next((sn for sn in c["senses"] if sn[0] == "supplement"), None)
         if sup:
             example = next((e for e in sup[2] if good_example(e, name, authored=True)), None)
-            meaning = sup[1] if sup[1] and good_meaning(sup[1], name) else next(
-                (m for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9)) if good_meaning(m, name)), None)
+            esrc = "supplement"
+            if sup[1] and good_meaning(sup[1], name):
+                meaning, msrc = sup[1], "supplement"
+            else:
+                meaning, msrc = next(((m, src) for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9))
+                                      if good_meaning(m, name)), (None, None))
         else:
             for src, m, exs in sorted(c["senses"], key=lambda sn: prio.get(sn[0], 9)):
                 if not (m and good_meaning(m, name)):
                     continue
                 ex = next((e for e in exs if good_example(e, name)), None)
                 if ex:
-                    meaning, example = m, ex
+                    meaning, example, msrc, esrc = m, ex, src, src
                     break
             if meaning is None:
-                meaning = next((m for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9)) if good_meaning(m, name)), None)
+                meaning, msrc = next(((m, src) for src, m in sorted(c["meanings"], key=lambda x: prio.get(x[0], 9))
+                                      if good_meaning(m, name)), (None, None))
         # A second, different meaning helps learners when the first is narrow.
-        extra = [m for s, m in c["meanings"] if m != meaning and good_meaning(m, name)]
+        extra = [(m, s) for s, m in c["meanings"] if m != meaning and good_meaning(m, name)]
         words = [w for w in re.findall(r"[a-z]+", k) if w not in PARTICLES and len(w) > 2]
         word_counts = [count.get(w, 0) for w in words] or [count.get(k.split()[0], 0)]
         common = math.log10(1 + min(word_counts))
         score = (3 if "list" in c["sources"] else 0) + (2 if "wordnet" in c["sources"] else 0) + \
             (1 if "midas" in c["sources"] else 0) + common + (1.5 if "supplement" in c["sources"] else 0)
-        row = {"name": display(name), "key": k, "meaning": meaning, "meaning2": extra[0] if extra else "",
-               "example": example, "score": score, "sources": sorted(c["sources"])}
+        row = {"name": display(name), "key": k, "meaning": meaning, "meaning2": extra[0][0] if extra else "",
+               "example": example, "score": score, "sources": sorted(c["sources"]),
+               "msrc": msrc, "esrc": esrc, "m2src": extra[0][1] if extra else None}
         if meaning and example:
             rows[kind].append(row)
         else:
@@ -497,6 +514,11 @@ def main():
             third = len(rows[kind]) / 3
             level = "beginner" if i < third else ("intermediate" if i < 2 * third else "advanced")
             out_rows.append((ids[(kind, r["key"])], kind, r, level, i + 1))
+    # Where each shipped meaning and example came from (for the licence notes).
+    with open(os.path.join(HERE, "..", "..", "docs", "PHRASES_SOURCES.tsv"), "w", encoding="utf-8") as f:
+        f.write("id\tword\tmeaning_source\texample_source\tmeaning2_source\n")
+        for i, kind, r, level, pos in sorted(out_rows):
+            f.write(f"{i}\t{r['name']}\t{r['msrc']}\t{r['esrc']}\t{r['m2src'] or ''}\n")
     with open(IDS_FILE, "w", encoding="utf-8") as f:
         for (kind, key), i in sorted(ids.items(), key=lambda x: x[1]):
             f.write(f"{kind}\t{key}\t{i}\n")
@@ -504,10 +526,34 @@ def main():
     def clean(s):
         return (s or "").replace("\t", " ").replace("\n", " ")
 
+    # Genuine phrasal verbs versus plain verb + preposition pairs. A phrasal verb has an adverb
+    # particle (give up, carry on) or a meaning the parts do not give (look after, run into). A verb
+    # whose preposition only introduces the object (depend on, apply for, believe in) is shown as
+    # "verb + preposition" and is served only after every phrasal verb. Ids do not change.
+    def read_names(name):
+        path = os.path.join(HERE, name)
+        return {norm_key(l) for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    idiomatic = read_names("idiomatic_prepositional.txt")
+    plain = read_names("verb_preposition.txt")
+
+    def phrase_type(kind, name):
+        if kind == "idiom":
+            return "idiom"
+        toks = name.lower().split()
+        k = norm_key(name)
+        if k in plain:
+            return "verb + preposition"
+        if len(toks) == 2 and toks[1] in PURE_PREPOSITIONS and k not in idiomatic:
+            return "verb + preposition"
+        return "phrasal verb"
+
     with gzip.open(OUT_ASSET, "wt", encoding="utf-8", compresslevel=9) as f:
-        f.write("id\tword\tkind\tmeaning\tmeaning2\texample\tdifficulty\trank\n")
+        f.write("id\tword\tkind\ttype\tmeaning\tmeaning2\texample\tdifficulty\trank\n")
+        types = collections.Counter()
         for i, kind, r, level, pos in sorted(out_rows):
-            f.write("\t".join([str(i), clean(r["name"]), kind, clean(r["meaning"]), clean(r["meaning2"]),
+            t = phrase_type(kind, r["name"])
+            types[t] += 1
+            f.write("\t".join([str(i), clean(r["name"]), kind, t, clean(r["meaning"]), clean(r["meaning2"]),
                                clean(r["example"]), level, str(pos)]) + "\n")
 
     src = {kind: collections.Counter(s for r in rows[kind] for s in r["sources"]) for kind in rows}
@@ -516,7 +562,9 @@ def main():
         "Generated by `tools/phrases/build_phrases.py`. Do not edit by hand.", "",
         "| Pool | Unique expressions | Years of one a day without a repeat |", "|---|---|---|",
         f"| Idioms (plus 105 curated) | {len(rows['idiom']):,} | {(len(rows['idiom']) + 105) / 365:.1f} |",
-        f"| Phrasal verbs (plus 140 curated) | {len(rows['phrasal']):,} | {(len(rows['phrasal']) + 140) / 365:.1f} |",
+        f"| Phrasal verbs and verb + preposition pairs (plus 140 curated) | {len(rows['phrasal']):,} | {(len(rows['phrasal']) + 140) / 365:.1f} |",
+        f"| of which genuine phrasal verbs | {types['phrasal verb']:,} | {(types['phrasal verb'] + 139) / 365:.1f} |",
+        f"| of which verb + preposition | {types['verb + preposition']:,} | |",
         "", "Every row has a meaning and an example sentence that passed the checks in the script header.", "",
         "## Where rows came from (a row can have several sources)", "",
         "| Source | Idioms | Phrasal verbs |", "|---|---|---|",

@@ -63,7 +63,17 @@ fun WordSlip(
         modifier = modifier.fillMaxWidth()
     ) {
         Column(Modifier.clickable(onClick = onOpen).padding(horizontal = 22.dp, vertical = 20.dp)) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.weight(1f)
+                )
+                // Idioms and phrasal verbs can come from a level other than the learner's, so
+                // their real level is always shown.
+                if (word.isIdiom || word.isPhrasalVerb) LevelTag(word.difficulty)
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 word.word,
@@ -132,5 +142,29 @@ fun WordSlip(
             Spacer(Modifier.height(6.dp))
             WordShareButtons(word, languageCode, label)
         }
+    }
+}
+
+/** A small outlined tag with a level name: Beginner, Intermediate or Advanced. */
+@Composable
+fun LevelTag(difficulty: String, modifier: Modifier = Modifier) {
+    val name = when (difficulty) {
+        "beginner" -> stringResource(R.string.onboarding_level_beginner)
+        "intermediate" -> stringResource(R.string.onboarding_level_intermediate)
+        "advanced" -> stringResource(R.string.onboarding_level_advanced)
+        else -> return
+    }
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = modifier
+    ) {
+        Text(
+            stringResource(R.string.level_tag, name),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+        )
     }
 }

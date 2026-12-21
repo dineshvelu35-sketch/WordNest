@@ -272,7 +272,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
         )
         SettingsDialog.RESET_CONFIRM -> AlertDialog(
             onDismissRequest = { dialog = SettingsDialog.NONE },
-            title = { Text(stringResource(R.string.settings_reset_progress_confirm_title)) },
+            title = { com.wordnest.dailyvocabulary.ui.theme.KeepOwnColours(); Text(stringResource(R.string.settings_reset_progress_confirm_title)) },
             text = { Text(stringResource(R.string.settings_reset_progress_confirm_body)) },
             confirmButton = {
                 TextButton(onClick = { viewModel.resetProgress(); dialog = SettingsDialog.NONE }) {
@@ -327,7 +327,7 @@ private fun <T> SingleChoiceDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        title = { com.wordnest.dailyvocabulary.ui.theme.KeepOwnColours(); Text(title) },
         text = {
             Column {
                 options.forEach { (value, label) ->
@@ -353,7 +353,7 @@ private fun <T> SingleChoiceDialog(
 private fun InfoDialog(title: String, body: String, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        title = { com.wordnest.dailyvocabulary.ui.theme.KeepOwnColours(); Text(title) },
         text = { Text(body) },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_done)) } }
     )

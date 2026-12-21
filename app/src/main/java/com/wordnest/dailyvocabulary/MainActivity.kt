@@ -71,6 +71,8 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // The app draws its own Light and Dark themes; never let the phone invert them.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window.decorView.isForceDarkAllowed = false
         splashScreen.setKeepOnScreenCondition { startDestinationState.value == null }
         readOpenWordExtra(intent)
 
@@ -97,7 +99,8 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(settings.themeMode) { applyAppNightMode(settings.themeMode) }
             // Picking Tamil, Telugu or Hindi (onboarding or Settings) fetches that translation pack once.
             LaunchedEffect(settings.languageCode) {
-                if (settings.languageCode != "en") container.translationRepository.ensurePack(settings.languageCode)
+                // Translations are bundled with the app: copy the chosen language in, no download.
+                if (settings.languageCode != "en") container.translationRepository.ensureBundled(settings.languageCode)
             }
             LaunchedEffect(dark) { styleSystemBars(dark) }
 

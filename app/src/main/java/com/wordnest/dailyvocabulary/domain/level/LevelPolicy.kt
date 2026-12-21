@@ -15,6 +15,9 @@ object LevelPolicy {
         EnglishLevel.ADVANCED -> Difficulty.ADVANCED
     }
 
+    /** Picture words are everyday beginner nouns, so picture games are offered at Beginner only. */
+    fun offersPictureGames(level: EnglishLevel): Boolean = level == EnglishLevel.BEGINNER
+
     /** Levels for daily words, flashcards, quizzes and games: the learner's own level only. */
     fun wordLevels(level: EnglishLevel): List<String> = listOf(slugFor(level))
 
